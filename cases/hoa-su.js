@@ -979,5 +979,622 @@ window.KBS_CASES["hoa-su"] = {
    "Đâu là manh mối bạn đã bỏ qua?",
    "Lời khai nào bạn giấu mà nếu nói ra sớm sẽ phá án nhanh hơn? (Thường là Quân và Diệp: bí mật của họ giữ lại hai mảnh then chốt.)"
   ]
+ },
+ "variants": {
+  "HSVIP1": {
+   "imgOwn": [
+    "T-01",
+    "V2-08",
+    "V2-09",
+    "V2-13"
+   ],
+   "characters": [
+    {
+     "id": "NV1",
+     "name": "Lương Minh Quân",
+     "short": "Quân",
+     "age": 35,
+     "gender": "nam",
+     "role": "Con trai duy nhất của ông Thịnh",
+     "look": "Áo khoác dạ nâu",
+     "room": "Phòng Quân",
+     "color": "#b9894f",
+     "story": [
+      "Tôi là Lương Minh Quân, ba mươi lăm tuổi, đứa con trai duy nhất của Lương Bá Thịnh. Người ta nhìn vào thì thấy một cậu ấm sắp thừa kế cả một đồn điền trà. Không ai thấy một thằng con lớn lên dưới cái bóng của người cha không bao giờ hài lòng, kể cả với bàn tay trái tôi dùng để cầm đũa. Ông từng trói tay trái tôi vào lưng ghế suốt một mùa hè để bắt tôi viết tay phải. Tôi vẫn thuận tay trái. Có lẽ đó là lần duy nhất tôi thắng ông.",
+      "Mẹ tôi, bà Ngân, mất tháng 3 năm 1986, năm tôi hai mươi lăm tuổi. Giấy chứng tử ghi nhồi máu cơ tim, do chú Hiền ký. Chú Hiền là bạn thân của cha, cũng là người lớn duy nhất trong nhà này từng ngồi nghe tôi nói. Mẹ mất chưa đầy hai năm, cha cưới bà Lan, một ca sĩ phòng trà chỉ hơn tôi bảy tuổi. Tôi chưa bao giờ gọi bà ta là mẹ, và tôi tin bà ta cưới cha vì tiền. Chú Tư, người quản gia, là người đã nuôi tôi từ lúc còn đỏ hỏn. Còn cô thư ký Diệp mới vào làm tám tháng thì kín như bưng. Tôi từng buông vài câu đùa với cô, cô nhìn tôi như nhìn người lạ.",
+      "Tôi biết người ta nói gì về mình: học kinh tế bỏ dở, làm ăn ở Sài Gòn thua lỗ, rồi sa vào bài bạc. Họ nói đúng. Có điều họ không biết tôi đã lún sâu tới đâu. Tôi nợ Hai Sẹo, chủ sòng ở Sài Gòn, sáu mươi cây vàng. Người của Hai Sẹo không đòi nợ bằng giấy tờ. Tháng trước, đường cùng, tôi làm cái việc mà đến giờ nghĩ lại vẫn còn run tay: tôi giả chữ ký của cha trên giấy ủy quyền bán hai mươi héc-ta đất trà ở Cầu Đất. Người mua đã đặt cọc ba mươi cây, tôi đem trả bớt nợ. Ngày 26 họ lên xem đất. Nếu cha biết trước ngày đó, ông sẽ không la mắng đâu. Ông sẽ gọi công an, và tôi sẽ đi tù vì tội giả mạo giấy tờ. Vì vậy chuyện này tôi phải giấu bằng mọi giá. Nói ra bây giờ, khi cha vừa chết, thì tôi chẳng khác gì tự đeo bảng \"tôi có động cơ giết người\" lên cổ.",
+      "Bữa tối nay cha gõ ly và tuyên bố mai lập di chúc mới. Ông nói trong nhà có kẻ phản bội, có những chuyện từ mười năm trước mà \"Quân, con cũng phải được biết\". Tôi ngồi chết lặng. Tôi chắc chắn ông đã biết chuyện đất, còn \"chuyện mười năm trước\" thì tôi không hiểu ông ám chỉ điều gì.",
+      "Ăn xong, khoảng 20:30, tôi ngồi đánh cờ tướng với chú Hiền ở phòng khách. Chú mặc chiếc áo len màu kem quen thuộc nhưng đi cờ lơ đễnh, tay cầm quân hơi run, thua tôi liền hai ván. Đến 21:30 chú bảo mệt rồi lên phòng. Tôi ngồi lại uống rượu một mình. 21:45 tôi lấy hết can đảm vào thư phòng xin cha ba mươi cây vàng để khất nợ. Cha đập bàn, hét to tới mức chắc cả nhà đều nghe: \"Mày sẽ không có một xu!\" Lúc ông quay lưng đi, tôi làm một việc hèn hạ: tôi nhét cây bút máy Parker vàng trên bàn của ông vào túi. Tôi cần một thứ làm tin với người của Hai Sẹo. 21:55 tôi đóng sầm cửa đi ra.",
+      "Tôi quay về phòng khách uống tiếp. Lúc chuông đồng hồ thư phòng điểm 10 giờ, tôi thấy bà Lan bưng một cốc nước nóng đi về phía thư phòng. Khoảng 22:10 bà quay ra, đi thẳng lên lầu, mặt căng như dây đàn. Hai mươi phút sau, khi mưa đã trút xuống, tôi lẻn ra bằng cửa sau bếp, cánh cửa kẹt kêu một tiếng làm tôi giật mình, rồi đội mưa ra cổng sau. Từ 22:25 đến 22:35 tôi đứng dưới mưa với tay chân của Hai Sẹo. Tôi đưa hắn cây bút, van xin khất nợ đến Tết. Hắn cười khẩy, nổ xe máy bỏ đi.",
+      "Trên đường về, khoảng 22:38 đến 22:41, tôi dừng lại dưới cửa sổ thư phòng. Tôi sợ cha phát hiện mất bút, muốn biết ông còn thức không. Qua khe rèm, đèn trong phòng vẫn sáng. Cha đang cúi xuống trước két sắt, và ngay sau lưng ông có một bóng người đứng sát, dáng mảnh, khoác thứ gì sáng màu trùm qua vai. Kính mờ hơi nước, mưa táp vào mặt, tôi không thấy rõ ai. Tôi chỉ nghĩ cha đang bàn chuyện với ai đó rồi vội bỏ đi. Đến giờ tôi vẫn tự hỏi, giá lúc ấy tôi gõ cửa sổ thì sao. Nhưng nếu kể ra điều này, tôi sẽ phải giải thích vì sao lại có mặt ngoài vườn giữa đêm mưa, và câu chuyện sẽ kéo đến cây bút, đến Hai Sẹo, đến tờ giấy ủy quyền.",
+      "22:45 tôi vào bếp bằng cửa sau, ướt sũng, giày bê bết bùn. Chú Tư và cô Diệp đang ngồi trong bếp. Tôi xin chú Tư đừng nói với ai, chú gật đầu như mọi lần chú bao che cho tôi từ hồi bé. 22:47 tôi lên phòng bằng cầu thang chính, thay quần áo, nhét đôi giày dưới gầm giường. 22:50 điện tắt phụt. 22:55 dưới nhà có tiếng đồ vỡ rất lớn.",
+      "Tôi xuống phòng khách lúc 23:00. Chú Hiền đã ngồi đó, vẫn chiếc áo len kem, mặt xám ngoét. Bà Lan, chú Tư và cô Diệp cũng có mặt. Bà Lan không còn khoác chiếc khăn choàng len màu kem bà quấn suốt bữa tối, chỉ còn tấm áo dài nhung, tóc hơi rối, người thơm nồng mùi nước hoa hồng như vừa xức lại. Chú Tư nói lỡ tay làm vỡ bình trước cửa thư phòng. Bà Lan vội nói: \"Anh Thịnh chắc ngủ rồi, đừng làm phiền.\" Khoảng 23:05 bà nhờ tôi ra nhà xe nổ máy phát điện. Tôi ở đó một mình đến 23:25, máy hết dầu, không nổ. Tôi quay lại phòng khách được vài phút thì nghe cô Diệp hét lên ở thư phòng.",
+      "Tôi không giết cha. Tôi hận ông, nhưng tôi không giết ông. Đêm nay tôi phải tìm ra ai đã làm, đồng thời giữ cho cái giá treo cổ mang tên tờ giấy ủy quyền không rơi xuống đầu mình."
+     ],
+     "missionsText": [
+      "Bỏ phiếu trúng người thật sự đã giết ba tôi (+3 điểm).",
+      "Giấu chuyện tôi giả chữ ký ba để bán 20 ha đất ở Cầu Đất. Tờ giấy ủy quyền đó cùng mảnh giấy nợ \"Hai Sẹo: 60 cây\" đang nằm trong phòng tôi, ở vòng điều tra 2 ai lục phòng tôi là có thể tìm thấy. Nếu đến hết ván chưa ai đưa nó ra cho cả bàn xem, tôi được +2 điểm.",
+      "Cuối ván, tôi không phải người bị cả bàn bỏ phiếu nhiều nhất (+1 điểm)."
+     ]
+    },
+    {
+     "id": "NV2",
+     "name": "Hà Thu Lan",
+     "short": "Bà Lan",
+     "age": 42,
+     "gender": "nữ",
+     "role": "Vợ kế, cưới năm 1988",
+     "look": "Áo dài nhung đỏ đô, khăn choàng len kem",
+     "room": "Phòng Lan",
+     "color": "#a8323e",
+     "story": [
+      "Tôi là Hà Thu Lan, bốn mươi hai tuổi. Người ta gọi tôi là bà Thịnh, vợ kế của ông chủ đồn điền Thịnh Phát. Mười năm trước tôi còn đứng hát ở một phòng trà ở Sài Gòn, dưới ánh đèn vàng và những tràng vỗ tay. Năm 1988 tôi cưới anh Thịnh. Ai cũng bảo tôi đổi giọng hát lấy vàng. Có lẽ họ đúng một nửa. Nửa còn lại là tôi đã từng nghĩ mình được yêu. Chúng tôi không có con. Mấy năm nay, căn biệt thự này lạnh hơn cả sương Đà Lạt. Anh Thịnh nghiêm khắc, đa nghi, nhìn tôi như nhìn một món đồ trang trí đã cũ. Thứ duy nhất của đời ca sĩ tôi còn giữ là lọ nước hoa hồng, ngày nào cũng xức.",
+      "Trong nhà này không ai đứng về phía tôi. Quân, con chồng tôi, không thèm giấu vẻ khinh bỉ. Chú Tư quản gia trung thành với Quân hơn với tôi. Còn cô thư ký Diệp trẻ trung, kín đáo, được anh Thịnh đối xử dịu dàng đến lạ. Người duy nhất còn lịch sự với tôi là bác sĩ Hiền. Ông khám cho tôi, kê cho tôi thuốc an thần Diazepam 5 mg, mỗi tối một viên. Phòng ông nằm ngay đối diện phòng tôi trên tầng hai, chung một phòng tắm nhỏ.",
+      "Ba năm nay tôi có anh Khoa, một nhạc công ở Sài Gòn, người duy nhất còn nhìn tôi như một người đàn bà. Tôi đã rút dần khoảng bốn mươi cây vàng từ tiền của chồng để Khoa mở một phòng trà. Tháng trước tôi biết anh Thịnh thuê thám tử. Bản báo cáo nằm trong một phong bì vàng trong két sắt thư phòng. Tôi biết mã két là 1986, năm bà Ngân mất, vì từng đứng sau cửa nhìn anh mở. Nếu phong bì ấy đến tay luật sư, tôi ra đi tay trắng với cái danh đàn bà ngoại tình, lừa tiền chồng, còn Khoa sẽ bị kiện. Tôi đã ba mươi tám tuổi khi bỏ sân khấu, giờ bốn mươi hai. Tôi không còn giọng để hát lại từ đầu.",
+      "Trong bữa tối, khi anh Thịnh nói \"trong nhà này có người đã phản bội tôi\", anh nhìn thẳng vào tôi. Mai luật sư đến lúc 9 giờ. Tôi chỉ còn đêm nay. Tối ấy tôi mặc áo dài nhung đỏ đô, khoác chiếc khăn choàng len màu kem có tua dài mà Khoa mua cho tôi ở chợ Đà Lạt, nói dối anh Thịnh là tự mua.",
+      "20:30 tôi về phòng, viết dở một bức thư cho Khoa. 21:50 tôi xuống bếp tự pha một cốc trà gừng mật ong. Chú Tư đòi pha giúp, tôi gạt đi, quay lưng lại, đổ gói bột hai viên thuốc ngủ đã nghiền sẵn vào cốc. Gói giấy tôi nhét vào túi áo. 22:00 đi ngang phòng khách, nghe chuông đồng hồ điểm 10 giờ, thấy Quân ngồi uống rượu, tôi vo gói giấy ném vào sọt rác cạnh lò sưởi. Trong thư phòng, anh Thịnh nhấp vài ngụm rồi đặt cốc xuống, nhìn tôi: \"Ngày mai em sẽ biết anh biết những gì.\" 22:10 tôi ra về, cốc trà còn gần đầy. Tôi lo anh uống không đủ để ngủ say.",
+      "Tôi lên phòng ngồi chờ trong bóng tối, khăn choàng vẫn trên vai vì phòng lạnh. 22:15 tôi nghe cửa phòng đối diện mở, bác sĩ Hiền đi về phía cầu thang phụ rồi xuống dưới. 22:32 ông quay lên, đóng cửa. Tôi nghĩ ông xuống bếp hay đi đâu đó, cũng chẳng quan tâm. Đợi thêm một phút, tôi rón rén mở cửa, đi cầu thang phụ xuống hành lang đông. Sàn gỗ kêu cót két dưới chân, tôi chỉ mong ông Hiền đã ngủ.",
+      "22:34 tôi đẩy cửa thư phòng. Đèn còn sáng. Anh Thịnh không ngủ. Anh ngồi trước két sắt mở toang, tay cầm chính cái phong bì vàng, như đang chờ tôi. Anh cười: \"Em tưởng mấy viên thuốc của ông Hiền làm anh ngủ được à? Sáng mai luật sư sẽ đọc hết cho cả nhà nghe. Hết rồi, Lan.\" Tôi van xin, giọng tôi lạc đi, tôi chỉ nói được \"anh Thịnh... xin anh...\". Anh quay lưng lại, cúi xuống cất phong bì vào két, như thể tôi không còn ở đó nữa. Mười năm làm vợ, tôi chưa bao giờ bị coi rẻ đến vậy.",
+      "Khoảng 22:40, tôi cầm chiếc chặn giấy bằng đồng hình con nghê trên bàn. Tôi đánh vào sau đầu anh, phía bên phải. Anh gục xuống, bàn tay quờ lên vai tôi, nắm lấy mép chiếc khăn choàng rồi giật mạnh. Một túm tua len đứt ra trong tay anh. Rồi anh nằm im.",
+      "Tôi không biết vì sao lúc ấy mình lại tỉnh như vậy. Tôi lấy phong bì vàng trong két, để mặc két mở. Tôi lau chặn giấy bằng vạt khăn rồi ném xuống gầm bàn. Tôi nhớ lời chú Tư hay khoe chiếc đồng hồ quả lắc chưa bao giờ sai một phút, nhớ rằng người khám xác đêm nay sẽ là ông Hiền, và ông sẽ nhìn đồng hồ. Tôi vặn kim tới 23:15, nhặt một tờ giấy nháp trong sọt rác gấp lại, chèn cho quả lắc đứng yên. Đến 23:15 tôi sẽ ngồi cạnh một người đàn ông ai cũng tin.",
+      "22:48 tôi ra khỏi thư phòng, lên cầu thang phụ. Tay tôi dính máu, có lẽ đã quệt lên tay vịn. Vừa tới đầu cầu thang thì 22:50 điện tắt phụt. Tôi chạy về phòng, đóng sập cửa. Trong bóng tối tôi ném phong bì vàng vào lò sưởi nhỏ trong phòng; vội quá, tôi không chắc nó đã cháy hết. Chiếc khăn choàng quá to, đốt thì cả tầng hai sẽ ngửi thấy mùi len cháy, nên tôi cuộn lại nhét xuống đáy tủ áo. Tôi sang phòng tắm chung rửa tay trong chậu, lau bằng chiếc khăn mặt vắt ở đó, rồi xức thêm nước hoa cho át mùi. 22:55 dưới nhà có tiếng đồ vỡ rất lớn, tôi suýt đánh rơi cây nến.",
+      "22:58 tôi cầm nến xuống phòng khách bằng cầu thang chính. Bác sĩ Hiền đã ngồi đó với cây đèn pin. Rồi chú Tư bước vào, nói lỡ tay làm vỡ cái bình trước cửa thư phòng, gõ cửa không thấy ông chủ trả lời. Tôi vội nói: \"Anh Thịnh chắc ngủ rồi, đừng làm phiền anh ấy.\" 23:00 Quân và cô Diệp xuống. 23:05 tôi nhờ Quân ra nhà xe nổ máy phát. Rồi tôi ngồi sát bên ông Hiền cạnh lò sưởi, nói chuyện không ngừng, không rời ông nửa bước. Hai lần tôi hỏi ông mấy giờ rồi, và nhắc to theo cho cả phòng nghe: \"Mới 11 giờ 10\", rồi \"11 giờ 15 rồi đấy\". 23:30 cô Diệp hét lên. Ông Hiền quỳ xuống khám, liếc chiếc đồng hồ dừng ở 23:15 rồi nói đúng điều tôi cần: chết khoảng 15 đến 20 phút trước. Ông còn ngửi ra thuốc an thần trong cốc trà, và nói to lên. Tôi gật đầu nhận ngay chuyện ấy, khóc rằng tôi chỉ muốn chồng ngủ ngon. Một người đàn bà nhận bỏ thuốc ngủ thì người ta sẽ nghĩ bà ta ngốc, chứ không nghĩ bà ta giết người.",
+      "Trước mặt mọi người, câu chuyện của tôi phải là: \"22:10 tôi rời thư phòng, lên phòng viết thư, không ra khỏi phòng cho đến khi mất điện thì cầm nến xuống.\" Ai hỏi chiếc khăn choàng, tôi sẽ nói làm đổ trà gừng lên nên cởi ra để trên phòng. Nhưng tôi biết còn những kẽ hở: túm tua len trong tay anh Thịnh, chiếc khăn rách dưới đáy tủ, đống tro chưa cháy hết trong lò sưởi phòng tôi, chậu nước và chiếc khăn mặt trong phòng tắm chung, vệt máu trên tay vịn cầu thang phụ. Và ông Hiền ở ngay phòng đối diện. Nếu đêm nay ông còn thức, ông đã nghe thấy tôi. Tôi đã giết Lương Bá Thịnh, và không ai được biết điều đó."
+     ],
+     "missionsText": [
+      "Cuối ván, tôi không phải người bị cả bàn bỏ phiếu nhiều nhất (+5 điểm).",
+      "Khi bỏ phiếu, đa số mọi người tin rằng anh Thịnh chết sau lúc mất điện 22:50 (+2 điểm).",
+      "Giữ kín căn phòng của tôi: tro phong bì vàng trong lò sưởi nhỏ và chiếc khăn choàng rách dưới đáy tủ áo. Ở vòng điều tra 2 ai lục phòng tôi là có thể tìm thấy. Nếu đến hết ván chưa ai đưa chúng ra cho cả bàn xem, tôi được +1 điểm."
+     ],
+     "culprit": true
+    },
+    {
+     "id": "NV3",
+     "name": "Đỗ Văn Hiền",
+     "short": "Bác sĩ Hiền",
+     "age": 61,
+     "gender": "nam",
+     "role": "Bạn thân, bác sĩ riêng của gia đình 25 năm",
+     "look": "Sơ mi kẻ, khoác áo len cardigan kem",
+     "room": "Phòng Hiền",
+     "color": "#cfc3a3",
+     "story": [
+      "Tôi là Đỗ Văn Hiền, sáu mươi mốt tuổi, bác sĩ. Cả vùng Đà Lạt này gọi tôi là \"ông bác sĩ hiền\", vừa theo tên, vừa theo tính. Hai mươi lăm năm tôi là bác sĩ riêng của nhà họ Lương. Tôi và Thịnh là bạn học từ thời còn đi chân đất. Vợ tôi mất đã lâu, tôi không có con, nên thằng Quân với tôi chẳng khác gì con ruột. Chính vì thế mà cái tội của tôi với nó mới nặng đến vậy.",
+      "Tháng 3 năm 1986, bà Ngân, mẹ thằng Quân, lên cơn hen nặng giữa đêm. Tối hôm đó tôi đã uống rượu. Tôi vẫn đến, vẫn tiêm, và tôi tiêm nhầm liều gấp mười. Chị ấy đi trước khi trời sáng. Tôi ký giấy chứng tử ghi nhồi máu cơ tim bằng chính bàn tay đã cầm ống tiêm. Thịnh biết hết. Anh ta không tố cáo tôi, anh ta giữ lấy nó. Mười năm nay, hễ Thịnh cần một chữ ký bác sĩ là tôi phải ký. Năm 1989, một công nhân phun thuốc tên Nguyễn Văn Bảy chết vì ngộ độc thuốc trừ sâu ở đồn điền, và tôi đã ký tờ giấy ghi \"sốt rét\". Toàn bộ chuyện năm 1986 Thịnh cất trong một phong bì màu xanh, khóa trong két sắt thư phòng.",
+      "Nếu sự thật lộ ra, ba mươi năm làm nghề của tôi sẽ chỉ còn lại một dòng: kẻ say rượu giết người rồi làm giấy tờ giả. Và thằng Quân, đứa duy nhất còn gọi tôi bằng hai tiếng \"chú Hiền\" bằng cả tấm lòng, sẽ biết người nó tin nhất đã giết mẹ nó. Đêm nay Thịnh chết, mà tôi lại là người có lý do lớn nhất để muốn anh ta im miệng. Nói ra chuyện phong bì xanh lúc này thì chẳng khác gì tự tròng dây vào cổ.",
+      "Trong bữa tối, Thịnh nói về \"những chuyện từ mười năm trước\" mà Quân phải được biết. Rồi anh ta ghé tai tôi: \"Mười giờ mười lăm qua thư phòng. Tôi có chuyện.\" Từ 20:30 đến 21:30 tôi ngồi đánh cờ với Quân ở phòng khách, trong chiếc áo len cardigan màu kem. Tôi không nhìn nổi ván cờ, thua nó hai ván. 21:30 tôi viện cớ mệt để lên phòng.",
+      "22:15 tôi rời phòng, đi cầu thang phụ xuống hành lang đông để không ai thấy. Trong thư phòng, Thịnh nói anh ta bị ung thư gan, sống không quá nửa năm, sáng mai sẽ nói hết chuyện năm 1986 với Quân và luật sư. Anh ta mở két, lấy phong bì xanh ra cho tôi xem rồi cất lại. Tôi van xin. Ông bác sĩ sáu mươi mốt tuổi quỳ xuống van xin. Thịnh chỉ nói: \"Mười năm rồi, tôi không giữ nổi nữa.\" 22:30, đồng hồ quả lắc đánh một tiếng báo mười rưỡi, anh ta bảo tôi về đi. Lúc tôi ra, anh ta còn sống, ngồi bên cốc trà gừng, mắt đỏ hoe. 22:32 tôi về tới phòng bằng cầu thang phụ.",
+      "Tôi ngồi trên giường, không thắp đèn, nghĩ xem sáng mai sẽ nhìn mặt thằng Quân thế nào. Khoảng 22:33 tôi nghe cửa phòng bà Lan, ngay đối diện, khẽ mở. Sàn gỗ kêu cót két theo bước chân đi về phía cầu thang phụ rồi xuống dưới. Tôi nhận ra mùi nước hoa hồng thoảng qua khe cửa. 22:50 điện tắt phụt, đúng lúc ấy có tiếng chân vội vã chạy lên từ cầu thang phụ, cửa phòng đối diện đóng sập lại. Rồi tôi nghe tiếng nước dội trong phòng tắm chung giữa hai phòng. Tôi chỉ nghĩ bà ấy xuống tìm chồng, hai vợ chồng lại cãi nhau.",
+      "22:52 tôi cầm đèn pin xuống phòng khách bằng cầu thang chính. 22:55 có tiếng vỡ ở phía thư phòng. 22:58 bà Lan cầm nến xuống, không còn khoác chiếc khăn choàng len kem bà quấn suốt bữa tối, người nồng mùi nước hoa. Rồi Tư vào, nói làm vỡ bình trước cửa thư phòng, gõ cửa không ai trả lời. Bà Lan gạt đi ngay: \"Anh Thịnh chắc ngủ rồi, đừng làm phiền.\" 23:00 Quân và cô Diệp xuống. Từ 23:05 bà Lan ngồi sát bên tôi cạnh lò sưởi, nói không ngớt, chưa bao giờ bà thân mật với tôi như thế. Hai lần bà hỏi tôi mấy giờ, rồi nhắc to cho cả phòng nghe: \"Mới 11 giờ 10\", rồi \"11 giờ 15 rồi đấy\".",
+      "23:30 cô Diệp hét lên. Tôi quỳ xuống bên người bạn của mình. Người còn hơi ấm dưới lớp áo dày, chiếc đồng hồ quả lắc dừng ở 23:15, và tôi đã nói theo nó: chết khoảng 15 đến 20 phút trước. Tôi ngửi thấy mùi thuốc an thần trong cốc trà gừng, mùi của chính thứ thuốc tôi kê cho bà Lan, và tôi nói to điều đó lên. Bây giờ nghĩ lại tôi mới thấy lạnh gáy: thư phòng lạnh như băng, lò sưởi đã tắt, mà đêm nay không ai nghe chuông 11 giờ. Lời khám của tôi có thể đã sai, và người đã dắt tôi đến cái giờ ấy là ai.",
+      "Trước mặt mọi người, câu chuyện của tôi phải là: \"21:30 tôi lên phòng đọc sách, không ra khỏi phòng cho đến khi mất điện, 22:52 thì xuống phòng khách. Tối nay tôi không hề vào thư phòng.\" Nếu tôi kể chuyện nghe thấy bà Lan, người ta sẽ hỏi vì sao giờ ấy tôi còn thức, còn ngồi dỏng tai, và rồi sẽ lần ra tôi đã ở trong thư phòng từ 22:15 đến 22:30. Cuốn sổ tay của Thịnh có thể ghi giờ hẹn tôi, và phong bì xanh vẫn nằm trong két. Tôi không giết Thịnh. Đêm nay tôi phải tìm ra ai đã làm, mà không để cái phong bì xanh bị mở ra trước mặt thằng Quân."
+     ],
+     "missionsText": [
+      "Bỏ phiếu trúng người thật sự đã giết Thịnh (+3 điểm).",
+      "Chuyện năm 1986 không bị lộ. Phong bì xanh vẫn nằm trong két sắt thư phòng, ở vòng điều tra 2 ai lục thư phòng là có thể rút được. Nếu đến hết ván chưa ai đưa nó ra cho cả bàn xem, tôi được +2 điểm.",
+      "Cuối ván, tôi không phải người bị cả bàn bỏ phiếu nhiều nhất (+1 điểm)."
+     ]
+    },
+    {
+     "id": "NV4",
+     "name": "Tô Ngọc Diệp",
+     "short": "Cô Diệp",
+     "age": 28,
+     "gender": "nữ",
+     "role": "Thư ký riêng, mới làm 8 tháng",
+     "look": "Sơ mi xanh, khoác áo len cardigan",
+     "room": "Phòng Diệp",
+     "color": "#4f7fa8",
+     "story": [
+      "Ở biệt thự Hoa Sứ, ai cũng gọi tôi là cô Diệp, thư ký Tô Ngọc Diệp, hai mươi tám tuổi, gõ máy chữ nhanh và ít nói. Không ai biết tên thật của tôi là Nguyễn Ngọc Diệp. Tôi lấy họ mẹ để không ai trong đồn điền này nhớ ra cái tên Nguyễn Văn Bảy.",
+      "Ba tôi là công nhân phun thuốc ở đồn điền Thịnh Phát. Năm 1989, khi tôi hai mươi mốt tuổi, ba đi làm về sau một ca phun thuốc, nôn thốc nôn tháo, rồi co giật trên chiếc chõng tre. Mấy chú cùng tổ cũng ngã bệnh. Ba mất sau hai ngày. Giấy chứng tử ghi \"sốt rét\", chữ ký bác sĩ nguệch ngoạc đến mức tôi không đọc ra tên ai. Nhà tôi nhận hai cây vàng \"tiền phúng\" kèm lời dặn đừng nói lung tung. Mẹ tôi cầm hai cây vàng đó mà khóc, vì nhà nghèo quá nên không dám trả lại.",
+      "Bảy năm sau, tôi học đánh máy, đổi họ, xin vào làm thư ký cho chính người đàn ông đã mua sự im lặng của nhà tôi. Tám tháng nay ngày nào tôi cũng gõ thư cho ông ta, pha trà cho ông ta, và chờ. Tôi tin hồ sơ về những công nhân ngã bệnh năm 1989 nằm trong két sắt thư phòng. Đó là thứ duy nhất có thể trả lại cho ba tôi một cái chết có tên thật. Tôi phải giấu mình là ai. Một đứa con gái đổi họ để lẻn vào nhà kẻ thù, đêm nay lại là người đầu tiên thấy xác ông ta: người ta chỉ cần biết đến đó là đã đủ kết tội tôi, không cần nghe thêm chữ nào.",
+      "Kỳ lạ là ông Thịnh đối xử với tôi tốt đến lạ. Bà Lan vì thế mà nhìn tôi như nhìn kẻ thù. Cậu Quân từng tán tỉnh, tôi né đi. Chỉ có chú Tư quản gia là hiền lành, hay phần cơm cho tôi. Còn bác sĩ Hiền thì tôi chỉ biết là bác sĩ của gia đình.",
+      "Tối nay trời lạnh, tôi khoác chiếc áo len cardigan màu kem mẹ đan cho, cúc sừng hai lỗ, mặc suốt bữa tối. 21:10, ông Thịnh gọi tôi vào thư phòng đọc cho tôi đánh máy tờ \"Việc sáng 25/12\". Có một dòng tôi nhớ nguyên: \"10:00 — Nói với Quân chuyện mẹ nó năm 1986. Bác sĩ Hiền phải có mặt.\" Tôi không hiểu chuyện 1986 là gì. Khi ông mở két cất bản chính, tôi thấy bên trong có ba phong bì: xanh, vàng và nâu. Phong bì nâu ghi \"Cầu Đất 1989\". Tim tôi đập mạnh đến mức tôi sợ ông nghe thấy. Tôi kịp nhìn ông xoay mã: 1, 9, 8, còn số cuối bị tay ông che mất. 21:40 ông cho tôi về.",
+      "Tôi ngồi trong phòng mình ở cánh tây, nghe cậu Quân cãi nhau với cha từ 21:45 đến 21:55, nghe chuông 10 giờ. 22:33 tôi sang cánh đông xem ông Thịnh đã đi ngủ chưa, vì tôi định nửa đêm thử mã két. Từ 22:35 đến 22:37 tôi đứng nín thở ngoài cửa thư phòng. Tôi nghe giọng ông Thịnh, lạnh tanh: \"Em tưởng mấy viên thuốc ấy làm anh ngủ được à? Sáng mai luật sư sẽ đọc hết cho cả nhà nghe.\" Rồi một giọng thì thào, nhỏ đến mức tôi không nhận ra là ai, chỉ nghe được \"...anh Thịnh... xin anh...\". Sợ bị bắt gặp, tôi rời đi. Nói ra điều này thì tôi phải thú nhận mình đứng nghe trộm, và người ta sẽ hỏi tại sao.",
+      "22:38 tôi đi thẳng qua phòng ăn vào bếp, không gặp ai trên đường. Chú Tư đang ngồi cạnh bếp lò, ấm nước đang sôi, người chú phảng phất mùi rượu. Tôi xin nước nóng rồi ngồi lại nói chuyện cho tay bớt run. 22:45 cậu Quân vào từ cửa sau, ướt sũng, giày dính bùn, xin chú Tư đừng nói với ai. 22:47 tôi về phòng. 22:50 mất điện. 22:55 có tiếng đồ vỡ.",
+      "23:00 tôi cầm đèn pin nhỏ xuống phòng khách. Mọi người đều ở đó. Bà Lan ngồi sát bên bác sĩ Hiền, nói luôn miệng, khác hẳn mọi ngày. Bà không còn khoác chiếc khăn choàng len kem lúc ăn tối, chỉ còn áo dài nhung, tóc rối, mùi nước hoa hồng nồng đến nhức đầu. Từ 23:10 đến 23:20 tôi đi lấy thêm nến. Chú Tư bảo nến dự trữ để trong tủ chăn khăn ở đầu cầu thang phụ tầng hai. Trên đường đi, tôi cởi chiếc áo len cardigan kem mẹ đan cho, vắt lên ghế trong phòng mình cho đỡ vướng. 23:20 tôi quay lại phòng khách với hai cây nến. 23:28 tôi nói sẽ mang nến cho ông chủ, thật ra là muốn biết ông đã ngủ say chưa. Cửa thư phòng không khóa. Ông nằm sấp cạnh két mở, đèn dầu trên bàn chưa thắp. Tôi chạm vào tay ông: đã lạnh. Tôi hét lên. Trong nửa phút trước khi mọi người chạy tới, tôi kịp liếc vào két: phong bì vàng đã mất, phong bì xanh và nâu vẫn còn. Phong bì của ba tôi nằm cách tay tôi một gang, và tôi đã không dám lấy.",
+      "Tôi không giết ông ta, dù bảy năm nay tôi đã mơ đến cái chết của ông ta không biết bao nhiêu lần. Câu nói tôi nghe lúc 22:35 cứ vang trong đầu: \"mấy viên thuốc ấy\". Nhưng nói ra thì tôi phải thú nhận mình đứng nghe trộm ngoài cửa, rồi người ta sẽ hỏi vì sao, và mọi chuyện sẽ dẫn đến tên thật của tôi. Đêm nay tôi phải cầm được phong bì nâu, không để ai biết tôi là con gái của ai, và nếu được, để kẻ giết người phải trả giá thay vì một người vô tội."
+     ],
+     "missionsText": [
+      "Bỏ phiếu trúng người thật sự đã giết ông Thịnh (+3 điểm).",
+      "Lấy được phong bì màu nâu trong két sắt thư phòng (danh sách công nhân ngộ độc năm 1989 và giấy chứng tử của ba tôi), và cuối ván nó đang nằm trong tay tôi (+2 điểm).",
+      "Giữ kín căn phòng của tôi: tấm ảnh ba tôi và giấy khai sinh ở vòng điều tra 2 ai lục phòng tôi là có thể tìm thấy. Nếu đến hết ván chưa ai đưa chúng ra cho cả bàn xem, tôi được +1 điểm."
+     ]
+    },
+    {
+     "id": "NV5",
+     "name": "Mai Văn Tư",
+     "short": "Chú Tư",
+     "age": 58,
+     "gender": "nam",
+     "role": "Quản gia, làm cho nhà họ Lương 32 năm",
+     "look": "Áo đen quản gia",
+     "room": "Phòng Tư",
+     "color": "#6f7a68",
+     "story": [
+      "Tôi là Mai Văn Tư, năm mươi tám tuổi, quản gia nhà họ Lương. Tôi vào làm ở đây từ năm hai mươi sáu tuổi, tính đến nay đã ba mươi hai năm. Tôi thuộc từng tiếng kẹt của cánh cửa, từng bậc thang kêu cót két, từng tiếng chuông của chiếc đồng hồ quả lắc trong thư phòng. Tối nào đúng 18 giờ tôi cũng lên dây nó và chỉnh giờ theo đài, rồi ghi vào sổ công việc. Hai chục năm nay nó chưa sai một phút.",
+      "Cậu Quân do tay tôi bế từ lúc còn đỏ hỏn. Bà Ngân mất rồi, ông chủ bận bịu, nên cậu lớn lên bên cạnh tôi nhiều hơn bên cha. Cậu hư thì tôi biết, nhưng với tôi cậu vẫn là thằng bé hay trốn ra vườn trà. Ông chủ nghiêm khắc, nhưng ông từng cưu mang tôi lúc khó, cái ơn ấy tôi chưa bao giờ quên. Bà Lan thì tôi không ưa, người đàn bà bước vào nhà khi mộ bà Ngân cỏ còn chưa xanh. Bác sĩ Hiền thì tôi quen mấy chục năm. Cô Diệp hiền lành, dễ mến, tôi hay để phần cơm cho cô.",
+      "Vợ tôi mất sớm, con trai tôi mất vì tai nạn, để lại thằng Bin. Năm 1994 thằng Bin bị bệnh tim, bác sĩ nói phải mổ ở Sài Gòn, không mổ thì không qua nổi năm. Tôi không có tiền. Tôi cũng không dám hỏi ông chủ, vì cả đời ông chưa cho ai vay một đồng. Thế là tôi làm cái việc cả đời tôi chưa từng nghĩ mình sẽ làm. Tôi lén đem bán chiếc bình men lam Chu Đậu thế kỷ 15 trong tủ kính hành lang cho một tay buôn đồ cổ, được mười tám cây vàng, rồi đặt vào đó một chiếc bình giả làm ở Bát Tràng. Thằng Bin được mổ, giờ nó chạy nhảy khỏe mạnh. Hai năm không ai hay biết. Đêm nào tôi cũng đi ngang cái tủ kính đó và cúi mặt xuống.",
+      "Nếu chuyện này lộ ra, tôi thành thằng ăn cắp già trước mặt cậu Quân. Tôi sẽ đi tù, thằng Bin không còn ai nuôi. Chưa kể, đêm nay ông chủ chết, mà tôi lại là người đập vỡ cái bình ngay trước cửa thư phòng. Người ta sẽ chẳng cần hỏi thêm gì.",
+      "Tối nay trong bữa ăn, ông chủ nói trước mặt mọi người: \"Tư, trước 11 giờ đêm nay mang cái bình Chu Đậu vào thư phòng, mai luật sư xem để định giá.\" Tôi cầm muôi canh mà tay run. Một người biết xem đồ cổ chỉ cần lật đáy bình là biết. 21:00 tôi mang ấm trà vào thư phòng, ông dặn lại lần nữa: \"Trước 11 giờ mang cái bình vào đây.\" Tôi quyết định rồi: cái bình sẽ \"vô tình\" vỡ.",
+      "Tôi rửa bát đến 21:50 thì bà Lan xuống bếp tự pha trà gừng, không cho tôi đụng tay vào. Tôi thấy bà lấy từ túi áo ra một gói giấy nhỏ, quay lưng về phía tôi. Từ 22:00 đến 22:30 tôi ngồi trong phòng riêng sau bếp, uống mấy chén rượu cho có gan. 22:00 nghe chuông đồng hồ. 22:20 nghe cửa sau bếp kẹt mở, có ai đó ra ngoài. 22:30 tôi ra bếp đun nước. 22:38 cô Diệp vào xin nước nóng rồi ngồi lại nói chuyện, cô có vẻ bồn chồn lắm. 22:45 cậu Quân vào cửa sau, ướt như chuột lột, giày đầy bùn, xin tôi đừng nói với ai. Tôi gật đầu, như mọi lần. 22:47 cô Diệp về phòng, cậu Quân lên lầu, tôi ngồi lại một mình.",
+      "22:50 mất điện. Tôi nghĩ trời giúp mình. 22:52 tôi thắp nến, lên hành lang đông, lấy cái bình trong tủ kính. 22:55, trước cửa thư phòng, tôi buông tay cho nó rơi xuống sàn đá. Tiếng vỡ vang cả nhà. Tôi gõ cửa: \"Ông ơi, con lỡ tay làm vỡ bình.\" Không ai trả lời. Khe cửa tối om, không một tia sáng. Tôi nghĩ ông đã ngủ nên không dám mở cửa. Giờ nghĩ lại, giá lúc ấy tôi mở cửa ra...",
+      "22:58 tôi về phòng khách. Bác sĩ Hiền ngồi đó với cây đèn pin, rồi bà Lan cầm nến xuống, đi từ cầu thang chính, tay bà run đến mức sáp nến nhỏ cả xuống thảm. Bà Lan bảo đừng làm phiền ông chủ. 23:00 cậu Quân và cô Diệp xuống. Chính lúc ấy tôi thấy có gì đó sai: đáng lẽ phải có chuông 11 giờ từ thư phòng vọng ra, vậy mà cả nhà ngồi đó không ai nghe thấy gì. Cái đồng hồ ấy chưa bao giờ sai. Từ 23:05 đến 23:25 tôi ra nhà kho sau bếp tìm đèn bão, một mình, lục mãi mới thấy. 23:25 tôi quay lại phòng khách, năm phút sau thì nghe cô Diệp hét.",
+      "Tôi không giết ông chủ. Tôi là kẻ trộm, nhưng không phải kẻ giết người. Đêm nay tôi phải giữ kín chuyện cái bình, và bằng mọi giá không để ai đổ tội cho cậu Quân."
+     ],
+     "missionsText": [
+      "Bỏ phiếu trúng người thật sự đã giết ông chủ (+3 điểm).",
+      "Giấu chuyện tôi lén bán chiếc bình men lam Chu Đậu của ông chủ để lấy tiền mổ tim cho thằng cháu. Tờ biên nhận bán bình và giấy ra viện của cháu đang nằm trong phòng tôi, ở vòng điều tra 2 ai lục phòng tôi là có thể tìm thấy. Nếu đến hết ván chưa ai đưa chúng ra cho cả bàn xem, tôi được +2 điểm.",
+      "Bảo vệ cậu Quân: cuối ván, cậu ấy không phải người bị cả bàn bỏ phiếu nhiều nhất (+1 điểm)."
+     ]
+    }
+   ],
+   "cards": {
+    "scene": [
+     {
+      "id": "V1-01",
+      "star": false,
+      "loc": "Thư phòng",
+      "title": "Thi thể",
+      "text": "Ông Thịnh nằm sấp trước két sắt mở hé, đầu hướng vào két. Vết thương sâu ở sau đầu, lệch về bên phải. Không có dấu vật lộn. Dưới gầm bàn có chiếc chặn giấy bằng đồng hình con nghê, nặng chừng 1,5 kg, đáy dính máu, có vẻ đã bị lau qua. Két sắt mở hé, bên trong còn một phong bì xanh và một phong bì nâu; ngăn trên có một vệt sạch bụi hình chữ nhật cỡ một phong bì, như vừa có thứ bị lấy đi.",
+      "kind": "Then chốt",
+      "gm": "Bị đánh từ phía sau, vết bên phải: người ra tay thuận tay phải. Quân thuận tay trái. Thứ bị lấy khỏi két là phong bì vàng (báo cáo thám tử về bà Lan)."
+     },
+     {
+      "id": "V1-02",
+      "star": false,
+      "loc": "Thư phòng",
+      "title": "Đồng hồ quả lắc",
+      "text": "Kim chỉ 23:15. Quả lắc đứng yên; giữa quả lắc và thành hộp có chèn một mẩu giấy gấp nhỏ. Mặt kính nguyên, đồng hồ không đổ.",
+      "kind": "Then chốt",
+      "gm": "Đồng hồ bị dừng có chủ ý. Giờ 23:15 là giả."
+     },
+     {
+      "id": "V1-03",
+      "star": false,
+      "loc": "Thư phòng",
+      "title": "Đèn dầu",
+      "text": "Trên bàn có đèn dầu đầy dầu, bấc trắng chưa từng cháy. Hộp diêm bên cạnh còn nguyên, chưa que nào bị quẹt. Lò sưởi đã tắt, tro nguội.",
+      "kind": "Then chốt",
+      "gm": "Nếu ông Thịnh còn sống và còn thức lúc mất điện 22:50, ông đã thắp đèn."
+     }
+    ],
+    "r1": [
+     {
+      "id": "V1-04",
+      "star": false,
+      "loc": "Thư phòng",
+      "title": "Cốc trà gừng",
+      "text": "Cốc trà gừng mật ong còn khoảng ba phần tư. Đáy có cặn bột trắng, mùi đắng của thuốc.",
+      "kind": "Nhiễu",
+      "gm": "Có thuốc ngủ của Lan, nhưng ông Thịnh chỉ uống vài ngụm nên còn thức khi Lan quay lại lúc 22:34."
+     },
+     {
+      "id": "V1-06",
+      "star": false,
+      "loc": "Thư phòng",
+      "title": "Bản đánh máy",
+      "text": "Tờ \"VIỆC SÁNG 25/12\": 9:00 Luật sư Phạm, ký di chúc mới, đưa luật sư phong bì vàng. 10:00 Nói với Quân chuyện mẹ nó năm 1986, bác sĩ Hiền phải có mặt. 11:00 Tư: chuyện cái bình. 14:00 Gọi Cầu Đất hỏi lô đất 20 ha, ai đã đến xem? Phong bì nâu: gửi luật sư mang về Sài Gòn.",
+      "kind": "Động cơ",
+      "gm": "Cho cả năm người một động cơ."
+     },
+     {
+      "id": "V1-08",
+      "star": false,
+      "loc": "Hành lang đông",
+      "title": "Mảnh bình vỡ",
+      "text": "Mảnh gốm men lam vương đầy sàn trước cửa thư phòng, có vài giọt sáp nến. Một mảnh đáy in mực xanh: \"Bát Tràng 1993\".",
+      "kind": "Động cơ",
+      "gm": "Bình Chu Đậu thế kỷ 15 là đồ giả. Trỏ về Tư."
+     },
+     {
+      "id": "V1-09",
+      "star": false,
+      "loc": "Hành lang đông",
+      "title": "Cầu thang phụ",
+      "text": "Trên tay vịn cầu thang phụ (nối hành lang đông với tầng 2), ngang tầm tay có một vệt nâu đỏ nhỏ đã khô.",
+      "kind": "Then chốt",
+      "gm": "Hung thủ rời hiện trường lên tầng 2. Tầng 2 có phòng Lan, Quân, Hiền."
+     },
+     {
+      "id": "V1-10",
+      "star": false,
+      "loc": "Vườn",
+      "title": "Dấu giày",
+      "text": "Dưới cửa sổ thư phòng có dấu giày nam cỡ lớn in trên bùn đỏ, mũi giày quay vào cửa sổ, rồi đi tiếp về phía cửa sau bếp. Cửa sổ vẫn cài chốt từ bên trong, rèm hở một khe, bậu cửa khô ráo: người này chỉ đứng ngoài nhìn vào.",
+      "kind": "Nhiễu",
+      "gm": "Của Quân, lúc nhìn trộm qua khe rèm. Cửa cài trong nên không ai vào thư phòng từ vườn."
+     },
+     {
+      "id": "V1-11",
+      "star": false,
+      "loc": "Vườn",
+      "title": "Cổng sau",
+      "text": "Ở cổng sau có một đầu lọc thuốc lá Jet còn mới, đúng loại Quân hút cả tối ở phòng khách, và vết bánh xe máy lạ trên đất ướt, như vừa có người đi xe máy tới rồi quay về.",
+      "kind": "Nhiễu",
+      "gm": "Quân ra cổng sau gặp người đòi nợ (Hai Sẹo). Nối với giấy nợ ở phòng Quân."
+     },
+     {
+      "id": "V1-13",
+      "star": false,
+      "loc": "Bếp",
+      "title": "Sổ công việc của chú Tư",
+      "text": "\"24/12. 18:00 lên dây, chỉnh giờ đồng hồ thư phòng theo đài, đúng giờ. Đồng hồ đánh chuông mỗi giờ, một tiếng mỗi nửa giờ.\"",
+      "kind": "Then chốt",
+      "gm": "Đồng hồ chạy đúng. Nếu chạy đến 23:15 thì phải có chuông 23:00, mà không ai nghe."
+     },
+     {
+      "id": "V1-14",
+      "star": false,
+      "loc": "Phòng khách",
+      "title": "Gói giấy cạnh lò sưởi",
+      "text": "Trong sọt rác cạnh lò sưởi phòng khách có một gói giấy nhỏ vo tròn, còn dính bột trắng. Giấy in tên một nhà thuốc ở Đà Lạt và dòng \"Đơn của bà Hà Thu Lan\".",
+      "kind": "Nhiễu",
+      "gm": "Lan bỏ thuốc ngủ vào trà gừng. Thuốc không giết ông Thịnh, nhưng cho thấy Lan muốn ông ngủ say để vào lấy phong bì vàng."
+     },
+     {
+      "id": "V1-15",
+      "star": false,
+      "loc": "Hành lang đông",
+      "title": "Tủ kính",
+      "kind": "Động cơ",
+      "text": "Tủ kính ở hành lang đông còn một chỗ trống trên đế gỗ, tấm nhãn đồng ghi \"Bình men lam Chu Đậu, thế kỷ 15\". Chốt tủ có vết cạy cũ đã được đánh xi che lại. Lớp bụi dưới đế bình mỏng hơn hẳn các ngăn khác, như chiếc bình từng bị nhấc ra rồi đặt cái khác vào.",
+      "gm": "Bình thật đã bị đánh tráo từ lâu. Cùng mảnh \"Bát Tràng 1993\" chỉ về bí mật của Tư."
+     },
+     {
+      "id": "V1-16",
+      "star": false,
+      "loc": "Bếp",
+      "title": "Hai chiếc chén",
+      "kind": "Hỗ trợ",
+      "text": "Trên bàn bếp có ấm nước gần cạn và hai chiếc chén: một chén nước gừng còn vết son môi nhạt, một chén rượu thuốc. Hai chiếc ghế kéo sát nhau cạnh bếp lò. Cây nến trên bàn cháy dở, sáp chảy thành vệt dài.",
+      "gm": "Diệp và Tư ngồi cùng nhau trong bếp từ 22:38 đến 22:47, làm chứng cho nhau đúng lúc án mạng xảy ra."
+     }
+    ],
+    "twist": [
+     {
+      "id": "T-01",
+      "star": false,
+      "loc": "Thư phòng",
+      "title": "Lật thi thể",
+      "text": "Khi lật thi thể để đặt lên sofa, mọi người thấy bàn tay phải ông Thịnh nắm chặt một túm tua len màu kem, sợi dài, đứt ra từ mép một món đồ đan bằng len.",
+      "kind": "Then chốt",
+      "gm": "Tua khăn choàng len kem của Lan. Người chơi dễ nghĩ đến áo len kem của Hiền hoặc Diệp, nhưng áo cardigan không có tua."
+     },
+     {
+      "id": "T-02",
+      "star": false,
+      "loc": "Thư phòng",
+      "title": "Thư bệnh viện",
+      "text": "Trong túi áo gi-lê của ông Thịnh: thư của Bệnh viện Chợ Rẫy, ngày 2/12/1996: \"Ung thư gan giai đoạn cuối, tiên lượng 3 đến 6 tháng.\"",
+      "kind": "Động cơ",
+      "gm": "Giải thích vì sao ông muốn nói hết sự thật. Hiền không phải người khám cho ông."
+     },
+     {
+      "id": "T-03",
+      "star": false,
+      "loc": "Thư phòng",
+      "title": "Bản nháp di chúc mới",
+      "text": "Trong ngăn kéo bàn: \"Quân thừa kế đồn điền, với điều kiện không bán đất trong 10 năm. Lan: căn nhà ở Sài Gòn, không gì thêm. Một phần ba vàng và tiền: cho con gái của Nguyễn Văn Bảy, công nhân đồn điền mất năm 1989, để chuộc lỗi. Tư: 5 cây vàng cho thằng Bin chữa bệnh.\"",
+      "kind": "Động cơ",
+      "gm": "Lan mất gần hết. Bất ngờ cho Diệp và Tư."
+     }
+    ],
+    "r2": [
+     {
+      "id": "V2-01",
+      "star": true,
+      "loc": "Thư phòng",
+      "title": "Sổ tay da",
+      "text": "Rơi khuất dưới gầm bàn. Trang cuối, nét bút máy: \"24/12. 22h15 — D. Phải nói cho xong, trước khi Quân nghe từ người khác.\"",
+      "kind": "Then chốt",
+      "gm": "D là \"Doctor\", Hiền vào thư phòng 22:15 đến 22:30. Nhưng 22:35 ông Thịnh còn nói chuyện với người khác (lời Diệp), nên cuộc hẹn này không phải lúc án mạng. Thẻ mồi nghi Hiền."
+     },
+     {
+      "id": "V2-02",
+      "star": false,
+      "loc": "Thư phòng",
+      "title": "Mẩu giấy chèn quả lắc",
+      "text": "Mở ra là một tờ nháp đánh máy bị vò, cùng nội dung tờ \"Việc sáng 25/12\" nhưng gõ sai vài chữ. Sọt rác thư phòng còn mấy tờ giống hệt.",
+      "kind": "Nhiễu",
+      "gm": "Kẻ chỉnh đồng hồ dùng giấy có sẵn tại chỗ. Dễ khiến người chơi nghi Diệp."
+     },
+     {
+      "id": "V2-03",
+      "star": false,
+      "loc": "Thư phòng",
+      "title": "Phong bì xanh",
+      "text": "Ghi \"1986\". Giấy tờ viết tay của ông Thịnh: đêm 14/3/1986 bác sĩ Hiền say rượu, tiêm cho bà Ngân liều thuốc gấp mười, rồi ký giấy chứng tử ghi nhồi máu cơ tim. Kèm vỏ ống thuốc cũ.",
+      "kind": "Động cơ",
+      "gm": "Bí mật của Hiền. Động cơ mạnh nhưng phong bì vẫn còn trong két: hung thủ không lấy nó."
+     },
+     {
+      "id": "V2-04",
+      "star": false,
+      "loc": "Thư phòng",
+      "title": "Phong bì nâu",
+      "text": "Ghi \"Cầu Đất 1989\". Danh sách 7 công nhân ngộ độc sau đợt phun thuốc tháng 8/1989, một người chết: Nguyễn Văn Bảy. Kèm bản sao giấy chứng tử ghi \"sốt rét\", chữ ký: BS Đỗ Văn Hiền.",
+      "kind": "Động cơ",
+      "gm": "Nối Hiền với chuyện 1989. Mồi nghi Hiền và Diệp."
+     },
+     {
+      "id": "V2-05",
+      "star": false,
+      "loc": "Phòng Quân",
+      "title": "Giày và áo khoác",
+      "text": "Dưới gầm giường: đôi giày da cỡ 42 ướt sũng, đế bám bùn đỏ. Áo khoác dạ nâu treo trên ghế, ướt, đủ cúc (cúc sừng 4 lỗ). Đồng hồ đeo tay trên bàn, dây mòn theo kiểu đeo tay phải.",
+      "kind": "Hỗ trợ",
+      "gm": "Quân ra vườn. Cúc 4 lỗ khác cúc ở T-01. Đeo đồng hồ tay phải: thuận tay trái."
+     },
+     {
+      "id": "V2-06",
+      "star": false,
+      "loc": "Phòng Quân",
+      "title": "Giấy ủy quyền",
+      "text": "Giấy ủy quyền bán 20 ha đất ở Cầu Đất ngày 10/12/1996, ký tên Lương Bá Thịnh, nét chữ ký nghiêng khác thường. Kèm mảnh giấy: \"Hai Sẹo: 60 cây. Hạn cuối Tết.\"",
+      "kind": "Động cơ",
+      "gm": "Bí mật của Quân."
+     },
+     {
+      "id": "V2-07",
+      "star": false,
+      "loc": "Phòng Lan",
+      "title": "Vỉ thuốc và thư",
+      "text": "Vỉ Diazepam 5 mg, đơn của BS Đỗ Văn Hiền, vỉ mới mở hôm qua đã mất 3 viên. Thư viết dở: \"Anh Khoa yêu, sau Tết em sẽ rời khỏi ngôi nhà này. Chỉ cần lấy lại được cái phong bì...\"",
+      "kind": "Động cơ",
+      "gm": "1 viên đêm qua, 2 viên tối nay. Lan muốn lấy lại phong bì vàng."
+     },
+     {
+      "id": "V2-08",
+      "star": false,
+      "loc": "Phòng Lan",
+      "title": "Lò sưởi nhỏ và tủ áo",
+      "text": "Trong lò sưởi nhỏ của phòng: tro giấy còn hơi ấm, một mảnh chưa cháy hết: \"...anh Khoa... phòng trà... khoảng 40 cây...\", cạnh đó là một góc phong bì màu vàng. Dưới đáy tủ áo, cuộn tròn sau mấy chiếc áo dài: chiếc khăn choàng len màu kem, mép khăn bị giật đứt mất một túm tua, một góc khăn có vết nâu sẫm như vừa lau thứ gì.",
+      "kind": "Then chốt",
+      "gm": "Phong bì vàng bị lấy từ két đã được đốt ở đây. Tua khăn khớp T-01. Vết nâu là máu lau chặn giấy."
+     },
+     {
+      "id": "V2-09",
+      "star": false,
+      "loc": "Hành lang tầng 2",
+      "title": "Phòng tắm chung",
+      "text": "Giữa phòng bà Lan và phòng bác sĩ Hiền có một phòng tắm nhỏ dùng chung. Chậu sứ còn nước pha màu hồng nhạt chưa đổ. Chiếc khăn mặt trắng vắt trên thành chậu loang mấy vệt nâu, thoang thoảng mùi nước hoa hồng.",
+      "kind": "Hỗ trợ",
+      "gm": "Lan rửa tay sau 22:50. Mùi nước hoa hồng của Lan. Hiền nghe tiếng nước dội lúc ấy."
+     },
+     {
+      "id": "V2-10",
+      "star": false,
+      "loc": "Phòng Diệp",
+      "title": "Ảnh và giấy tờ",
+      "text": "Ảnh một người đàn ông mặc áo công nhân Thịnh Phát, mặt sau ghi \"Ba — Cầu Đất 1988\". Giấy khai sinh: Nguyễn Ngọc Diệp, cha Nguyễn Văn Bảy, mẹ Tô Thị Hạnh. Sổ tay ghi \"1 9 8 ?\". Đèn pin và đôi găng tay vải để sẵn. Trên lưng ghế vắt một chiếc áo len cardigan màu kem cỡ nhỏ, cúc sừng, đủ cúc, không có tua, khô và sạch.",
+      "kind": "Then chốt",
+      "gm": "Diệp là con ông Bảy và định mở két. Áo len của Diệp không có tua, không liên quan T-01."
+     },
+     {
+      "id": "V2-11",
+      "star": false,
+      "loc": "Phòng Tư",
+      "title": "Biên nhận",
+      "text": "Biên nhận viết tay: \"Nhận bình men lam Chu Đậu, 18 cây vàng, 6/1994.\" Kèm giấy ra viện Bệnh viện Nhi Đồng 1 của bé Mai Văn Bin, mổ tim tháng 7/1994.",
+      "kind": "Động cơ",
+      "gm": "Bí mật của Tư."
+     },
+     {
+      "id": "V2-12",
+      "star": true,
+      "loc": "Hành lang tầng 2",
+      "title": "Vị trí các phòng",
+      "text": "Cửa phòng bà Lan và phòng khách của bác sĩ Hiền đối diện nhau, cách đầu cầu thang phụ ba bước. Sàn gỗ thông cũ, bước lên là kêu cót két. Ngồi trong phòng bà Lan nghe rõ ai đi lại ngoài hành lang.",
+      "kind": "Hỗ trợ",
+      "gm": "Củng cố lời khai của Hiền về tiếng bước chân từ phòng Lan lúc 22:33 và 22:50."
+     },
+     {
+      "id": "V2-13",
+      "star": false,
+      "loc": "Phòng Hiền",
+      "title": "Áo len và lá thư dở",
+      "kind": "Hỗ trợ",
+      "text": "Chiếc áo len cardigan màu kem cỡ lớn treo trên móc, đủ năm cúc sừng, không có tua, khô ráo, không một vết bẩn. Trên bàn có lá thư viết dở, nét chữ run: \"Quân, chú có lỗi với mẹ con. Chú không mong con tha thứ...\". Lò sưởi nhỏ nguội lạnh, không có tro mới.",
+      "gm": "Hiền có tội với bà Ngân nhưng áo len nguyên vẹn, lò sưởi không đốt gì: không phải hung thủ."
+     }
+    ]
+   },
+   "ballot": {
+    "culprit": {
+     "label": "Ai là hung thủ?",
+     "answer": "NV2"
+    },
+    "time": {
+     "label": "Ông Thịnh chết trước hay sau lúc mất điện 22:50?",
+     "options": [
+      {
+       "id": "before",
+       "text": "Trước 22:50"
+      },
+      {
+       "id": "after",
+       "text": "Sau 22:50"
+      }
+     ],
+     "answer": "before",
+     "scoreText": "Đúng thời điểm (trước 22:50)"
+    },
+    "motive": {
+     "label": "Động cơ của hung thủ là gì?",
+     "options": [
+      {
+       "id": "m1986",
+       "text": "Che giấu cái chết của bà Ngân năm 1986"
+      },
+      {
+       "id": "money",
+       "text": "Giành tài sản trước khi di chúc mới được lập"
+      },
+      {
+       "id": "m1989",
+       "text": "Trả thù cho cái chết của công nhân năm 1989"
+      },
+      {
+       "id": "affair",
+       "text": "Ngăn bí mật ngoại tình và tiền bạc bị lộ"
+      }
+     ],
+     "answer": "affair"
+    }
+   },
+   "scoring": {
+    "innocent": {
+     "culprit": 3,
+     "time": 1,
+     "motive": 1
+    },
+    "missions": {
+     "NV1": [
+      {
+       "type": "cardHidden",
+       "card": "V2-06",
+       "pts": 2,
+       "text": "Giữ kín được giấy ủy quyền bán đất giả chữ ký"
+      },
+      {
+       "type": "notTopVoted",
+       "who": "NV1",
+       "pts": 1,
+       "text": "Quân không bị nhiều phiếu nhất"
+      }
+     ],
+     "NV2": [
+      {
+       "type": "notTopVoted",
+       "who": "NV2",
+       "pts": 5,
+       "text": "Bà Lan không bị nhiều phiếu nhất"
+      },
+      {
+       "type": "majority",
+       "q": "time",
+       "value": "after",
+       "pts": 2,
+       "text": "Đa số tin ông Thịnh chết sau 22:50"
+      },
+      {
+       "type": "cardHidden",
+       "card": "V2-08",
+       "pts": 1,
+       "text": "Giữ kín được tro phong bì vàng và chiếc khăn choàng"
+      }
+     ],
+     "NV3": [
+      {
+       "type": "cardHidden",
+       "card": "V2-03",
+       "pts": 2,
+       "text": "Giữ kín được phong bì xanh chuyện năm 1986"
+      },
+      {
+       "type": "notTopVoted",
+       "who": "NV3",
+       "pts": 1,
+       "text": "Bác sĩ Hiền không bị nhiều phiếu nhất"
+      }
+     ],
+     "NV4": [
+      {
+       "type": "holdsCard",
+       "card": "V2-04",
+       "pts": 2,
+       "text": "Cuối ván đang giữ phong bì nâu"
+      },
+      {
+       "type": "cardHidden",
+       "card": "V2-10",
+       "pts": 1,
+       "text": "Giữ kín được ảnh ba và giấy khai sinh"
+      }
+     ],
+     "NV5": [
+      {
+       "type": "cardHidden",
+       "card": "V2-11",
+       "pts": 2,
+       "text": "Giữ kín được biên nhận bán bình"
+      },
+      {
+       "type": "notTopVoted",
+       "who": "NV1",
+       "pts": 1,
+       "text": "Cậu Quân không bị nhiều phiếu nhất"
+      }
+     ]
+    }
+   },
+   "solution": {
+    "summary": "Hung thủ là bà Hà Thu Lan. Bà đánh chết ông Thịnh lúc khoảng 22:40, không phải 23:15, rồi chỉnh đồng hồ quả lắc để tạo giờ chết giả vào lúc mình đang ngồi cạnh bác sĩ Hiền, nhằm cướp lại phong bì vàng: báo cáo thám tử về chuyện ngoại tình và 40 cây vàng.",
+    "chain": [
+     [
+      "Giờ 23:15 là giả",
+      "Quả lắc bị chèn giấy, đồng hồ không đổ (V1-02). Đồng hồ chạy đúng và đánh chuông mỗi giờ (V1-13), nhưng lúc 23:00 cả nhà ngồi ở phòng khách mà không ai nghe chuông. Vậy đồng hồ đã dừng trước 23:00."
+     ],
+     [
+      "Ai được lợi từ giờ giả",
+      "Chỉ Lan và Hiền có chứng cớ ngoại phạm chắc chắn lúc 23:15. Lan là người bám lấy Hiền, hỏi giờ rồi nói to hai lần. Hiền chỉ đọc giờ chết theo chiếc đồng hồ đã dừng."
+     ],
+     [
+      "Giờ chết thật 22:37 đến 22:50",
+      "22:30 Hiền rời đi khi ông Thịnh còn sống (lời Hiền). 22:35 đến 22:37 ông Thịnh còn nói \"mấy viên thuốc ấy\" với một người thì thào (lời Diệp). Khoảng 22:40 có bóng người mảnh khoác đồ sáng màu đứng sau lưng ông (lời Quân). Đèn dầu chưa thắp (V1-03), 22:55 khe cửa tối và không ai trả lời (lời Tư). Cốc trà còn ba phần tư (V1-04) nên ông còn thức."
+     ],
+     [
+      "Loại trừ",
+      "Diệp và Tư ở cùng nhau trong bếp 22:38 đến 22:47 (V1-16). Quân ở ngoài vườn, cửa sổ cài trong (V1-10), và thuận tay trái (V2-05). Hiền về phòng 22:32, áo len nguyên vẹn, không có tua, lò sưởi không đốt gì (V2-13). Phong bì xanh của Hiền còn trong két (V2-03): kẻ giết người lấy đi phong bì vàng, phong bì về chính mình."
+     ],
+     [
+      "Xác nhận Lan",
+      "Túm tua len kem trong tay nạn nhân (T-01) khớp chiếc khăn choàng rách giấu trong tủ áo phòng Lan, cùng tro phong bì vàng trong lò sưởi (V2-08). Chậu nước hồng và khăn mặt có mùi nước hoa hồng ở phòng tắm chung (V2-09). Vết máu cầu thang phụ (V1-09) và tiếng bước chân từ phòng Lan lúc 22:33 và 22:50 (lời Hiền, V2-12). Lan xuống lúc 22:58 đã bỏ khăn choàng (lời Quân, Hiền, Diệp)."
+     ],
+     [
+      "Động cơ",
+      "Báo cáo thám tử trong phong bì vàng: ngoại tình với anh Khoa, 40 cây vàng (V2-08, V2-07). Sáng mai luật sư sẽ nhận phong bì vàng (V1-06), di chúc mới gạch gần hết phần của Lan (T-03)."
+     ]
+    ],
+    "epilogue": [
+     {
+      "who": "NV5",
+      "say": "Chú Tư. Ba mươi hai năm trung thành, một lần trộm. Chú bán chiếc bình Chu Đậu để cứu đứa cháu bị bệnh tim, rồi đập vỡ chiếc bình giả lúc mười giờ năm mươi lăm. Nhưng trong bản di chúc mới, ông Thịnh để lại năm cây vàng, cho thằng Bin chữa bệnh. Ông chủ đã biết. Và đã tha thứ.",
+      "audio": "epi-0",
+      "mood": "calm"
+     },
+     {
+      "who": "NV3",
+      "say": "Bác sĩ Hiền. Năm 1986, say rượu, ông tiêm nhầm liều gấp mười, và bà Ngân không qua khỏi. Đêm ấy ông đã quỳ xuống van xin người bạn sắp chết. Ông rời thư phòng lúc mười giờ rưỡi, khi Thịnh vẫn còn sống. Và một giờ sau, ông nhìn chiếc đồng hồ đã chết, đọc lên một giờ chết sai, mà không biết mình đang làm chứng cho kẻ giết người.",
+      "mood": "calm",
+      "audio": "HSVIP1-epi-1"
+     },
+     {
+      "who": "NV1",
+      "say": "Quân. Nợ cờ bạc, một chữ ký giả, và một cuộc hẹn dưới mưa ở cổng sau. Trên đường về, anh đã đứng dưới cửa sổ thư phòng, và nhìn thấy kẻ giết cha mình qua khe rèm. Anh đã không gõ cửa sổ.",
+      "audio": "epi-2",
+      "mood": "calm"
+     },
+     {
+      "who": "NV4",
+      "say": "Cô Diệp. Tên thật là Nguyễn Ngọc Diệp, con gái người công nhân chết năm 1989. Cô vào nhà kẻ thù để tìm một tờ giấy. Nhưng ông Thịnh biết cô là ai từ lâu. Bản di chúc mới để lại cho cô một phần ba tài sản. Để chuộc lỗi.",
+      "mood": "calm",
+      "audio": "HSVIP1-epi-3"
+     },
+     {
+      "who": "NV2",
+      "say": "Và bà Lan. Người tình ở Sài Gòn, bốn mươi cây vàng, và một gói thuốc ngủ trong cốc trà gừng. Nhưng ông Thịnh chỉ nhấp vài ngụm. Khi bà bước vào thư phòng để lấy lại phong bì vàng, ông vẫn còn thức, và đang chờ bà. Chiếc chặn giấy hình con nghê. Kim đồng hồ vặn tới mười một giờ mười lăm. Rồi bà ngồi xuống cạnh bác sĩ Hiền, và nói to giờ, hai lần. Kẻ giết người đã mượn chính miệng ông bác sĩ để đọc giờ chết giả.",
+      "mood": "slow",
+      "audio": "HSVIP1-epi-4"
+     }
+    ],
+    "debrief": [
+     "Đâu là manh mối bạn đã bỏ qua?",
+     "Lời khai nào bạn giấu mà nếu nói ra sớm sẽ phá án nhanh hơn? (Thường là Hiền và Diệp: một người nghe thấy tiếng bước chân, một người nghe thấy câu nói về mấy viên thuốc.)"
+    ]
+   }
+  }
  }
 };

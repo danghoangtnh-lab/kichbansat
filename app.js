@@ -57,7 +57,13 @@
 
   // ảnh minh họa: images/<vụ án>/<mã>.webp, danh sách ảnh đang có nằm trong manifest.json (thiếu ảnh thì giao diện vẫn chạy)
   const IMG = { have: {} };
-  const img = (key) => (IMG.have[key] ? "images/" + CASE.id + "/" + key + ".webp?v=" + IMG.have[key] : null);
+  // phòng có bản riêng: ảnh <mã phòng>-<mã>.webp nếu có; mã nằm trong imgOwn của bản riêng thì không dùng ảnh bản gốc (vật chứng đã khác)
+  const img = (key) => {
+    const vr = CASE.__variant, vk = vr && vr + "-" + key;
+    if (vk && IMG.have[vk]) return "images/" + CASE.id + "/" + vk + ".webp?v=" + IMG.have[vk];
+    if (vr && (CASE.imgOwn || []).includes(key)) return null;
+    return IMG.have[key] ? "images/" + CASE.id + "/" + key + ".webp?v=" + IMG.have[key] : null;
+  };
   fetch("images/" + CASE.id + "/manifest.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).then((m) => {
     IMG.have = m || {}; renderHome(); if (ui.view) { lastContentKey = ""; render(); }
   }).catch(() => {});
@@ -472,6 +478,7 @@
       store.set("kbs-case", msg.view.caseId);
       const u = new URL(location.href); u.searchParams.set("vu", msg.view.caseId); u.searchParams.set("room", msg.view.code); location.replace(u.toString()); return;
     }
+    if (msg.t === "view" && msg.view && msg.view.code) { const was = CASE.__variant; KbsEngine.applyVariant(CASE, msg.view.code); if (CASE.__variant !== was) lastContentKey = ""; }
     if (msg.t === "view") { ui.view = msg.view; ui.receivedAt = Date.now(); render(); }
     else if (msg.t === "fx") handleFx(msg.fx);
     else if (msg.t === "becomeHost" && client && msg.state && msg.state.hostPid === PID) {
@@ -526,6 +533,7 @@
 
   // ================= HIỂN THỊ PHÒNG =================
   function enterRoom(code) {
+    KbsEngine.applyVariant(CASE, code); // phòng VIP có bản riêng (hung thủ khác)
     $("#home").hidden = true; $("#room").hidden = false;
     $("#caseTitleSmall").textContent = CASE.title;
     $("#caseBrand").textContent = CASE.brand || CASE.title.split(" ").slice(-2).join(" ");
