@@ -1132,8 +1132,8 @@ window.KBS_CASES["hoa-su"] = {
       "mood": "slow"
      },
      {
-      "say": "Công an sẽ tới khi trời sáng. Trước đó, các người có thể khám xét căn nhà. Ba điều đầu tiên, ai bước vào thư phòng cũng thấy.",
-      "audio": "search1-1"
+      "say": "Công an sẽ tới khi trời sáng. Trước đó, các người có thể khám xét căn nhà. Ba điều đầu tiên, ai bước vào nhà kho cũng thấy.",
+      "audio": "VIP-search1-1"
      },
      {
       "sfx": "paper",
