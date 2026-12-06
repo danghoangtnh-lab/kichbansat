@@ -1,4 +1,4 @@
-# Biến thể HSVIP2: chú Tư là hung thủ. Bẫy cho người chơi cũ: ông Thịnh chết SAU 22:50; lời khai và sổ đồng hồ của Tư dẫn sai.
+# Bản riêng cho cả 4 phòng VIP (HSVIP1-4): chú Tư là hung thủ. Bẫy cho người chơi cũ: ông Thịnh chết SAU 22:50; lời khai và sổ đồng hồ của Tư dẫn sai.
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chung import *
 ch = chars(); cs = cards(); E = epi()
@@ -122,4 +122,4 @@ solution = {
 ],
 "debrief": ["Bạn có dừng lại ở chiếc đồng hồ, như lần trước?", "Ngọn đèn dầu và chốt tủ kính: ai đã nhìn thấy mà bỏ qua?"]
 }
-save("HSVIP2", dict(vip_extra(), **{"imgOwn": ["V1-03", "V1-04", "V1-08", "V1-15", "T-01", "V2-08", "V2-11"], "characters": [ch[k] for k in ["NV1","NV2","NV3","NV4","NV5"]], "cards": cs, "ballot": ballot, "scoring": sc, "solution": solution}))
+save("VIP", dict(vip_extra(), **{"rooms": ["HSVIP1", "HSVIP2", "HSVIP3", "HSVIP4"], "imgOwn": ["V1-03", "V1-04", "V1-08", "V1-15", "T-01", "V2-08", "V2-11"], "characters": [ch[k] for k in ["NV1","NV2","NV3","NV4","NV5"]], "cards": cs, "ballot": ballot, "scoring": sc, "solution": solution}))

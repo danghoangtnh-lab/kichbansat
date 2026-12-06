@@ -1,5 +1,5 @@
 {
- "room": "HSVIP2",
+ "room": "VIP",
  "title": "Đêm cuối ở biệt thự Hoa Sứ · Hồ sơ mở lại",
  "narration": {
   "intro": [
@@ -218,6 +218,12 @@
    }
   ]
  },
+ "rooms": [
+  "HSVIP1",
+  "HSVIP2",
+  "HSVIP3",
+  "HSVIP4"
+ ],
  "imgOwn": [
   "V1-03",
   "V1-04",

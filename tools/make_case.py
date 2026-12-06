@@ -149,6 +149,7 @@ def main():
         VE = check(m)
         if VE:
             print("LỖI biến thể %s (%d):" % (room, len(VE))); [print(" -", e) for e in VE]; sys.exit(1)
+        for r in v.pop("rooms", [room]): c.setdefault("variantOf", {})[r] = room  # một bản riêng dùng cho nhiều phòng
         c.setdefault("variants", {})[room] = v
     finish(c)
     if khoa: js = locked_js(c, khoa)

@@ -1,11 +1,11 @@
-# Xuất bản đọc duyệt (markdown) cho một biến thể: python3 tools/bien-the/doc.py HSVIP2 "Chú Tư" "bẫy..." <file ra>
+# Xuất bản đọc duyệt (markdown) cho một biến thể: python3 tools/bien-the/doc.py VIP "Chú Tư" "bẫy..." <file ra>
 import sys, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chung import B, ROOT
 room, who, trap, outp = sys.argv[1:5]
 v = json.load(open(os.path.join(ROOT, "tools/vu-an/bien-the/hoa-su-" + room + ".json"), encoding="utf-8"))
 bch = {c["id"]: c for c in B["characters"]}; bc = {c["id"]: c for g in B["cards"].values() for c in g}
-o = ["# Phòng %s: %s là hung thủ (bản nháp để anh duyệt)" % (room.replace("HS", ""), who), "", "**Bẫy cho người chơi cũ:** " + trap, "", "## Lõi vụ án", "", v["solution"]["summary"], ""]
+o = ["# Phòng VIP: %s là hung thủ" % who, "", "**Bẫy cho người chơi cũ:** " + trap, "", "## Lõi vụ án", "", v["solution"]["summary"], ""]
 o += ["- **%s.** %s" % (t, x) for t, x in v["solution"]["chain"]]
 o += ["", "## Kịch bản nhân vật", ""]
 for c in sorted(v["characters"], key=lambda c: not c.get("culprit")):
