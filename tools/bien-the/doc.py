@@ -7,6 +7,7 @@ v = json.load(open(os.path.join(ROOT, "tools/vu-an/bien-the/hoa-su-" + room + ".
 bch = {c["id"]: c for c in B["characters"]}; bc = {c["id"]: c for g in B["cards"].values() for c in g}
 o = ["# Phòng VIP: %s là hung thủ" % who, "", "**Bẫy cho người chơi cũ:** " + trap, "", "## Lõi vụ án", "", v["solution"]["summary"], ""]
 o += ["- **%s.** %s" % (t, x) for t, x in v["solution"]["chain"]]
+if v.get("intro"): o += ["", "## Giới thiệu chung (ai cũng đọc)", ""] + [p + "\n" for p in v["intro"]]
 o += ["", "## Kịch bản nhân vật", ""]
 for c in sorted(v["characters"], key=lambda c: not c.get("culprit")):
     old = bch[c["id"]]["story"]
@@ -31,5 +32,5 @@ o += ["> " + e["say"] + "\n" for e in v["solution"]["epilogue"]]
 o += ["## Ảnh cần vẽ (câu lệnh ChatGPT, dán câu lệnh phong cách cũ trước)", ""]
 allc = {c["id"]: c for g in v["cards"].values() for c in g}
 for k in v.get("imgOwn", []):
-    if k in allc: o += ["```", "Ảnh %s-%s, tỉ lệ 3:2, không có chữ đọc được, ảnh vật chứng: %s" % (room, k, allc[k]["text"]), "```"]
+    if k in allc: o += ["```", "Ảnh %s-%s, tỉ lệ 3:2: %s" % (room, k, allc[k]["text"]), "```"]
 open(outp, "w", encoding="utf-8").write("\n".join(o)); print(outp, len("\n".join(o)))
