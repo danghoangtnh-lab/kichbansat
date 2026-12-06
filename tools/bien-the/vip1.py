@@ -150,7 +150,9 @@ solution = {
 ],
 "debrief": ["Đâu là manh mối bạn đã bỏ qua?", "Lời khai nào bạn giấu mà nếu nói ra sớm sẽ phá án nhanh hơn? (Thường là Hiền và Diệp: một người nghe thấy tiếng bước chân, một người nghe thấy câu nói về mấy viên thuốc.)"]
 }
-out = {"room": "HSVIP1", "imgOwn": ["T-01", "V2-08", "V2-09", "V2-13"], "characters": [ch[k] for k in ["NV1","NV2","NV3","NV4","NV5"]], "cards": cards, "ballot": ballot, "scoring": scoring, "solution": solution}
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chung import vip_extra
+out = {"room": "HSVIP1", **vip_extra(), "imgOwn": ["T-01", "V2-08", "V2-09", "V2-13"], "characters": [ch[k] for k in ["NV1","NV2","NV3","NV4","NV5"]], "cards": cards, "ballot": ballot, "scoring": scoring, "solution": solution}
 os.makedirs(os.path.join(ROOT, "tools/vu-an/bien-the"), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, "tools/vu-an/bien-the/hoa-su-HSVIP1.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok")
