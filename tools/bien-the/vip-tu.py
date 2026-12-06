@@ -4,16 +4,27 @@ from chung import *
 ch = chars(); cs = cards(); E = epi()
 
 # ---------- Quân ----------
-edit_story(ch["NV1"], [("Chú Hiền đã ngồi đó, nhưng chú đã thay sang áo gi-lê xám.", "Chú Hiền đã ngồi đó, vẫn chiếc áo len kem, mặt trắng bệch như vừa ốm dậy.")])
+edit_story(ch["NV1"], [("Chú Hiền đã ngồi đó, nhưng chú đã thay sang áo gi-lê xám.", "Chú Hiền đã ngồi đó, vẫn chiếc áo len kem, mặt trắng bệch như vừa ốm dậy."),
+ ("22:47 tôi lên phòng bằng cầu thang chính, thay quần áo, nhét đôi giày dưới gầm giường. 22:50 điện tắt phụt.",
+  "22:47 tôi lên phòng bằng cầu thang chính, thay quần áo, nhét đôi giày dưới gầm giường. 22:50 điện tắt phụt. Tôi đứng sau rèm cửa sổ phòng mình nhìn xuống vườn, sợ xe máy của Hai Sẹo còn lởn vởn ngoài cổng. Cả khu vườn tối đen, chỉ có một ô sáng duy nhất: cửa sổ thư phòng ở cánh đông, khoảng 22:51 bỗng sáng lên thứ ánh vàng của đèn dầu sau khe rèm. Rồi có thêm một đốm sáng nhỏ lay lắt di chuyển, như ai đó cầm nến đi vào. Khoảng 22:54 thì cả ô cửa tối sập, cùng một lúc."),
+ ("Tôi không giết cha. Tôi hận ông, nhưng tôi không giết ông.",
+  "Tôi không giết cha. Tôi hận ông, nhưng tôi không giết ông. Và tôi biết một điều không ai biết: sau khi mất điện, thư phòng vẫn còn sáng, và có người cầm nến vào đó. Nhưng nói ra thì phải giải thích vì sao tôi đứng canh cổng sau lúc nửa đêm."),
+])
+ch["NV1"]["missionsText"] = ["Bỏ phiếu trúng người thật sự đã giết ba tôi (+3 điểm).", ch["NV1"]["missionsText"][1],
+ "Tìm ra sự thật về ánh sáng trong thư phòng: khi bỏ phiếu, đa số mọi người tin rằng ba tôi chết sau lúc mất điện 22:50 (+1 điểm)."]
 
 # ---------- Lan ----------
 edit_story(ch["NV2"], [
+ ("Tôi lên phòng ngồi chờ trong bóng tối, tai dỏng từng tiếng động.", "Tôi lên phòng, căn phòng nằm ngay trên thư phòng, ngồi chờ trong bóng tối, tai dỏng từng tiếng động dưới sàn."),
+ ("Giờ đây tôi phải chứng minh điều đó mà không để cái phong bì vàng bị mở ra trước mặt mọi người.", "Còn tiếng thịch lúc 22:53, nói ra thì phải giải thích vì sao giờ ấy tôi còn thức, ngồi dỏng tai chờ chồng ngủ say. Phong bì vàng vẫn nằm trong két. Đêm nay, trước khi luật sư đến, tôi phải lấy được nó về tay mình."),
  ("rồi cánh cửa phòng đối diện đóng lại. Năm phút sau dưới nhà có tiếng đồ vỡ rất lớn.",
   "rồi cánh cửa phòng đối diện đóng lại. Tôi ngồi yên trong bóng tối, lần mò tìm diêm. Khoảng 22:54 cửa phòng đối diện lại mở, bước chân ông Hiền đi về phía cầu thang chính, có ánh đèn pin lia qua khe cửa phòng tôi. Một phút sau dưới nhà có tiếng đồ vỡ rất lớn."),
  ("Bác sĩ Hiền đã ngồi đó với cây đèn pin, mặc áo gi-lê xám. Tôi để ý vì lúc ăn tối ông mặc áo len màu kem.", "Bác sĩ Hiền đã ngồi đó với cây đèn pin, vẫn chiếc áo len kem lúc ăn tối, mặt trắng bệch."),
  ("Từ 23:05 đến 23:30 bác sĩ Hiền ngồi cạnh tôi bên lò sưởi, nói chuyện không ngừng, không rời tôi nửa bước. Hai lần ông nhìn đồng hồ đeo tay rồi nói to: \"Mới 11 giờ 10\", rồi \"11 giờ 15 rồi đấy\". Lúc ấy tôi chỉ thấy phiền.",
   "Từ 23:05 đến 23:30 bác sĩ Hiền ngồi lặng bên lò sưởi cạnh tôi, cứ nhìn đồng hồ đeo tay rồi thở dài như người chờ một bản án. Ông ngồi đó thì tôi không dám đứng dậy."),
 ])
+
+edit_story(ch["NV2"], [("Tôi ngồi yên trong bóng tối, lần mò tìm diêm.", "Tôi ngồi yên trong bóng tối, lần mò tìm diêm. Khoảng 22:53, ngay dưới sàn phòng tôi, chỗ thư phòng, vang lên một tiếng thịch nặng nề, như một bao tải đổ xuống, rồi im bặt. Tôi nín thở. Tôi tự nhủ chắc anh Thịnh ngủ gục làm đổ cái ghế.")])
 
 # ---------- Hiền: vô tội, người cuối cùng thấy ông Thịnh trước mất điện ----------
 H = ch["NV3"]; H.pop("culprit", None)
@@ -34,7 +45,7 @@ H["missionsText"] = [
 D = ch["NV4"]; D.pop("accomplice", None)
 i = next(k for k, p in enumerate(D["story"]) if p.startswith("23:00 tôi cầm đèn pin"))
 D["story"] = D["story"][:i] + [
-"23:00 tôi cầm đèn pin nhỏ xuống phòng khách. Mọi người đều ở đó, bác sĩ Hiền mặc áo len kem ngồi lặng bên lò sưởi, chú Tư đứng ở góc, đôi tay giấu sau lưng, ống tay áo đen sẫm hơn thường lệ như bị ướt. Từ 23:10 đến 23:20 tôi đi lấy thêm nến ở tủ chăn khăn đầu cầu thang phụ tầng hai, tiện ghé phòng cởi chiếc áo len cardigan kem vắt lên ghế. 23:20 tôi quay lại. 23:28 tôi nói sẽ mang nến cho ông chủ, thật ra là muốn biết ông đã ngủ say chưa. Cửa thư phòng không khóa. Phòng tối, mùi dầu hỏa và mùi bấc cháy còn nồng. Ông nằm sấp cạnh két mở. Tôi chạm vào tay ông, đã nguội. Tôi hét lên. Trong nửa phút trước khi mọi người chạy tới, tôi kịp liếc vào két: phong bì xanh, vàng và nâu vẫn còn đủ, chỉ ngăn trên có một khoảng trống như vừa có tờ giấy bị lấy ra. Phong bì của ba tôi nằm cách tay tôi một gang, và tôi đã không dám lấy.",
+"23:00 tôi cầm đèn pin nhỏ xuống phòng khách. Mọi người đều ở đó, bác sĩ Hiền mặc áo len kem ngồi lặng bên lò sưởi, chú Tư đứng ở góc, đôi tay giấu sau lưng, ống tay áo đen sẫm hơn thường lệ như bị ướt. Từ 23:10 đến 23:20 tôi đi lấy thêm nến ở tủ chăn khăn đầu cầu thang phụ tầng hai, tiện ghé phòng cởi chiếc áo len cardigan kem vắt lên ghế. 23:20 tôi quay lại. 23:28 tôi nói sẽ mang nến cho ông chủ, thật ra là muốn biết ông đã ngủ say chưa. Cửa thư phòng không khóa. Phòng tối, mùi dầu hỏa và mùi bấc cháy còn nồng, như ngọn đèn vừa bị thổi tắt chưa lâu. Lạ, vì lúc 22:55 chú Tư bảo khe cửa tối om. Ông nằm sấp cạnh két mở. Tôi chạm vào tay ông, đã nguội. Tôi hét lên. Trong nửa phút trước khi mọi người chạy tới, tôi kịp liếc vào két: phong bì xanh, vàng và nâu vẫn còn đủ, chỉ ngăn trên có một khoảng trống như vừa có tờ giấy bị lấy ra. Phong bì của ba tôi nằm cách tay tôi một gang, và tôi đã không dám lấy.",
 "Tôi không giết ông ta, dù bảy năm nay tôi đã mơ đến cái chết của ông ta không biết bao nhiêu lần. Nói ra chuyện đứng nghe trộm lúc 22:35 thì tôi phải giải thích vì sao, và mọi chuyện sẽ dẫn đến tên thật của tôi. Nhưng tôi cũng biết một điều: từ 22:38 đến 22:47 tôi ngồi với chú Tư trong bếp, và lúc tôi đi, chú vẫn ngồi một mình bên bếp lò, tay mân mê chén rượu, mắt nhìn về phía hành lang đông. Đêm nay tôi phải cầm được phong bì nâu, không để ai biết tôi là con gái của ai, và nếu được, để kẻ giết người phải trả giá thay vì một người vô tội."
 ]
 D["missionsText"] = [
@@ -98,7 +109,11 @@ ballot["motive"]["options"] = [{"id": "m1986", "text": "Che giấu cái chết c
   {"id": "m1989", "text": "Trả thù cho cái chết của công nhân năm 1989"}, {"id": "affair", "text": "Ngăn bí mật ngoại tình và tiền bạc bị lộ"}]
 ballot["motive"]["answer"] = "vase"
 sc = copy.deepcopy(B["scoring"]); M = sc["missions"]
-M["NV2"] = [{"type": "cardHidden", "card": "V2-03", "pts": 2, "text": "Giữ kín được báo cáo thám tử trong phong bì vàng"}, {"type": "notTopVoted", "who": "NV2", "pts": 1, "text": "Bà Lan không bị nhiều phiếu nhất"}]
+ch["NV2"]["missionsText"] = ["Bỏ phiếu trúng người thật sự đã giết chồng tôi (+3 điểm).",
+ "Lấy lại phong bì vàng: bản báo cáo thám tử về tôi và anh Khoa đang nằm trong két sắt thư phòng, ở vòng điều tra 2 ai lục thư phòng là có thể rút được. Cuối ván, nếu nó nằm trong tay tôi, tôi được +2 điểm.",
+ "Cuối ván, tôi không phải người bị cả bàn bỏ phiếu nhiều nhất (+1 điểm)."]
+M["NV2"] = [{"type": "holdsCard", "card": "V2-03", "pts": 2, "text": "Cuối ván đang giữ phong bì vàng"}, {"type": "notTopVoted", "who": "NV2", "pts": 1, "text": "Bà Lan không bị nhiều phiếu nhất"}]
+M["NV1"] = [M["NV1"][0], {"type": "majority", "q": "time", "value": "after", "pts": 1, "text": "Đa số tin ông Thịnh chết sau 22:50"}]
 M["NV3"] = [{"type": "cardHidden", "card": "V2-14", "pts": 2, "text": "Giữ kín được phong bì xanh chuyện năm 1986"}, {"type": "notTopVoted", "who": "NV3", "pts": 1, "text": "Bác sĩ Hiền không bị nhiều phiếu nhất"}]
 M["NV4"] = [{"type": "holdsCard", "card": "V2-04", "pts": 2, "text": "Cuối ván đang giữ phong bì nâu"}, {"type": "cardHidden", "card": "V2-10", "pts": 1, "text": "Giữ kín được ảnh ba và giấy khai sinh"}]
 M["NV5"] = [{"type": "notTopVoted", "who": "NV5", "pts": 5, "text": "Chú Tư không bị nhiều phiếu nhất"}, {"type": "majority", "q": "time", "value": "before", "pts": 2, "text": "Đa số tin ông Thịnh chết trước 22:50"}, {"type": "cardHidden", "card": "V2-11", "pts": 1, "text": "Giữ kín được biên nhận và chiếc áo ướt"}]
@@ -107,7 +122,7 @@ solution = {
 "summary": "Hung thủ là chú Mai Văn Tư. Ông Thịnh chết lúc khoảng 22:53, SAU khi mất điện. Tư vào thư phòng thú tội chuyện bán trộm bình Chu Đậu, tưởng ông chủ sắp gọi công an nên đánh chết ông, rồi thổi tắt đèn và dừng đồng hồ ở 23:15 để mọi người tưởng ông chết trước 22:50, lúc Tư đang ngồi trong bếp với Diệp.",
 "chain": [
  ["Giờ 23:15 là giả, nhưng chưa xong", "Quả lắc bị chèn giấy (V1-02), không ai nghe chuông 23:00 (V1-13). Người chơi cũ sẽ dừng ở đây và kết luận ông chết trước 22:50. Đó chính là điều hung thủ muốn."],
- ["Ông Thịnh còn sống sau 22:50", "Đèn dầu đã được thắp rồi bị thổi tắt, que diêm đã quẹt (V1-03): chỉ cần thắp đèn khi đã mất điện. Cốc trà cạn (V1-04): ông uống hết thuốc ngủ nên gà gật trong ghế. Hiền rời đi 22:48 khi ông còn sống và két đã khóa (lời Hiền), lúc phát hiện xác két lại mở."],
+ ["Ông Thịnh còn sống sau 22:50", "Lan nghe tiếng thịch ngay dưới sàn phòng mình lúc 22:53. Quân thấy cửa sổ thư phòng sáng đèn dầu lúc 22:51, có thêm ánh nến, rồi tối sập lúc 22:54. Đèn dầu đã được thắp rồi bị thổi tắt, que diêm đã quẹt (V1-03): chỉ cần thắp đèn khi đã mất điện. Cốc trà cạn (V1-04): ông uống hết thuốc ngủ nên gà gật trong ghế. Hiền rời đi 22:48 khi ông còn sống và két đã khóa (lời Hiền), lúc phát hiện xác két lại mở."],
  ["Ai vào thư phòng sau 22:50", "Sáp nến còn mềm trên thảm (V1-03): người cầm nến. Hiền cầm đèn pin, Lan còn ở trên lầu đến 22:58 (lời Hiền, V2-12). Tư cầm nến đi khắp tầng dưới từ 22:52."],
  ["Xác nhận Tư", "Vệt máu trên chốt tủ kính (V1-15) và dấu ngón tay máu trên mảnh bình (V1-08): người lấy bình lúc 22:54 đã có máu trên tay, tức án mạng xảy ra trước khi bình bị lấy, và Tư là người lấy bình. Áo đen ướt, khăn tay vệt nâu trong phòng Tư (V2-11). Tờ giấy dưới ngực nạn nhân là để đưa cho Tư (T-01). Tư nói khe cửa tối om là thật, vì chính Tư vừa thổi tắt đèn."],
  ["Loại trừ", "Quân thuận tay trái (V2-05), lên lầu từ 22:47. Diệp ở cánh tây với đèn pin. Phong bì xanh, vàng, nâu còn đủ trong két (V1-01): hung thủ không vào để lấy bí mật của mình."],
