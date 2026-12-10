@@ -1381,9 +1381,10 @@
       '<div class="lineup-w"><div class="lineup-t">' + CASE.characters.length + ' nghi phạm</div><div class="lineup">' + sus + "</div></div></div>" +
       '<div class="sanh-name"><label for="sanhName">Tên của bạn</label><input id="sanhName" class="input" maxlength="24" placeholder="Ví dụ: Hoàng" autocomplete="nickname"></div>' +
       (SLOTS.vip.length ? '<h2 class="sec">👑 Phòng VIP <span class="crown">CÓ MẬT KHẨU</span></h2><p class="sub">Dành cho nhóm đủ ' + CASE.players + ' người tự chơi riêng' + (SLOTS.price ? ' · <b style="color:var(--gold)">' + esc(SLOTS.price) + "</b>" : "") + '. Liên hệ để nhận mật khẩu phòng.' + (CASE.variantOf ? ' <b>' + vipPartNote() + '</b>' : '') + '</p><div class="sgrid">' + vip.map((r, i) => sanhCard(r, "VIP " + (i + 1), true)).join("") + "</div>" : "") +
+      (free.length === 1 ? '<h2 class="sec">🚪 Phòng chờ</h2><div class="sgrid">' + sanhCard(free[0], "Phòng chờ") + "</div>" :
       '<h2 class="sec">🚪 Phòng thường</h2><div class="filters">' + [["all", "Tất cả"], ["seat", "Còn ghế"], ["play", "Đang chơi"], ["empty", "Trống"]].map(([k, t]) => '<button class="chip' + (sanhFilter === k ? " on" : "") + '" data-sfilter="' + k + '">' + t + "</button>").join("") + "</div>" +
-      '<div class="sgrid">' + free.map((r, i) => (pass(r) ? sanhCard(r, "Phòng " + (i + 1)) : "")).join("") + "</div>" +
-      '<div class="note">Mỗi phòng tối đa ' + CASE.players + ' người. Phòng đang chơi không nhận thêm người. Riêng phòng VIP cho tối đa 2 người xem (cần mật khẩu).</div>';
+      '<div class="sgrid">' + free.map((r, i) => (pass(r) ? sanhCard(r, "Phòng " + (i + 1)) : "")).join("") + "</div>") +
+      '<div class="note">Mỗi phòng tối đa ' + CASE.players + ' người. Phòng đang chơi không nhận thêm người.' + (SLOTS.vip.length ? " Riêng phòng VIP cho tối đa 2 người xem (cần mật khẩu)." : "") + "</div>";
     if (el._html === html) return;
     const nm = document.activeElement && document.activeElement.id === "sanhName", val = $("#sanhName") ? $("#sanhName").value : $("#nameIn").value;
     el._html = html; el.innerHTML = html;
