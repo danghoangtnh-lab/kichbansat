@@ -377,7 +377,7 @@
         else if (m.type === "majority") ok = majority(m.q, m.value);
         else if (m.type === "given") ok = (m.items || [m]).every((g) => log.some((e) => e.type === "give" && e.card === g.card && e.by === (g.from || ch.id) && e.to === (g.to || ch.id) && e.phase < voteIdx));
         else if (m.type === "kept") { const until = c.phases.findIndex((p) => p.key === m.until); ok = !log.some((e) => e.card === m.card && e.by === ch.id && (e.type === "reveal" || (m.noGive && e.type === "give")) && e.phase <= until); }
-        else if (m.type === "shown") ok = log.some((e) => e.card === m.card && e.by === ch.id && (e.type === "reveal" || e.type === "cite") && e.phase < voteIdx);
+        else if (m.type === "shown") ok = log.some((e) => (m.cards || [m.card]).includes(e.card) && e.by === ch.id && (e.type === "reveal" || e.type === "cite") && e.phase < voteIdx);
         else if (m.type === "escape") { const t = {}; seated.forEach((x) => { const vv = s.votes[x], cx = s.players[x].charId; if (vv && cx !== m.who) t[vv.culprit] = (t[vv.culprit] || 0) + 1; }); const mine = t[m.who] || 0; ok = Object.keys(t).some((k) => k !== m.who && t[k] > mine); }
         else if (m.type === "votedFor") { const n = seated.filter((x) => s.players[x].charId !== ch.id && s.votes[x] && s.votes[x].culprit === m.who).length; ok = m.max != null ? n <= m.max : n >= (m.min || 1); }
         items.push({ text: m.text, pts: m.pts, ok });
