@@ -166,10 +166,89 @@
     return '<div class="map-swipe">← Vuốt ngang tầng 1 để xem cánh đông và nhà kính →</div><div class="maps p2"><div class="map-wrap">' + p2Floor1(opts) + '</div><div class="map-wrap">' + p2Floor2(opts) + "</div></div>" +
       '<div class="map-legend"><span><i class="sw room-sw"></i>Phòng</span>' + (opts.state ? '<span><i class="sw open-sw"></i>Bấm để lục soát</span><span><i class="sw empty-sw"></i>Đã lục sạch</span><span><i class="sw plain-sw"></i>Không lục soát</span>' : "") + "</div>";
   }
+  // ---- «Đêm không ai nhớ» (CASE.id = "dem-khong-ai-nho"): biệt thự Đồi Vắng vẽ tay, một tầng.
+  // Chỉ dùng chi tiết có trong kịch bản: sảnh (ti vi cũ, radio, loa, đồng hồ), hiên ngoài nền đất ướt, bếp, khu giặt,
+  // hành lang là lối duy nhất tới căn phòng cuối hành lang (cửa hay kẹt). Phòng bên hành lang để trống, không đặt tên.
+  function dkHtml() {
+    const T = (x, y, t, c, extra) => '<text x="' + x + '" y="' + y + '" class="' + c + '"' + (extra || "") + ">" + t + "</text>";
+    const R = (x, y, w, h, f) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"/>';
+    let s = '<svg viewBox="0 0 900 560" class="map dk" role="img" aria-label="Sơ đồ biệt thự Đồi Vắng">';
+    s += "<defs>" +
+      '<pattern id="dkTile" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#efe4cc"/><path d="M0 0H22V22" fill="none" stroke="#d8c9a8" stroke-width="1"/></pattern>' +
+      '<pattern id="dkWood" width="60" height="12" patternUnits="userSpaceOnUse"><rect width="60" height="12" fill="#e6d3b0"/><path d="M0 12H60M30 0V12" stroke="#cdb48a" stroke-width="1"/></pattern>' +
+      '<pattern id="dkGrass" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#cfd3b0"/><path d="M3 10l2-5 2 5M9 6l1.5-4 1.5 4" stroke="#8c9a6a" stroke-width="1" fill="none"/></pattern>' +
+      '<radialGradient id="dkMud" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#6b5236" stop-opacity=".75"/><stop offset="1" stop-color="#6b5236" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="dkLamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="dkDark" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#3a1a1a" stop-opacity=".05"/><stop offset="1" stop-color="#3a1a1a" stop-opacity=".38"/></radialGradient>' +
+      "</defs>";
+    // đồi, cây quanh nhà
+    s += R(0, 0, 900, 560, "url(#dkGrass)");
+    s += '<path d="M0 525 Q150 480 300 510 T600 500 T900 478 V560 H0 Z" fill="#b9bf95" opacity=".7"/><path d="M0 545 Q200 512 420 540 T900 520 V560 H0 Z" fill="#a4ab80" opacity=".7"/>';
+    [[45, 110], [55, 300], [40, 450], [880, 120], [880, 300], [880, 450]].forEach((p) => (s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="#7c8f5c" opacity=".8"/><circle cx="' + (p[0] + 9) + '" cy="' + (p[1] - 6) + '" r="9" fill="#6c8050" opacity=".8"/>'));
+    s += T(450, 550, "đồi vắng · đường dốc xuống chân đồi", "note");
+    // sàn
+    s += R(110, 60, 150, 150, "url(#dkTile)") + R(110, 210, 150, 150, "url(#dkTile)");   // bếp, khu giặt
+    s += R(260, 60, 390, 300, "url(#dkWood)");                                         // sảnh
+    s += R(650, 60, 70, 450, "#ddd0b4");                                               // hành lang
+    s += R(720, 60, 140, 160, "#e4d8bf") + R(720, 220, 140, 160, "#e4d8bf");          // phòng không tên
+    s += R(720, 380, 140, 130, "url(#dkWood)") + R(720, 380, 140, 130, "url(#dkDark)"); // phòng cuối
+    // hiên ngoài + nền đất ướt + mưa
+    s += '<rect x="300" y="360" width="300" height="60" fill="#d9ccb0" stroke="#6b5c48" stroke-width="1.5"/>';
+    [318, 366, 414, 462, 510, 558].forEach((x) => (s += '<circle cx="' + x + '" cy="414" r="5" fill="#8b6b4a" stroke="#2a221a"/>'));
+    s += '<ellipse cx="420" cy="452" rx="110" ry="22" fill="url(#dkMud)"/><ellipse cx="530" cy="445" rx="45" ry="12" fill="url(#dkMud)"/>';
+    s += '<path d="M392 450 q5 -4 10 0 M425 457 q5 -4 10 0 M458 448 q5 -4 10 0" stroke="#4a3a28" stroke-width="1.4" fill="none"/>';
+    for (let i = 0; i < 16; i++) { const x = 290 + i * 21, y = 474 + (i % 3) * 9; s += '<line x1="' + x + '" y1="' + y + '" x2="' + (x - 4) + '" y2="' + (y + 10) + '" stroke="#6f8aa8" stroke-width="1.2" opacity=".7"/>'; }
+    // đèn hành lang
+    [115, 215, 315, 415].forEach((y) => (s += '<circle cx="685" cy="' + y + '" r="30" fill="url(#dkLamp)"/><circle cx="685" cy="' + y + '" r="3.5" fill="#c9962e"/>'));
+    // tường (chừa khe làm cửa)
+    const W = 'stroke="#2a221a" stroke-width="7" stroke-linecap="square" fill="none"';
+    s += '<path d="M110 60 H860 V510 H650 V360 H600 M110 60 V360 H300 M110 210 H160 M205 210 H260" ' + W + "/>";
+    s += '<path d="M260 60 V105 M260 150 V360" ' + W + "/>";                 // bếp ↔ sảnh: cửa 105-150
+    s += '<path d="M300 360 H400 M460 360 H600" ' + W + "/>";               // sảnh ↔ hiên: cửa 400-460
+    s += '<path d="M650 60 V85 M650 140 V360" ' + W + "/>";                 // sảnh ↔ hành lang: cửa 85-140
+    s += '<path d="M720 60 V150 M720 190 V310 M720 350 V430 M720 490 V510 M720 220 H860 M720 380 H860" ' + W + "/>";
+    // cánh cửa
+    s += '<path d="M650 85 a55 55 0 0 1 55 55" stroke="#6b5c48" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/><path d="M650 85 L700 112" stroke="#2a221a" stroke-width="3"/>';
+    s += '<path d="M720 430 V490" stroke="#6b5236" stroke-width="7"/><path d="M720 430 L758 470" stroke="#2a221a" stroke-width="3"/><path d="M720 430 a60 60 0 0 1 42 60" stroke="#b3242f" stroke-width="1.3" fill="none" stroke-dasharray="4 3"/>';
+    s += '<g transform="rotate(-6 704 450)"><rect x="692" y="440" width="22" height="16" fill="#f6d65a" stroke="#2a221a" stroke-width="1"/><text x="703" y="452" class="note" style="font-size:10px;font-style:normal;font-weight:700;stroke:none">!</text></g>';
+    // nội thất sảnh
+    s += '<rect x="285" y="78" width="92" height="22" rx="4" fill="#5a4636" stroke="#2a221a"/><rect x="292" y="82" width="78" height="14" fill="#7d8a8f"/>' + T(331, 117, "ti vi cũ", "note");
+    s += '<rect x="400" y="78" width="40" height="22" rx="5" fill="#8b6b4a" stroke="#2a221a"/><circle cx="412" cy="89" r="6" fill="#d8c9a8" stroke="#2a221a"/><rect x="422" y="84" width="12" height="3" fill="#2a221a"/>' + T(420, 117, "radio", "note");
+    s += '<rect x="610" y="150" width="22" height="30" fill="#3b3028" stroke="#2a221a"/><circle cx="621" cy="169" r="7" fill="#6b5c48"/><rect x="610" y="300" width="22" height="30" fill="#3b3028" stroke="#2a221a"/><circle cx="621" cy="319" r="7" fill="#6b5c48"/>' + T(602, 170, "loa", "note", ' style="text-anchor:end"');
+    s += '<circle cx="520" cy="80" r="13" fill="#efe4cc" stroke="#2a221a" stroke-width="2"/><path d="M520 80 V71 M520 80 L526 83" stroke="#2a221a" stroke-width="1.6"/>' + T(520, 110, "đồng hồ sảnh", "note");
+    s += '<path d="M290 150 h120 v16 h-120 z M290 150 v50 h16 v-34 M410 150 v50 h-16 v-34" fill="#9a7f63" stroke="#2a221a" stroke-width="1.5"/>' + T(350, 218, "sofa", "note");
+    s += '<rect x="440" y="205" width="130" height="72" rx="32" fill="#c8a978" stroke="#2a221a" stroke-width="1.5"/>';
+    [[457, 220], [505, 212], [552, 223], [470, 264], [530, 266]].forEach((p) => (s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#efe4cc" stroke="#7a1d22"/>'));
+    s += '<circle cx="505" cy="241" r="14" fill="url(#dkLamp)"/><circle cx="505" cy="241" r="5" fill="#f5c55a"/>' + T(505, 296, "bàn tiệc", "note");
+    // bếp, khu giặt
+    s += '<rect x="118" y="68" width="22" height="134" fill="#b9a587" stroke="#2a221a"/><circle cx="129" cy="90" r="6" fill="none" stroke="#2a221a"/><circle cx="129" cy="112" r="6" fill="none" stroke="#2a221a"/><rect x="121" y="140" width="16" height="36" rx="3" fill="#d9e3e8" stroke="#2a221a"/>';
+    s += '<rect x="170" y="100" width="60" height="50" fill="#c8a978" stroke="#2a221a"/>';
+    s += '<rect x="122" y="300" width="44" height="44" rx="4" fill="#eef0ee" stroke="#2a221a"/><circle cx="144" cy="322" r="13" fill="#b8cbd6" stroke="#2a221a"/><rect x="176" y="300" width="44" height="44" rx="4" fill="#eef0ee" stroke="#2a221a"/><circle cx="198" cy="322" r="13" fill="#b8cbd6" stroke="#2a221a"/>';
+    s += '<path d="M130 240 h115 M135 240 v35 M240 240 v35" stroke="#6b5c48" stroke-width="1.5"/>' + T(188, 292, "giá phơi", "note");
+    // phòng cuối: giường, dấu hiện trường
+    s += '<rect x="770" y="400" width="80" height="54" fill="#efe4cc" stroke="#2a221a" stroke-width="1.5"/><rect x="826" y="404" width="20" height="46" fill="#fffaf0" stroke="#b9a587"/>';
+    s += '<path d="M780 470 l14 14 m0 -14 l-14 14" class="xmark"/>';
+    // nhãn
+    s += T(455, 340, "SẢNH", "lbl dkL");
+    s += T(185, 192, "BẾP", "lbl dkL sm2");
+    s += T(185, 228, "KHU GIẶT", "lbl dkL sm2");
+    s += T(450, 395, "HIÊN", "lbl dkL sm2");
+    s += T(420, 490, "nền đất ướt", "note");
+    s += T(690, 290, "HÀNH LANG", "lbl dkL", ' transform="rotate(-90 690 290)"');
+    s += T(790, 530, "PHÒNG CUỐI HÀNH LANG", "lbl dkL sm2 red");
+       s += T(676, 470, "cửa hay kẹt", "note red", ' style="text-anchor:end"');
+    s += T(640, 132, "lối duy nhất →", "note red", ' style="text-anchor:end"');
+    s += '<path d="M685 160 V410" stroke="#b3242f" stroke-width="1.6" stroke-dasharray="6 5"/><path d="M679 405 L685 418 L691 405" fill="#b3242f"/>';
+    s += T(110, 36, "BIỆT THỰ ĐỒI VẮNG", "flr");
+    s += '<g transform="translate(860 30)"><circle r="16" fill="#efe4cc" stroke="#2a221a"/><path d="M0 -12 L5 4 L0 0 L-5 4 Z" fill="#7a1d22"/>' + T(0, 13, "B", "note", ' style="font-style:normal;font-weight:700"') + "</g>";
+    s += "</svg>";
+    return '<div class="maps dk"><div class="map-wrap">' + s + "</div></div>";
+  }
   function html(opts) {
     opts = opts || {};
     const C = window.KBS_ACTIVE_CASE;
     if (C && C.map && C.map.plan === "hoa-su-p2") return p2Html(opts);
+    if (C && C.id === "dem-khong-ai-nho") return dkHtml();
     if (C && C.map !== "hoa-su") {
       return '<div class="maps">' + genericFloors(C).map((f) => '<div class="map-wrap">' + genericFloor(f, opts) + "</div>").join("") + "</div>" +
         '<div class="map-legend"><span><i class="sw room-sw"></i>Phòng</span>' + (opts.state ? '<span><i class="sw open-sw"></i>Bấm để lục soát</span><span><i class="sw empty-sw"></i>Đã lục sạch</span>' : "") + "</div>";
