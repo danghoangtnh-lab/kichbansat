@@ -336,9 +336,10 @@
   E.vote = function (pid, b) {
     const s = this.s, ph = this.phaseDef(); if (!ph || !ph.vote || !s.players[pid] || !s.players[pid].charId) return;
     const B = this.c.ballot;
-    if (!this.c.characters.some((c) => c.id === b.culprit)) return;
+    if (!this.c.characters.concat(this.c.npcs || []).some((c) => c.id === b.culprit)) return;
     if (!B.time.options.some((o) => o.id === b.time) || !B.motive.options.some((o) => o.id === b.motive)) return;
     const vote = { culprit: b.culprit, time: b.time, motive: b.motive };
+    if (b.honor === "y" || b.honor === "n") vote.honor = b.honor; // nhiệm vụ tự khai (type "honor"), cả bàn làm chứng
     for (const q of B.extra || []) { // câu hỏi thêm (vd. ai lấy chiếc cặp)
       const val = b[q.id], ok = q.options === "characters" ? this.c.characters.some((c) => c.id === val) : (q.options || []).some((o) => o.id === val);
       if (!ok) return; vote[q.id] = val;
@@ -349,7 +350,7 @@
 
   E.computeResults = function () {
     const s = this.s, c = this.c, seated = this.seated();
-    const tally = {}; c.characters.forEach((ch) => (tally[ch.id] = 0));
+    const tally = {}; c.characters.concat(c.npcs || []).forEach((ch) => (tally[ch.id] = 0));
     seated.forEach((pid) => { const v = s.votes[pid]; if (v) tally[v.culprit]++; });
     const max = Math.max.apply(null, Object.values(tally));
     const top = max > 0 ? Object.keys(tally).filter((k) => tally[k] === max) : [];
@@ -364,7 +365,7 @@
       const items = [];
       const sc = c.scoring.innocent, others = !ch.culprit && !ch.accomplice; // đồng phạm không được điểm khi chỉ đúng hung thủ
       if (others || c.scoring.culpritBallot) { // culpritBallot: hung thủ vẫn được chấm các câu ngoài câu "ai là hung thủ"
-        if (others) items.push({ text: c.ballot.culprit.scoreText || "Chỉ đúng hung thủ", pts: sc.culprit, ok: !!v && v.culprit === culpritId });
+        if (others && !(c.scoring.noCulprit || []).includes(ch.id)) items.push({ text: c.ballot.culprit.scoreText || "Chỉ đúng hung thủ", pts: sc.culprit, ok: !!v && v.culprit === culpritId });
         items.push({ text: c.ballot.time.scoreText || "Đúng câu hỏi thời điểm", pts: sc.time, ok: !!v && v.time === c.ballot.time.answer });
         items.push({ text: c.ballot.motive.scoreText || "Đúng động cơ", pts: sc.motive, ok: !!v && v.motive === c.ballot.motive.answer });
         (c.ballot.extra || []).forEach((q) => items.push({ text: q.scoreText || q.label, pts: q.pts != null ? q.pts : 1, ok: !!v && v[q.id] === q.answer }));
@@ -379,6 +380,7 @@
         else if (m.type === "kept") { const until = c.phases.findIndex((p) => p.key === m.until); ok = !log.some((e) => e.card === m.card && e.by === ch.id && (e.type === "reveal" || (m.noGive && e.type === "give")) && e.phase <= until); }
         else if (m.type === "shown") ok = log.some((e) => (m.cards || [m.card]).includes(e.card) && e.by === ch.id && (e.type === "reveal" || e.type === "cite") && e.phase < voteIdx);
         else if (m.type === "escape") { const t = {}; seated.forEach((x) => { const vv = s.votes[x], cx = s.players[x].charId; if (vv && cx !== m.who) t[vv.culprit] = (t[vv.culprit] || 0) + 1; }); const mine = t[m.who] || 0; ok = Object.keys(t).some((k) => k !== m.who && t[k] > mine); }
+        else if (m.type === "honor") ok = !!v && v.honor === "y";
         else if (m.type === "votedFor") { const n = seated.filter((x) => s.players[x].charId !== ch.id && s.votes[x] && s.votes[x].culprit === m.who).length; ok = m.max != null ? n <= m.max : n >= (m.min || 1); }
         items.push({ text: m.text, pts: m.pts, ok });
       });
