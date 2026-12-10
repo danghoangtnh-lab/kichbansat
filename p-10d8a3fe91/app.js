@@ -848,7 +848,7 @@
     s += '<div class="section-title">Phục bàn <button class="btn small" data-act="epilogue">🔈 Nghe kể lại</button></div>' + CASE.solution.epilogue.map((e, i) => '<div class="epi ' + (i === ui.epilogueIdx ? "speaking" : "") + '"><div class="row" style="margin-bottom:6px">' + avatar(e.who, true) + "<b style='font-family:var(--sans);font-size:14px'>" + esc(charOf(e.who).name) + "</b></div>" + esc(e.say) + "</div>").join("");
     s += '<div class="section-title">Chuỗi suy luận</div><ol class="chain">' + CASE.solution.chain.map((c) => "<li><b>" + esc(c[0]) + ".</b> " + esc(c[1]) + "</li>").join("") + "</ol>";
     s += '<div class="section-title">Toàn bộ thẻ manh mối</div><div class="cards">' + allCards().map((c) => cardHtml(c.id, { gm: true, by: R.holders[c.id] ? "Cuối game ở chỗ " + labelPid(R.holders[c.id]) : "" })).join("") + "</div>";
-    s += '<div class="section-title">Cùng bàn lại</div><ul>' + CASE.solution.debrief.map((q) => "<li>" + esc(q) + "</li>").join("") + "</ul>";
+    s += '<div class="section-title">Cùng bàn lại</div><ul>' + [].concat(CASE.solution.debrief || []).map((q) => "<li>" + esc(q) + "</li>").join("") + "</ul>";
     s += '<div class="actions" style="margin-top:18px">' + (isHostMe() ? '<button class="btn" data-act="newGame">Chơi ván mới</button>' : "") + (window.KBS_ZALO ? '<button class="btn" data-act="zalo">💬 Nhóm Zalo</button>' : "") + '<button class="btn gold" data-act="donate">☕ Ủng hộ tác giả</button></div>';
     return s;
   }
