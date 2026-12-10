@@ -486,3 +486,6 @@ body.watching #chatform, body.watching #micBtn, body.watching #voicebar { displa
 .map.dk .lbl.sm2 { font-size: 14px; }
 .map.dk .lbl.red { fill: #7a1d22; }
 .map.dk .note { paint-order: stroke; stroke: rgba(239,228,204,.8); stroke-width: 3px; }
+.story-img { clear: both; }
+.story-img.tall { float: right; width: 34%; max-width: 300px; max-height: none; object-fit: contain; margin: 4px 0 14px 22px; }
+@media (max-width: 640px) { .story-img.tall { float: none; width: 78%; margin: 6px auto 16px; } }

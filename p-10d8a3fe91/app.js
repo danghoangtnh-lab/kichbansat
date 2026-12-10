@@ -740,7 +740,7 @@
   function act2Html(c, v) {
     const at = CASE.phases.findIndex((p) => p.act2);
     if (!c.act2 || at < 0 || v.phase < at) return "";
-    return '<div class="section-title">Màn 2 <span class="tag">mới</span></div>' + c.act2.map((p) => "<p>" + esc(p) + "</p>").join("");
+    return '<div class="section-title">Màn 2 <span class="tag">mới</span></div>' + c.act2.map((p) => "<p>" + esc(p) + "</p>").join("") + '<div style="clear:both"></div>';
   }
 
   function cardHtml(id, opts) {
@@ -883,7 +883,7 @@
   }
 
   function storyHtml(v, ph) {
-    let s = (img("cover") ? '<img class="story-img" src="' + img("cover") + '" alt="">' : "") + "<h2>" + esc(CASE.title) + "</h2>" + CASE.intro.map((p, i) => (i === 1 && img("dinner") ? '<img class="story-img" src="' + img("dinner") + '" alt="">' : i === 3 && img("study") ? '<img class="story-img" src="' + img("study") + '" alt="">' : "") + '<p style="font-family:var(--serif);font-size:16px;line-height:1.75">' + esc(p) + "</p>").join("");
+    let s = (img("cover") ? '<img class="story-img" src="' + img("cover") + '" alt="">' : "") + "<h2>" + esc(CASE.title) + "</h2>" + CASE.intro.map((p, i) => (i === (CASE.id === "dem-khong-ai-nho" ? 0 : 1) && img("dinner") ? '<img class="story-img" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('tall')" src="' + img("dinner") + '" alt="">' : i === 3 && img("study") ? '<img class="story-img" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('tall')" src="' + img("study") + '" alt="">' : "") + '<p style="font-family:var(--serif);font-size:16px;line-height:1.75">' + esc(p) + "</p>").join("");
     s += '<h3 style="margin-top:20px">' + esc(CASE.mapTitle || "Sơ đồ hiện trường") + "</h3>" + KbsMap.html({ detail2: mapDetail(v) });
     s += '<h3 style="margin-top:20px">Các nhân vật</h3><div class="char-grid">' + CASE.characters.map((c) => {
       const p = v.players.find((x) => x.charId === c.id);
