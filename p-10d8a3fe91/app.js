@@ -24,7 +24,7 @@
   const CASE = window.KBS_CASES[pickCase];
   window.KBS_ACTIVE_CASE = CASE;
   if (!CASE) return; // vụ còn khóa: chờ nhập mật khẩu (cases/unlock.js)
-  const charOf = (id) => CASE.characters.find((c) => c.id === id);
+  const charOf = (id) => CASE.characters.find((c) => c.id === id) || (CASE.npcs || []).find((c) => c.id === id); // npcs: nhân vật không ai đóng (vd. hung thủ là ông Thịnh)
   // tính lại theo CASE.cards hiện tại: phòng có bản riêng (applyVariant) thay cả bộ thẻ
   let allCardsSrc = null, allCardsList = [];
   const allCards = () => { if (allCardsSrc !== CASE.cards) { allCardsSrc = CASE.cards; const k = CASE.cards; allCardsList = [].concat(k.private || [], k.scene, k.r1, k.twist, k.r2, [].concat.apply([], Object.keys(k).filter((x) => ["private", "scene", "r1", "twist", "r2"].indexOf(x) < 0).map((x) => k[x] || []))); } return allCardsList; };
@@ -86,7 +86,7 @@
     if (pk) {
       pk.hidden = CASE_IDS.length < 2;
       pk.innerHTML = CASE_IDS.length < 2 ? "" : '<b>Chọn vụ án</b><div class="case-pick">' + CASE_IDS.map((id) => { const c = window.KBS_CASES[id] || LOCKED[id];
-        return '<button class="btn small ' + (id === CASE.id ? "gold" : "ghost") + '" data-case="' + esc(id) + '">' + (LOCKED[id] ? "🔒 " : "") + esc(c.title) + ' <span class="dim">· ' + c.players + " người</span></button>"; }).join("") + "</div>";
+        return '<button class="btn small ' + (id === CASE.id ? "gold" : "ghost") + '" data-case="' + esc(id) + '">' + (LOCKED[id] && !window.KBS_CASES[id] ? "🔒 " : "") + esc(c.title) + ' <span class="dim">· ' + c.players + " người</span></button>"; }).join("") + "</div>";
     }
     $("#caseCard").innerHTML = (img("cover") ? '<div class="case-cover" style="background-image:url(' + img("cover") + ')"></div>' : "") +
       '<span class="tag">Vụ án mẫu</span><h2 style="margin-top:10px;font-size:28px">' + esc(CASE.title) + "</h2>" +
@@ -802,7 +802,11 @@
   // các câu trên phiếu theo thứ tự hiển thị: culprit, time, motive và câu thêm (ballot.extra), hoặc theo ballot.order
   function ballotQs() {
     const B = CASE.ballot, all = [Object.assign({ id: "culprit", options: "characters" }, B.culprit), Object.assign({ id: "time" }, B.time), Object.assign({ id: "motive" }, B.motive)].concat(B.extra || []);
-    return B.order ? B.order.map((id) => all.find((q) => q.id === id)).filter(Boolean) : all;
+    let qs = B.order ? B.order.map((id) => all.find((q) => q.id === id)).filter(Boolean) : all;
+    // nhiệm vụ "honor" của vai mình: thêm một câu tự khai vào cuối phiếu
+    const mc = (me() || {}).charId, hm = mc && ((CASE.scoring.missions || {})[mc] || []).find((m) => m.type === "honor");
+    if (hm) qs = qs.concat([{ id: "honor", label: hm.ask, options: [{ id: "y", text: hm.yes }, { id: "n", text: hm.no }], own: true }]);
+    return qs;
   }
   const ballotAns = (q, val) => { if (q.options === "characters") { const c = charOf(val); return c ? c.short || c.name : "?"; } const o = q.options.find((x) => x.id === val); return o ? o.text : "?"; };
   function voteHtml(v) {
@@ -825,7 +829,7 @@
     let s = '<div class="vote"><h2>Phiếu bầu kín</h2>';
     const Q = ballotQs();
     Q.forEach((q, i) => {
-      s += "<h3>" + (i + 1) + ". " + esc(q.label) + '</h3><div class="opts">' + (q.options === "characters" ? CASE.characters.map((c) => opt(q.id, c.id, c.name, avatar(c.id, true))).join("") : q.options.map((o) => opt(q.id, o.id, o.text)).join("")) + "</div>";
+      s += "<h3>" + (i + 1) + ". " + esc(q.label) + '</h3><div class="opts">' + (q.options === "characters" ? CASE.characters.concat(q.id === "culprit" ? CASE.npcs || [] : []).map((c) => opt(q.id, c.id, c.name, avatar(c.id, true))).join("") : q.options.map((o) => opt(q.id, o.id, o.text)).join("")) + "</div>";
     });
     s += '<div class="actions" style="margin-top:18px"><button class="btn primary" data-act="submitVote" ' + (Q.every((q) => b[q.id]) ? "" : "disabled") + ">Nộp phiếu</button><span class='muted' style='font-size:13px'>Nộp rồi không sửa được.</span></div></div>";
     return s;
@@ -836,8 +840,8 @@
     const culprit = charOf(CASE.ballot.culprit.answer);
     const total = Object.values(R.tally).reduce((a, b) => a + b, 0) || 1;
     let s = '<div class="verdict"><span class="tag">Hung thủ</span><h2 style="margin-top:8px">' + esc(culprit.name) + "</h2><p>" + esc(CASE.solution.summary) + '</p><p style="font-size:18px;font-family:var(--serif);color:' + (R.caught ? "#9fd49a" : "#ff7b7b") + '">' + (R.caught ? "Cả bàn đã vạch mặt hung thủ." : "Hung thủ đã thoát.") + "</p></div>";
-    if (CASE.ballot.extra) s += '<div class="section-title">Đáp án</div><ol class="chain">' + ballotQs().map((q) => "<li><b>" + esc(q.label) + "</b> " + esc(ballotAns(q, q.answer)) + "</li>").join("") + "</ol>";
-    s += '<div class="section-title">Phiếu bầu</div><div class="bars">' + CASE.characters.map((c) => '<div class="bar"><span>' + esc(c.short) + '</span><div class="fill" style="width:' + (R.tally[c.id] / total) * 100 + "%;" + (c.culprit ? "background:var(--gold)" : "") + '"></div><b>' + R.tally[c.id] + "</b></div>").join("") + "</div>";
+    if (CASE.ballot.extra) s += '<div class="section-title">Đáp án</div><ol class="chain">' + ballotQs().filter((q) => !q.own).map((q) => "<li><b>" + esc(q.label) + "</b> " + esc(ballotAns(q, q.answer)) + "</li>").join("") + "</ol>";
+    s += '<div class="section-title">Phiếu bầu</div><div class="bars">' + CASE.characters.concat(CASE.npcs || []).map((c) => '<div class="bar"><span>' + esc(c.short) + '</span><div class="fill" style="width:' + ((R.tally[c.id] || 0) / total) * 100 + "%;" + (c.culprit || c.id === CASE.ballot.culprit.answer ? "background:var(--gold)" : "") + '"></div><b>' + (R.tally[c.id] || 0) + "</b></div>").join("") + "</div>";
     s += '<div class="section-title">Bảng điểm</div><table class="score-table"><tr><th>Người chơi</th><th>Phiếu</th><th>Chi tiết</th><th>Điểm</th></tr>' +
       R.rows.map((r, i) => {
         const c = charOf(r.charId);

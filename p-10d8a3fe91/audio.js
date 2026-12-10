@@ -171,6 +171,16 @@
       env(g, t, 0.3, 0.5, 0.5); n.start(t); n.stop(t + 1);
     },
     tick() { click(1800, 0.15); },
+    footsteps() { // tiếng ủng đế đinh xa dần trên sàn gỗ
+      const t = now();
+      for (let i = 0; i < 6; i++) {
+        const at = t + i * 0.42, v = 0.6 * Math.pow(0.78, i);
+        const lp = filt("lowpass", 260, 1.2), g = gain(0); lp.connect(g); g.connect(sfxBus);
+        const n = noise(lp); env(g, at, 0.004, v, 0.09); n.start(at); n.stop(at + 0.2);
+        const hp = filt("bandpass", 3200, 4), g2 = gain(0); hp.connect(g2); g2.connect(sfxBus);
+        const n2 = noise(hp); env(g2, at + 0.01, 0.002, v * 0.35, 0.03); n2.start(at + 0.01); n2.stop(at + 0.08);
+      }
+    },
     message() { bell(1320, 0.4, 0.08, 2); },
     turn() { bell(660, 1.5, 0.25); setTimeout(() => bell(880, 1.5, 0.2), 180); },
   };

@@ -29,7 +29,10 @@
     const inp = o.querySelector("input"), err = o.querySelector("[data-err]");
     const go = async () => {
       err.textContent = "Đang kiểm tra…";
-      try { const c = await decrypt(id, inp.value.trim().toLowerCase()); localStorage.setItem(KEY(id), JSON.stringify(c)); localStorage.setItem("kbs-case", JSON.stringify(id)); o.remove(); after ? after() : location.reload(); }
+      try { const pw = inp.value.trim().toLowerCase(), c = await decrypt(id, pw); localStorage.setItem(KEY(id), JSON.stringify(c)); localStorage.setItem("kbs-case", JSON.stringify(id));
+        // các vụ khóa khác dùng chung mật khẩu thì mở luôn, khỏi hỏi lại khi đổi vụ
+        for (const x of Object.keys(L)) if (x !== id) { try { localStorage.setItem(KEY(x), JSON.stringify(await decrypt(x, pw))); } catch (e2) {} }
+        o.remove(); after ? after() : location.reload(); }
       catch (e) { err.textContent = "Sai mật khẩu."; inp.select(); }
     };
     o.querySelector("[data-yes]").onclick = go;
