@@ -9,6 +9,7 @@ echo "=== Cài máy chủ Kịch bản sát $(date) ==="
 
 REPO="${REPO:-https://github.com/danghoangtnh-lab/kichbansat.git}"
 DIR=/opt/kichbansat
+BRANCH="${BRANCH:-main}"
 LK_VER=1.9.4
 CADDY_VER=2.10.2
 export DEBIAN_FRONTEND=noninteractive
@@ -29,8 +30,8 @@ if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split("."
 fi
 
 # --- mã nguồn ---
-if [ -d "$DIR/.git" ]; then git -C "$DIR" fetch -q origin main && git -C "$DIR" reset -q --hard origin/main
-else git clone -q "$REPO" "$DIR"; fi
+if [ -d "$DIR/.git" ]; then git -C "$DIR" fetch -q origin "$BRANCH" && git -C "$DIR" reset -q --hard FETCH_HEAD
+else git clone -q -b "$BRANCH" "$REPO" "$DIR"; fi
 (cd "$DIR/server" && npm install --omit=dev --no-audit --no-fund)
 mkdir -p /var/lib/kichbansat
 
@@ -132,14 +133,14 @@ EOF
 cat > /usr/local/bin/kbs-update <<EOF
 #!/bin/bash
 cd $DIR || exit 0
-git fetch -q origin main || exit 0
-OLD=\$(git rev-parse HEAD); NEW=\$(git rev-parse origin/main)
+git fetch -q origin $BRANCH || exit 0
+OLD=\$(git rev-parse HEAD); NEW=\$(git rev-parse FETCH_HEAD)
 [ "\$OLD" = "\$NEW" ] && exit 0
 CHANGED=\$(git diff --name-only \$OLD \$NEW)
-git reset -q --hard origin/main
+git reset -q --hard \$NEW
 if echo "\$CHANGED" | grep -qE '^server/package'; then (cd server && npm install --omit=dev --no-audit --no-fund); fi
 if echo "\$CHANGED" | grep -qE '^(server/|[^/]*/?engine\.js)'; then systemctl restart kbs-server; fi
-if echo "\$CHANGED" | grep -q '^server/install\.sh'; then bash server/install.sh >/dev/null 2>&1 & fi
+if echo "\$CHANGED" | grep -q '^server/install\.sh'; then BRANCH=$BRANCH bash server/install.sh >/dev/null 2>&1 & fi
 EOF
 chmod +x /usr/local/bin/kbs-update
 cat > /etc/systemd/system/kbs-update.service <<EOF
