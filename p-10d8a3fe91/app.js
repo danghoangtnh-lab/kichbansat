@@ -1288,7 +1288,7 @@
     cx.stroke(); requestAnimationFrame(loop);
   })();
 
-  KbsAudio.setCase(CASE.id);
+  KbsAudio.setCase(CASE.id, CASE.voiceFilesOnly || CASE.id === "hoa-su-p2"); // Hoa Sứ P2: chỉ giọng thu sẵn, không giọng máy
   renderHome();
   // lý do lần trước bị từ chối vào phòng: hiện rõ ở trang chủ (thông báo nhanh dễ bị lỡ khi trang tải lại)
   (function () { const r = store.sget("kbs-rejected"); if (r) { $("#homeErr").textContent = "Không vào được phòng: " + r; try { sessionStorage.removeItem("kbs-rejected"); } catch (e) {} } })();

@@ -7,10 +7,11 @@
     return b;
   }
   // ---------- giọng thu sẵn (file mp3 trong audio/<vụ án>/) ----------
-  let voiceBase = null, manifest = {}, curSrc = null; const bufCache = {};
-  function setCase(caseId) {
-    voiceBase = "audio/" + caseId + "/";
-    fetch(voiceBase + "manifest.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).then((m) => { manifest = m || {}; }).catch(() => {});
+  let voiceBase = null, manifest = {}, curSrc = null, filesOnly = false, manifestReady = Promise.resolve(); const bufCache = {};
+  // filesOnly: vụ chỉ dùng giọng thu sẵn; câu chưa có file thì bỏ qua, không đọc bằng giọng máy
+  function setCase(caseId, onlyFiles) {
+    voiceBase = "audio/" + caseId + "/"; filesOnly = !!onlyFiles;
+    manifestReady = fetch(voiceBase + "manifest.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).then((m) => { manifest = m || {}; }).catch(() => {});
   }
   const hasFile = (id) => !!(id && manifest[id]);
   function loadBuf(id) {
@@ -305,6 +306,7 @@
     opts = opts || {};
     return new Promise((resolve) => {
       if (!settings.voice || !text) return resolve();
+      if (filesOnly) { if (ctx && hasFile(opts.audio)) playFile(opts.audio).then(resolve, resolve); else resolve(); return; }
       if (ctx && hasFile(opts.audio)) { playFile(opts.audio).then(resolve, () => speakBrowser(text, opts).then(resolve)); return; }
       if (claudeTts) {
         claudeTts.speak(text, { language: "vi", voice: opts.voice === "old" ? "rounded" : "glassy", rate: settings.rate })
@@ -342,9 +344,11 @@
   // Đọc một chuỗi lời dẫn có kèm hiệu ứng; onLine(line) để hiển thị phụ đề.
   async function narrate(lines, onLine) {
     init(); stopSpeech(); const tok = ++speakingToken;
+    if (filesOnly) await manifestReady;
     preload(lines.map((l) => l.audio));
     for (const line of lines) {
       if (tok !== speakingToken) return;
+      if (filesOnly && line.say && !hasFile(line.audio)) { if (line.sfx) play(line.sfx); continue; } // câu chưa thu giọng: bỏ qua
       onLine && onLine(line);
       if (line.sfx) play(line.sfx);
       if (line.vfx) window.dispatchEvent(new CustomEvent("kbs-vfx", { detail: line.vfx }));
