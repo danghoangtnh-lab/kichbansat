@@ -481,3 +481,8 @@ body.watching #chatform, body.watching #micBtn, body.watching #voicebar { displa
 .map-swipe { display: none; font-size: 12px; color: var(--muted); margin: -4px 0 6px; }
 /* mác 18+ ở đầu trang chủ */
 .age18 { display: inline-block; letter-spacing: 0; font-weight: 700; font-size: 13px; color: #fff; background: var(--blood); border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 2px 7px; margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 12px rgba(179,36,47,.5); }
+.maps.dk { grid-template-columns: 1fr; }
+.map.dk .lbl.dkL { font-size: 19px; letter-spacing: 0.12em; fill: #2a221a; paint-order: stroke; stroke: rgba(239,228,204,.85); stroke-width: 4px; }
+.map.dk .lbl.sm2 { font-size: 14px; }
+.map.dk .lbl.red { fill: #7a1d22; }
+.map.dk .note { paint-order: stroke; stroke: rgba(239,228,204,.8); stroke-width: 3px; }
