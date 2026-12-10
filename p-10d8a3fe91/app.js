@@ -817,7 +817,7 @@
       return '<div class="vote"><h2>Phiếu của từng người</h2>' + v.players.filter((p) => p.charId).map((p) => {
         const b = V[p.pid];
         return '<div class="epi"><div class="row" style="margin-bottom:6px">' + avatar(p.charId, true) + "<b style='font-family:var(--sans);font-size:14px'>" + esc(charOf(p.charId).name) + " (" + esc(p.name) + ")</b></div>" +
-          (b ? "Hung thủ: <b>" + esc((charOf(b.culprit) || {}).name || "?") + "</b><br>" + esc(B.time.short || "Thời gian") + ": " + esc(opt("time", b.time)) + "<br>" + esc(B.motive.short || "Động cơ") + ": " + esc(opt("motive", b.motive)) + (B.extra || []).map((q) => "<br>" + esc(q.short || q.label) + ": " + esc(ballotAns(q, b[q.id]))).join("") : '<span class="dim">Chưa nộp phiếu</span>') + "</div>";
+          (b && b.text ? ballotQs().filter((q) => !q.own).map((q) => esc(q.short || q.label) + ": <b>" + esc(b.text[q.id] || "") + "</b>").join("<br>") : b ? "Hung thủ: <b>" + esc((charOf(b.culprit) || {}).name || "?") + "</b><br>" + esc(B.time.short || "Thời gian") + ": " + esc(opt("time", b.time)) + "<br>" + esc(B.motive.short || "Động cơ") + ": " + esc(opt("motive", b.motive)) + (B.extra || []).map((q) => "<br>" + esc(q.short || q.label) + ": " + esc(ballotAns(q, b[q.id]))).join("") : '<span class="dim">Chưa nộp phiếu</span>') + "</div>";
       }).join("") + "</div>";
     }
     if (v.myVote) {
@@ -829,9 +829,10 @@
     let s = '<div class="vote"><h2>Phiếu bầu kín</h2>';
     const Q = ballotQs();
     Q.forEach((q, i) => {
+      if (CASE.ballot.free && !q.own) { s += "<h3>" + (i + 1) + ". " + esc(q.label) + '</h3><input type="text" class="input" data-free="' + q.id + '" maxlength="120" autocomplete="off" spellcheck="false" placeholder="' + (q.id === "culprit" ? "Gõ tên người bạn nghi" : "Gõ câu trả lời của bạn") + '" value="' + esc(b[q.id] || "") + '" style="width:100%;font-size:16px;padding:10px">'; return; }
       s += "<h3>" + (i + 1) + ". " + esc(q.label) + '</h3><div class="opts">' + (q.options === "characters" ? CASE.characters.concat(q.id === "culprit" ? CASE.npcs || [] : []).map((c) => opt(q.id, c.id, c.name, avatar(c.id, true))).join("") : q.options.map((o) => opt(q.id, o.id, o.text)).join("")) + "</div>";
     });
-    s += '<div class="actions" style="margin-top:18px"><button class="btn primary" data-act="submitVote" ' + (Q.every((q) => b[q.id]) ? "" : "disabled") + ">Nộp phiếu</button><span class='muted' style='font-size:13px'>Nộp rồi không sửa được.</span></div></div>";
+    s += '<div class="actions" style="margin-top:18px"><button class="btn primary" data-act="submitVote" ' + (Q.every((q) => String(b[q.id] || "").trim()) ? "" : "disabled") + ">Nộp phiếu</button><span class='muted' style='font-size:13px'>Nộp rồi không sửa được.</span></div></div>";
     return s;
   }
 
@@ -841,11 +842,11 @@
     const total = Object.values(R.tally).reduce((a, b) => a + b, 0) || 1;
     let s = '<div class="verdict"><span class="tag">Hung thủ</span><h2 style="margin-top:8px">' + esc(culprit.name) + "</h2><p>" + esc(CASE.solution.summary) + '</p><p style="font-size:18px;font-family:var(--serif);color:' + (R.caught ? "#9fd49a" : "#ff7b7b") + '">' + (R.caught ? "Cả bàn đã vạch mặt hung thủ." : "Hung thủ đã thoát.") + "</p></div>";
     if (CASE.ballot.extra) s += '<div class="section-title">Đáp án</div><ol class="chain">' + ballotQs().filter((q) => !q.own).map((q) => "<li><b>" + esc(q.label) + "</b> " + esc(ballotAns(q, q.answer)) + "</li>").join("") + "</ol>";
-    s += '<div class="section-title">Phiếu bầu</div><div class="bars">' + CASE.characters.concat(CASE.npcs || []).map((c) => '<div class="bar"><span>' + esc(c.short) + '</span><div class="fill" style="width:' + ((R.tally[c.id] || 0) / total) * 100 + "%;" + (c.culprit || c.id === CASE.ballot.culprit.answer ? "background:var(--gold)" : "") + '"></div><b>' + (R.tally[c.id] || 0) + "</b></div>").join("") + "</div>";
+    s += '<div class="section-title">Phiếu bầu</div><div class="bars">' + CASE.characters.concat(CASE.npcs || [], R.tally.KHAC ? [{ id: "KHAC", short: "Khác / không rõ" }] : []).map((c) => '<div class="bar"><span>' + esc(c.short) + '</span><div class="fill" style="width:' + ((R.tally[c.id] || 0) / total) * 100 + "%;" + (c.culprit || c.id === CASE.ballot.culprit.answer ? "background:var(--gold)" : "") + '"></div><b>' + (R.tally[c.id] || 0) + "</b></div>").join("") + "</div>";
     s += '<div class="section-title">Bảng điểm</div><table class="score-table"><tr><th>Người chơi</th><th>Phiếu</th><th>Chi tiết</th><th>Điểm</th></tr>' +
       R.rows.map((r, i) => {
         const c = charOf(r.charId);
-        const vote = r.vote ? esc(charOf(r.vote.culprit).short) + ", " + esc(CASE.ballot.time.options.find((o) => o.id === r.vote.time).text) : "<span class=dim>không nộp</span>";
+        const vote = r.vote && r.vote.text ? "“" + esc(r.vote.text.culprit || "") + "”, “" + esc(r.vote.text.time || "") + "”" : r.vote ? esc(charOf(r.vote.culprit).short) + ", " + esc(CASE.ballot.time.options.find((o) => o.id === r.vote.time).text) : "<span class=dim>không nộp</span>";
         return "<tr><td>" + (i === 0 ? "🏆 " : "") + "<b>" + esc(r.name) + "</b><br><span class=dim>" + esc(c.name) + (r.culprit ? " (hung thủ)" : "") + "</span></td><td>" + vote + '</td><td><ul class="items">' + r.items.map((it) => '<li class="' + (it.ok ? "ok" : "no") + '">' + (it.ok ? "+" + it.pts : "0") + " · " + esc(it.text) + "</li>").join("") + '</ul></td><td class="pts">' + r.score + "</td></tr>";
       }).join("") + "</table>";
     s += rateHtml(v);
@@ -1172,6 +1173,12 @@
   });
 
   // ================= HÀNH ĐỘNG =================
+  // phiếu tự gõ: lưu chữ đang gõ, bật/tắt nút nộp mà không vẽ lại (giữ con trỏ)
+  document.addEventListener("input", (e) => {
+    const q = e.target && e.target.dataset && e.target.dataset.free; if (!q) return;
+    ui.ballot[q] = e.target.value;
+    const btn = document.querySelector("[data-act=submitVote]"); if (btn) btn.disabled = !ballotQs().every((x) => String(ui.ballot[x.id] || "").trim());
+  });
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-act]"); if (!b || b.tagName === "SELECT") return;
     const a = b.dataset.act;

@@ -336,12 +336,15 @@
   E.vote = function (pid, b) {
     const s = this.s, ph = this.phaseDef(); if (!ph || !ph.vote || !s.players[pid] || !s.players[pid].charId) return;
     const B = this.c.ballot;
-    if (!this.c.characters.concat(this.c.npcs || []).some((c) => c.id === b.culprit)) return;
-    if (!B.time.options.some((o) => o.id === b.time) || !B.motive.options.some((o) => o.id === b.motive)) return;
+    if (B.free) b = freeBallot(this.c, b); // phiếu tự gõ: đổi chữ người chơi gõ thành mã đáp án
+    const K = (v) => B.free && v === "KHAC";
+    if (!K(b.culprit) && !this.c.characters.concat(this.c.npcs || []).some((c) => c.id === b.culprit)) return;
+    if ((!K(b.time) && !B.time.options.some((o) => o.id === b.time)) || (!K(b.motive) && !B.motive.options.some((o) => o.id === b.motive))) return;
     const vote = { culprit: b.culprit, time: b.time, motive: b.motive };
+    if (b.text) vote.text = b.text;
     if (b.honor === "y" || b.honor === "n") vote.honor = b.honor; // nhiệm vụ tự khai (type "honor"), cả bàn làm chứng
     for (const q of B.extra || []) { // câu hỏi thêm (vd. ai lấy chiếc cặp)
-      const val = b[q.id], ok = q.options === "characters" ? this.c.characters.some((c) => c.id === val) : (q.options || []).some((o) => o.id === val);
+      const val = b[q.id], ok = K(val) || q.options === "characters" ? this.c.characters.some((c) => c.id === val) : (q.options || []).some((o) => o.id === val);
       if (!ok) return; vote[q.id] = val;
     }
     s.votes[pid] = vote;
@@ -351,7 +354,7 @@
   E.computeResults = function () {
     const s = this.s, c = this.c, seated = this.seated();
     const tally = {}; c.characters.concat(c.npcs || []).forEach((ch) => (tally[ch.id] = 0));
-    seated.forEach((pid) => { const v = s.votes[pid]; if (v) tally[v.culprit]++; });
+    seated.forEach((pid) => { const v = s.votes[pid]; if (v) tally[v.culprit] = (tally[v.culprit] || 0) + 1; });
     const max = Math.max.apply(null, Object.values(tally));
     const top = max > 0 ? Object.keys(tally).filter((k) => tally[k] === max) : [];
     const topVoted = (who) => top.length === 1 && top[0] === who;
@@ -451,6 +454,22 @@
     return v;
   };
 
+  // ---------- Phiếu tự gõ (ballot.free) ----------
+  // Chữ gõ được bỏ dấu, viết thường, tách từ; mỗi lựa chọn có kw = danh sách nhóm, mọi nhóm phải khớp, mỗi nhóm khớp nếu có một cụm từ trong đó.
+  // Khớp đúng một lựa chọn thì lấy lựa chọn đó; không khớp hoặc khớp nhiều lựa chọn thì tính là "khác" (KHAC).
+  const normVi = (t) => " " + String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+  function freeMatch(text, cands) {
+    const n = normVi(text);
+    const hit = cands.filter((c) => (c.kw || []).length && c.kw.every((g) => [].concat(g).some((w) => n.includes(normVi(w)))));
+    return hit.length === 1 ? hit[0].id : "KHAC";
+  }
+  function freeBallot(c, b) {
+    const B = c.ballot, out = {}, txt = {}, people = c.characters.concat(c.npcs || []);
+    const qs = [Object.assign({ id: "culprit", options: "characters" }, B.culprit), Object.assign({ id: "time" }, B.time), Object.assign({ id: "motive" }, B.motive)].concat(B.extra || []);
+    qs.forEach((q) => { const t = String(b[q.id] || "").slice(0, 120); txt[q.id] = t; out[q.id] = freeMatch(t, q.options === "characters" ? people : q.options); });
+    if (b.honor) out.honor = b.honor;
+    out.text = txt; return out;
+  }
   // Biến thể theo phòng (vd. mỗi phòng VIP một hung thủ): caseData.variants[mã phòng] ghi đè vài phần của vụ.
   // Sửa thẳng vào caseData (giữ bản gốc ở __base để đổi phòng thì trả lại), trả về chính caseData.
   function applyVariant(c, code) {
@@ -464,6 +483,6 @@
     return c;
   }
 
-  root.KbsEngine = { createState, Engine, applyVariant };
+  root.KbsEngine = { createState, Engine, applyVariant, freeMatch };
   if (typeof module !== "undefined") module.exports = root.KbsEngine;
 })(typeof window !== "undefined" ? window : globalThis);
