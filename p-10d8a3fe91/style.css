@@ -489,3 +489,12 @@ body.watching #chatform, body.watching #micBtn, body.watching #voicebar { displa
 .story-img { clear: both; }
 .story-img.tall { float: right; width: 34%; max-width: 300px; max-height: none; object-fit: contain; margin: 4px 0 14px 22px; }
 @media (max-width: 640px) { .story-img.tall { float: none; width: 78%; margin: 6px auto 16px; } }
+.clue-groups { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.clue-group { border: 1px solid rgba(201,164,92,0.28); border-radius: 10px; background: rgba(255,255,255,0.02); }
+.clue-group > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-weight: 600; }
+.clue-group > summary::-webkit-details-marker { display: none; }
+.clue-group > summary::before { content: "▸"; color: var(--gold); transition: transform .15s; }
+.clue-group[open] > summary::before { transform: rotate(90deg); }
+.clue-group .cg-name { flex: 1; }
+.clue-group .cg-new { font-size: 11px; color: #fff; background: #a3262e; border-radius: 10px; padding: 2px 8px; }
+.clue-group > .cards { padding: 0 12px 12px; }
