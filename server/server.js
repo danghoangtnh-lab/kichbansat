@@ -216,7 +216,7 @@ async function onHello(ws, msg) {
   if (slot && room && room.onlineOthers() === 0 && Date.now() - room.aloneSince > 20000 && (room.engine.s.phase < 0 || (room.engine.phaseDef() || {}).final)) { closeRoom(room); room = null; } // phòng cố định bỏ trống: dọn để mở ván mới
   if (slot && slot.vip && !msg.watch && !(room && (room.engine.s.players[pid] || room.engine.isWatcher(pid)))) {
     const ck = vipOk(ws, slot.vip, msg.vip);
-    if (ck !== "ok") return sendWs(ws, { t: "needVip", text: ck === "blocked" ? BLOCKED_TEXT : msg.vip ? "Sai mật khẩu phòng VIP." : "Phòng VIP cần mật khẩu." });
+    if (ck !== "ok") return sendWs(ws, { t: "needVip", text: ck === "blocked" ? BLOCKED_TEXT : msg.vip ? "Sai mật khẩu phòng." : "Phòng cần mật khẩu." });
   }
   let account = null;
   if (!room) {
@@ -270,7 +270,7 @@ async function onHello(ws, msg) {
   // ván đang chơi, người mới chỉ vào xem được: tắt với mọi phòng, riêng phòng VIP cho tối đa 2 người xem (đã qua mật khẩu ở trên)
   if (e.s.phase >= 0 && !e.s.players[pid] && !e.isWatcher(pid)) {
     if (!(slot && slot.vip)) return sendWs(ws, { t: "rejected", text: "Phòng " + code + " đang chơi, không nhận người xem. Chọn phòng khác còn ghế nhé." });
-    if (room.watchCount() >= VIP_WATCH_MAX) return sendWs(ws, { t: "rejected", text: "Phòng VIP này đã đủ " + VIP_WATCH_MAX + " người xem." });
+    if (room.watchCount() >= VIP_WATCH_MAX) return sendWs(ws, { t: "rejected", text: "Phòng này đã đủ " + VIP_WATCH_MAX + " người xem." });
   }
   const r = e.join(pid, pname);
   if (!r.ok) return sendWs(ws, { t: "rejected", text: r.err + (e.s.phase >= 0 ? " Nếu bạn là người chơi bị rớt, hãy nhập đúng tên cũ." : "") });

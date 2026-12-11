@@ -1372,7 +1372,7 @@
     const n = code.replace(/^\D+/, "");
     const o = document.createElement("div"); o.className = "overlay"; o.style.zIndex = 9999;
     o.innerHTML = '<div class="panel" style="padding:22px;max-width:380px;text-align:center"><p style="font-size:17px;margin-top:0">🔑 Vào <b style="color:var(--gold)">VIP ' + esc(n) + '</b></p>' +
-      '<p class="muted" style="font-size:13px;margin-top:0">Nhập mật khẩu phòng VIP</p>' +
+      '<p class="muted" style="font-size:13px;margin-top:0">Nhập mật khẩu phòng</p>' +
       '<input type="text" class="input" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Mật khẩu" style="width:100%;font-size:18px;padding:10px;text-align:center;text-transform:uppercase">' +
       '<p data-err style="min-height:20px;margin:8px 0;color:#ff7b7b;font-size:13px"></p><div class="actions" style="justify-content:center"><button class="btn" data-no>Thôi</button><button class="btn primary" data-yes>Vào phòng</button></div></div>';
     const inp = o.querySelector("input"), err = o.querySelector("[data-err]");
@@ -1411,11 +1411,12 @@
       '<div class="stats"><div class="stat"><b>' + (sanhSum ? sanhSum.online : "…") + '</b>người đang online</div><div class="stat"><b>' + cnt((r) => r.st === "play") + '</b>phòng đang chơi</div><div class="stat"><b>' + cnt((r) => r.st === "wait") + '</b>phòng đang chờ người</div><div class="stat"><b>' + cnt((r) => r.st === "empty") + "</b>phòng trống</div></div></div>" +
       '<div class="lineup-w"><div class="lineup-t">' + CASE.characters.length + ' nghi phạm</div><div class="lineup">' + sus + "</div></div></div>" +
       '<div class="sanh-name"><label for="sanhName">Tên của bạn</label><input id="sanhName" class="input" maxlength="24" placeholder="Ví dụ: Hoàng" autocomplete="nickname"></div>' +
-      (SLOTS.vip.length ? '<h2 class="sec">👑 Phòng VIP <span class="crown">CÓ MẬT KHẨU</span></h2><p class="sub">Dành cho nhóm đủ ' + CASE.players + ' người tự chơi riêng' + (SLOTS.price ? ' · <b style="color:var(--gold)">' + esc(SLOTS.price) + "</b>" : "") + '. Liên hệ để nhận mật khẩu phòng.' + (CASE.variantOf ? ' <b>' + vipPartNote() + '</b>' : '') + '</p><div class="sgrid">' + vip.map((r, i) => sanhCard(r, "VIP " + (i + 1), true)).join("") + "</div>" : "") +
-      (free.length === 1 ? '<h2 class="sec">🚪 Phòng chờ</h2><div class="sgrid">' + sanhCard(free[0], "Phòng chờ") + "</div>" :
+      (SLOTS.vip.length === 1 && !free.length ? '<h2 class="sec">🔑 Phòng chờ <span class="crown">CÓ MẬT KHẨU</span></h2><p class="sub">Phòng riêng cho nhóm ' + CASE.players + ' người. Nhập mật khẩu phòng để vào.</p><div class="sgrid">' + sanhCard(vip[0], "Phòng chờ", true) + "</div>" :
+      SLOTS.vip.length ? '<h2 class="sec">👑 Phòng VIP <span class="crown">CÓ MẬT KHẨU</span></h2><p class="sub">Dành cho nhóm đủ ' + CASE.players + ' người tự chơi riêng' + (SLOTS.price ? ' · <b style="color:var(--gold)">' + esc(SLOTS.price) + "</b>" : "") + '. Liên hệ để nhận mật khẩu phòng.' + (CASE.variantOf ? ' <b>' + vipPartNote() + '</b>' : '') + '</p><div class="sgrid">' + vip.map((r, i) => sanhCard(r, "VIP " + (i + 1), true)).join("") + "</div>" : "") +
+      (!free.length ? "" : free.length === 1 ? '<h2 class="sec">🚪 Phòng chờ</h2><div class="sgrid">' + sanhCard(free[0], "Phòng chờ") + "</div>" :
       '<h2 class="sec">🚪 Phòng thường</h2><div class="filters">' + [["all", "Tất cả"], ["seat", "Còn ghế"], ["play", "Đang chơi"], ["empty", "Trống"]].map(([k, t]) => '<button class="chip' + (sanhFilter === k ? " on" : "") + '" data-sfilter="' + k + '">' + t + "</button>").join("") + "</div>" +
       '<div class="sgrid">' + free.map((r, i) => (pass(r) ? sanhCard(r, "Phòng " + (i + 1)) : "")).join("") + "</div>") +
-      '<div class="note">Mỗi phòng tối đa ' + CASE.players + ' người. Phòng đang chơi không nhận thêm người.' + (SLOTS.vip.length ? " Riêng phòng VIP cho tối đa 2 người xem (cần mật khẩu)." : "") + "</div>";
+      '<div class="note">Mỗi phòng tối đa ' + CASE.players + ' người. Phòng đang chơi không nhận thêm người.' + (SLOTS.vip.length ? (free.length ? " Riêng phòng VIP" : " Phòng") + " cho tối đa 2 người xem (cần mật khẩu)." : "") + "</div>";
     if (el._html === html) return;
     const nm = document.activeElement && document.activeElement.id === "sanhName", val = $("#sanhName") ? $("#sanhName").value : $("#nameIn").value;
     el._html = html; el.innerHTML = html;
