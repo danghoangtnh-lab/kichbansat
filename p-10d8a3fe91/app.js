@@ -23,6 +23,7 @@
   store.set("kbs-case", pickCase);
   const CASE = window.KBS_CASES[pickCase];
   window.KBS_ACTIVE_CASE = CASE;
+  if (CASE && CASE.id === "dem-khong-ai-nho") CASE.groupClues = true; // bảng manh mối gom theo hồi
   if (!CASE) return; // vụ còn khóa: chờ nhập mật khẩu (cases/unlock.js)
   const charOf = (id) => CASE.characters.find((c) => c.id === id) || (CASE.npcs || []).find((c) => c.id === id); // npcs: nhân vật không ai đóng (vd. hung thủ là ông Thịnh)
   // tính lại theo CASE.cards hiện tại: phòng có bản riêng (applyVariant) thay cả bộ thẻ
@@ -534,7 +535,7 @@
     ui.narrSay = say;
     document.querySelectorAll(".narr-line").forEach((el) => el.classList.toggle("speaking", el.textContent === say));
   }
-  $("#content").addEventListener("toggle", (e) => { const d = e.target; if (d.dataset && d.dataset.narr) ui.narrOpen[d.dataset.narr] = d.open; }, true);
+  $("#content").addEventListener("toggle", (e) => { const d = e.target; if (d.dataset && d.dataset.narr) ui.narrOpen[d.dataset.narr] = d.open; if (d.dataset && d.dataset.cg) { ui.clueOpen = ui.clueOpen || {}; ui.clueOpen[d.dataset.cg] = d.open; } }, true);
   function playEpilogue() {
     const lines = CASE.solution.epilogue.map((e, i) => ({ say: e.say, idx: i, audio: e.audio, mood: e.mood }));
     KbsAudio.narrate(lines, (line) => {
@@ -766,10 +767,29 @@
     })).join("") + "</div>" : '<p class="muted">Chưa có. Đi lục soát ở vòng điều tra để tìm thẻ.</p>';
     s += '<div class="section-title">Thẻ đã công khai <span class="tag">' + v.publicCards.length + "</span></div>";
     const sorted = v.publicCards.slice().sort((a, b) => allCards().findIndex((c) => c.id === a.id) - allCards().findIndex((c) => c.id === b.id));
-    s += sorted.length ? '<div class="cards">' + sorted.map((p) => cardHtml(p.id, {
+    const pubCard = (p) => cardHtml(p.id, {
       by: p.by === "gm" ? "Quản trò công khai" : "Công khai bởi " + labelPid(p.by) + (p.holder && p.holder !== p.by ? " · đang ở chỗ " + labelPid(p.holder) : ""),
       actions: citeBtn(p.id) + (p.holder === PID ? '<select data-act="give" data-id="' + p.id + '"><option value="">Đưa cho…</option>' + others.map((o) => '<option value="' + o.pid + '">' + esc(charOf(o.charId).short) + "</option>").join("") + "</select>" : ""),
-    })).join("") + "</div>" : '<p class="muted">Chưa có thẻ nào được công khai.</p>';
+    });
+    if (!sorted.length) return s + '<p class="muted">Chưa có thẻ nào được công khai.</p>';
+    if (!CASE.groupClues) return s + '<div class="cards">' + sorted.map(pubCard).join("") + "</div>";
+    // gom thẻ theo hồi được mở (chồng thẻ trong CASE.cards → giai đoạn có reveal tương ứng); mỗi hồi một mục bấm mở/thu
+    const pileOf = (id) => Object.keys(CASE.cards).find((k) => (CASE.cards[k] || []).some((c) => c.id === id));
+    const groups = [];
+    sorted.forEach((p) => {
+      const pile = pileOf(p.id), pi = CASE.phases.findIndex((ph) => ph.reveal === pile);
+      const key = pi >= 0 ? "ph" + pi : "rieng", name = pi >= 0 ? CASE.phases[pi].name : "Thẻ riêng được công khai", ord = pi >= 0 ? pi : 99;
+      let g = groups.find((x) => x.key === key); if (!g) groups.push((g = { key, name, ord, list: [] }));
+      g.list.push(p);
+    });
+    groups.sort((a, b) => a.ord - b.ord);
+    const latest = groups.filter((g) => g.key !== "rieng").map((g) => g.key).pop();
+    ui.clueOpen = ui.clueOpen || {};
+    s += '<div class="clue-groups">' + groups.map((g) => {
+      const open = g.key in ui.clueOpen ? ui.clueOpen[g.key] : g.key === latest;
+      const nw = g.list.some((p) => ui.newCards.has(p.id));
+      return '<details class="clue-group"' + (open ? " open" : "") + ' data-cg="' + g.key + '"><summary><span class="cg-name">' + esc(g.name) + '</span><span class="tag">' + g.list.length + " thẻ</span>" + (nw ? '<span class="cg-new">mới</span>' : "") + '</summary><div class="cards">' + g.list.map(pubCard).join("") + "</div></details>";
+    }).join("") + "</div>";
     return s;
   }
 
@@ -966,7 +986,7 @@
 
   // ================= BẢNG MANH MỐI =================
   // Thẻ được ghim lên bảng gỗ bần cùng ảnh các nghi phạm. Mỗi người tự xếp và căng dây đỏ trên bảng của mình.
-  const boardPref = store.get("kbs-board-pref", { list: false });
+  const boardPref = store.get("kbs-board-pref", { list: !!(CASE && CASE.groupClues) });
   const board = { data: { pos: {}, links: [] }, code: null, stringMode: false, pick: null, items: [] };
   function loadBoard(code) { if (board.code === code) return; board.code = code; board.data = Object.assign({ pos: {}, links: [] }, store.get("kbs-board-" + code, {})); }
   function saveBoard() { if (board.code) store.set("kbs-board-" + board.code, board.data); }
