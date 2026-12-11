@@ -125,7 +125,7 @@
     const all = SLOTS || window.KBS_SLOTS || {}, out = [];
     Object.keys(all).forEach((id) => {
       const S = all[id];
-      (S.vip || []).forEach((v, i) => out.push({ code: v.code, label: "VIP " + (i + 1), vip: v, caseId: id, price: S.price }));
+      (S.vip || []).forEach((v, i) => out.push({ code: v.code, label: S.vip.length === 1 && !(S.free || []).length ? "Phòng chờ" : "VIP " + (i + 1), vip: v, caseId: id, price: S.price }));
       (S.free || []).forEach((c, i) => out.push({ code: c, label: (S.free.length === 1 ? "Phòng chờ" : "Phòng " + (i + 1)), caseId: id }));
     });
     return out;
@@ -175,7 +175,7 @@
     const vips = sl.filter((x) => x.vip), frees = sl.filter((x) => !x.vip);
     const price = (vips[0] && vips[0].price) || "";
     let html = "";
-    if (vips.length) html += '<div class="qsec">👑 Phòng VIP' + (price ? " <small>" + esc(price) + "</small>" : "") + '</div><div class="qgrid">' + vips.map((x) => tile(x.code, x.label, true)).join("") + "</div>";
+    if (vips.length) html += '<div class="qsec">' + (vips.length === 1 && !frees.length ? "🔑 Phòng chờ (có mật khẩu)" : "👑 Phòng VIP") + (price ? " <small>" + esc(price) + "</small>" : "") + '</div><div class="qgrid">' + vips.map((x) => tile(x.code, x.label, true)).join("") + "</div>";
     if (frees.length) html += '<div class="qsec">🚪 ' + (frees.length === 1 ? "Phòng chờ" : "Phòng thường <small>miễn phí</small>") + '</div><div class="qgrid">' + frees.map((x) => tile(x.code, x.label)).join("") + "</div>";
     if (others.length || !sl.length) html += '<div class="qsec">🗂 Phòng khác <small>vụ không có sảnh chờ</small></div>' + (others.length ? '<div class="qgrid">' + others.map((c) => tile(c, "Phòng " + c)).join("") + "</div>" : '<p class="dim" style="font-size:13px">Không có phòng nào.</p>');
     if (html !== lastGrid) { lastGrid = html; $("#grid").innerHTML = html; }
@@ -211,13 +211,13 @@
     }
     if (slot && slot.vip) {
       const v = slot.vip;
-      h += '<div class="blk"><b>PHÒNG VIP' + (slot.price ? " · " + esc(slot.price).toUpperCase() : "") + "</b>" +
+      h += '<div class="blk"><b>' + (slot.label === "Phòng chờ" ? "MẬT KHẨU PHÒNG" : "PHÒNG VIP") + '' + (slot.price ? " · " + esc(slot.price).toUpperCase() : "") + "</b>" +
         '<div class="row2" style="align-items:center;margin-bottom:8px"><span class="hint" style="flex:1;margin:0">' + (v.open ? "🔓 Đang MỞ: vào không cần mật khẩu" : "🔒 Đang khóa bằng mật khẩu") + '</span><button class="btn small ' + (v.open ? "primary" : "ghost") + '" data-a="vipOpen">' + (v.open ? "🔒 Bật lại mật khẩu" : "🔓 Mở, bỏ mật khẩu") + "</button></div>" +
         '<textarea class="input" rows="3" maxlength="500" data-note="' + C + '" placeholder="Ghi chú: ai đã trả tiền, lúc nào, nhóm mấy người…" style="width:100%;resize:vertical">' + esc(v.note || "") + "</textarea>" +
         '<div class="row2" style="align-items:center;margin-top:6px"><span class="hint" style="flex:1;margin:0">' + (v.noteAt ? "Ghi lúc " + esc(when(v.noteAt)) : "Chưa có ghi chú") + '</span><button class="btn small" data-a="saveNote">💾 Lưu ghi chú</button></div>' +
         (newPass[code] ? '<div class="newpass">' + esc(newPass[code]) + '</div><div class="row2"><button class="btn small gold" data-a="copyPass" style="flex:1;justify-content:center">📋 Chép mật khẩu</button></div><p class="hint">Gửi mật khẩu này cho nhóm vừa trả tiền. Mật khẩu cũ đã hết tác dụng. Người đang ở trong phòng không bị ảnh hưởng.</p>' : "") +
         '<div class="row2" style="margin-top:8px"><input class="input" data-vp="' + C + '" maxlength="40" autocomplete="off" placeholder="Mật khẩu tự đặt (để trống = tạo ngẫu nhiên)" style="flex:1"></div>' +
-        '<div class="row2" style="margin-top:6px"><button class="btn small primary" data-a="vipPass" style="flex:1;justify-content:center">🔁 Đổi mật khẩu VIP</button></div>' +
+        '<div class="row2" style="margin-top:6px"><button class="btn small primary" data-a="vipPass" style="flex:1;justify-content:center">🔁 Đổi mật khẩu phòng</button></div>' +
         '<p class="hint">Tự đặt: chỉ dùng chữ không dấu và số, ít nhất 4 ký tự, không phân biệt hoa thường.</p>' +
         '<p class="hint">' + (v.passAt ? "Đổi lần cuối: " + esc(when(v.passAt)) + ". " : "") + "Đổi sau mỗi nhóm để nhóm cũ không vào lại được.</p></div>";
     }
