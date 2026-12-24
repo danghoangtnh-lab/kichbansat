@@ -147,6 +147,7 @@
     s.phaseEndsAt = ph.minutes ? Date.now() + Math.round(ph.minutes * 60000 * s.pace) : null;
     Object.values(s.players).forEach((p) => (p.ready = false));
     s.searchesUsed = {}; s.hintVotes = []; s.spotlight = null;
+    s.turn2Open = false; s.turn2At = ph.search && ph.search.gate ? Date.now() + ph.search.gate * 1000 : 0;
     this.log("— " + ph.name + " —", { kind: "phase" });
     if (ph.reveal) {
       this.c.cards[ph.reveal].forEach((card) => { if (!s.public[card.id]) s.public[card.id] = { by: "gm", at: Date.now() }; });
@@ -189,11 +190,12 @@
   E.pause = function (on) {
     const s = this.s; if (!s.phaseEndsAt) return;
     if (on && !s.paused) {
-      s.pausedRemaining = this.remaining(); s.paused = true;
+      s.pausedRemaining = this.remaining(); s.paused = true; s.pausedAt = Date.now();
       if (s.spotlight) s.spotlight.pausedLeft = Math.max(0, s.spotlight.endsAt - Date.now());
       this.log("Quản trò tạm dừng đồng hồ.");
     } else if (!on && s.paused) {
       s.phaseEndsAt = Date.now() + s.pausedRemaining;
+      if (s.turn2At && s.pausedAt) s.turn2At += Date.now() - s.pausedAt;
       if (s.spotlight && s.spotlight.pausedLeft != null) { s.spotlight.endsAt = Date.now() + s.spotlight.pausedLeft; s.spotlight.pausedLeft = null; }
       s.paused = false; this.log("Đồng hồ chạy tiếp.");
     }
@@ -209,6 +211,7 @@
     const s = this.s, ph = this.phaseDef(); if (!ph || s.paused) return false;
     let changed = false;
     const rem = this.remaining();
+    if (ph.search && ph.search.gate && !s.turn2Open && !this.turn2Closed()) { s.turn2Open = true; changed = true; this.log("Lượt lục soát thứ hai đã mở."); }
     if (ph.spotlight) {
       if (!s.spotlight && ph.spotlight.startAtRemaining != null && rem != null && rem <= ph.spotlight.startAtRemaining * 1000 * Math.max(s.pace, 0.2)) {
         this.startSpotlight(); changed = true;
@@ -257,6 +260,12 @@
   };
 
   // ---------- Lục soát và thẻ ----------
+  E.turn2Closed = function () {
+    const s = this.s, ph = this.phaseDef(); if (!ph || !ph.search || !ph.search.gate || s.turn2Open) return false;
+    const on = this.seated().filter((x) => s.players[x].online);
+    if (on.length && on.every((x) => s.searchesUsed[x] >= 1)) return false;
+    return (s.paused ? s.pausedAt : Date.now()) < s.turn2At;
+  };
   E.searchInfo = function (pid) {
     const s = this.s, ph = this.phaseDef(); if (!ph || !ph.search) return null;
     const p = s.players[pid]; const round = ph.search.round;
@@ -264,11 +273,12 @@
       loc, left: (s.piles[round][loc] || []).length,
       blocked: !ph.search.ownRoom && p && this.c.roomOwner[loc] && this.c.roomOwner[loc] === p.charId,
     }));
-    return { round, locs, left: Math.max(0, ph.search.perPlayer - (s.searchesUsed[pid] || 0)), per: ph.search.perPlayer };
+    return { round, locs, left: Math.max(0, ph.search.perPlayer - (s.searchesUsed[pid] || 0)), per: ph.search.perPlayer, wait: s.searchesUsed[pid] >= 1 && s.searchesUsed[pid] < ph.search.perPlayer && this.turn2Closed(), gate: ph.search.gate || 0 };
   };
   E.search = function (pid, loc) {
     const s = this.s, info = this.searchInfo(pid); if (!info || !s.players[pid] || !s.players[pid].charId) return;
     if (info.left <= 0) return this.emit({ to: pid, kind: "toast", text: "Bạn đã hết lượt lục soát vòng này." });
+    if (info.wait) return this.emit({ to: pid, kind: "toast", text: "Lượt 2 chưa mở. Chờ cả bàn dùng xong lượt 1." });
     const L = info.locs.find((x) => x.loc === loc); if (!L) return;
     if (L.blocked) return this.emit({ to: pid, kind: "toast", text: "Vòng này không được lục phòng của chính mình." });
     const pile = s.piles[info.round][loc]; if (!pile.length) return this.emit({ to: pid, kind: "toast", text: "Ở đây không còn gì để tìm." });
@@ -344,7 +354,7 @@
     if (b.text) vote.text = b.text;
     if (b.honor === "y" || b.honor === "n") vote.honor = b.honor; // nhiệm vụ tự khai (type "honor"), cả bàn làm chứng
     for (const q of B.extra || []) { // câu hỏi thêm (vd. ai lấy chiếc cặp)
-      const val = b[q.id], ok = K(val) || q.options === "characters" ? this.c.characters.some((c) => c.id === val) : (q.options || []).some((o) => o.id === val);
+      const val = b[q.id], ok = K(val) || (q.options === "characters" ? this.c.characters.some((c) => c.id === val) : (q.options || []).some((o) => o.id === val));
       if (!ok) return; vote[q.id] = val;
     }
     s.votes[pid] = vote;

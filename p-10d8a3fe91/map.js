@@ -244,11 +244,90 @@
     s += "</svg>";
     return '<div class="maps dk"><div class="map-wrap">' + s + "</div></div>";
   }
+  // ---- «Lời ru trăng khuyết» (CASE.id = "trang-khuyet"): mặt bằng xưởng gốm và nhà cổ, nhìn từ trên xuống, ban đêm.
+  // Chỉ dùng nơi có trong kịch bản: lò, văn phòng, hành lang có camera dẫn ra bể lọc, nhà cổ có phòng ăn và phòng ngủ, sân xưởng, sân trước.
+  // Vị trí các phòng với nhau là bố trí trung tính, không phải manh mối.
+  const TK = [
+    { loc: "Phòng Đăng", x: 40, y: 50, w: 140, h: 150, ly: 160 },
+    { loc: "Phòng Duy", x: 180, y: 50, w: 140, h: 150, ly: 160 },
+    { loc: "Nhà cổ", sub: "phòng ăn", x: 320, y: 50, w: 260, h: 150, ly: 160 },
+    { loc: "Phòng Nguyệt", x: 580, y: 50, w: 140, h: 150, ly: 160 },
+    { loc: "Lò", x: 40, y: 350, w: 210, h: 190, ly: 500 },
+    { loc: "Hành lang", x: 250, y: 350, w: 260, h: 74, ly: 384 },
+    { loc: "Văn phòng", x: 250, y: 424, w: 260, h: 116, ly: 500 },
+    { loc: "Bể lọc", x: 510, y: 350, w: 210, h: 190, ly: 500 },
+  ];
+  function tkHtml(opts) {
+    const st = opts.state || {}, left = opts.left || {}, live = !!opts.state;
+    const T = (x, y, t, c, a) => '<text x="' + x + '" y="' + y + '" class="' + c + '"' + (a || "") + ">" + t + "</text>";
+    const R = (x, y, w, h, f, a) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (a || "") + "/>";
+    const G = (x, y, r, id) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#' + id + ')"/>';
+    const P = (d, a) => '<path d="' + d + '" ' + a + "/>";
+    const L = 'stroke="#8d7858" stroke-width="1.3" fill="#2f251c"', L2 = 'stroke="#8d7858" stroke-width="1.2" fill="none"';
+    let s = '<svg viewBox="0 0 760 620" class="map tk" role="img" aria-label="Sơ đồ xưởng gốm và nhà cổ"><defs>' +
+      '<pattern id="tkWood" width="70" height="13" patternUnits="userSpaceOnUse"><rect width="70" height="13" fill="#2a2018"/><path d="M0 13H70M35 0V13" stroke="#1b140f" stroke-width="1.4"/></pattern>' +
+      '<pattern id="tkBrick" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#1c1714"/><path d="M0 8H28M0 16H28M7 0V8M21 8V16" stroke="#2a221c" stroke-width="1.2"/></pattern>' +
+      '<pattern id="tkTile" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#2b1f18"/><path d="M24 0V24H0" stroke="#1a120d" stroke-width="1.4" fill="none"/></pattern>' +
+      '<pattern id="tkHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#bf3d22" stroke-width="1.6" opacity=".5"/></pattern>' +
+      '<radialGradient id="tkFire"><stop offset="0" stop-color="#ff8a3c" stop-opacity=".75"/><stop offset=".45" stop-color="#c2431a" stop-opacity=".3"/><stop offset="1" stop-color="#c2431a" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="tkLamp"><stop offset="0" stop-color="#f0c27a" stop-opacity=".42"/><stop offset="1" stop-color="#f0c27a" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="tkClay" cx="45%" cy="40%" r="75%"><stop offset="0" stop-color="#8f8168"/><stop offset="1" stop-color="#4a4031"/></radialGradient>' +
+      "</defs>";
+    s += R(0, 0, 760, 620, "#0f0c0a") + R(8, 38, 744, 574, "url(#tkBrick)");
+    // sàn
+    s += R(40, 50, 680, 150, "url(#tkWood)") + R(40, 200, 680, 26, "#231b14") + R(40, 350, 210, 190, "url(#tkTile)") + R(250, 350, 260, 74, "#2a231c") + R(250, 424, 260, 116, "url(#tkWood)") + R(510, 350, 210, 190, "#1d1814");
+    // cột hiên nhà cổ
+    for (let x = 46; x <= 714; x += 95.4) s += '<circle cx="' + x.toFixed(0) + '" cy="221" r="4.5" fill="#6d5334" stroke="#0f0c0a"/>';
+    // giường, tủ ba phòng ngủ
+    [[40, 0], [180, 0], [580, 1]].forEach((p) => { const x = p[0] + (p[1] ? 60 : 12); s += R(x, 62, 68, 62, "#3b2f24", ' rx="3" stroke="#8d7858" stroke-width="1.3"') + R(x + 5, 66, 26, 14, "#8b7a60", ' rx="3"') + R(x + 37, 66, 26, 14, "#8b7a60", ' rx="3"') + P("M" + x + " 92 h68", L2) + R(p[0] + (p[1] ? 12 : 100), 60, 28, 44, "#2f251c", ' stroke="#8d7858" stroke-width="1.3"'); });
+    // phòng ăn: mâm cơm và ghế
+    s += G(450, 98, 88, "tkLamp");
+    for (let i = 0; i < 7; i++) { const a = (i / 7) * 6.283 - 1.57; s += '<circle cx="' + (450 + Math.cos(a) * 42).toFixed(1) + '" cy="' + (98 + Math.sin(a) * 34).toFixed(1) + '" r="7" ' + L + "/>"; }
+    s += '<ellipse cx="450" cy="98" rx="27" ry="21" fill="#6d4a26" stroke="#c9a568" stroke-width="1.5"/>';
+    [[443, 92], [457, 92], [450, 104]].forEach((p) => (s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="#d9ccb0"/>'));
+    s += R(336, 58, 44, 16, "#2f251c", ' stroke="#8d7858" stroke-width="1.3"') + R(530, 58, 38, 16, "#2f251c", ' stroke="#8d7858" stroke-width="1.3"');
+    // lò nung
+    s += G(140, 448, 96, "tkFire") + P("M72 440 V396 Q72 364 140 364 Q208 364 208 396 V440 Z", 'fill="#4a2a1b" stroke="#a8683c" stroke-width="2"') + P("M72 382 H208 M72 400 H208 M72 418 H208 M106 368 V382 M174 368 V382 M90 382 V400 M140 382 V400 M190 382 V400 M106 400 V418 M174 400 V418", 'stroke="#2c1710" stroke-width="1.5" fill="none"') + P("M120 440 V426 Q140 408 160 426 V440 Z", 'fill="#ff9a45"') + P("M129 440 V431 Q140 420 151 431 V440 Z", 'fill="#ffd98a"');
+    [[56, 526], [73, 529], [234, 526], [217, 529]].forEach((p) => (s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7.5" fill="#a89a80" stroke="#0f0c0a"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.4" fill="#2a2018"/>'));
+    // văn phòng: bàn, ghế, kệ hồ sơ
+    s += G(380, 455, 58, "tkLamp") + R(334, 438, 92, 34, "#4a3622", ' rx="2" stroke="#8d7858" stroke-width="1.3"') + R(346, 444, 22, 16, "#d9ccb0", ' transform="rotate(-8 357 452)"') + R(382, 446, 26, 16, "#c4b594", ' transform="rotate(6 395 454)"');
+    for (let i = 0; i < 4; i++) s += R(488, 436 + i * 23, 14, 20, ["#5a4630", "#6d3a2a", "#4d4a3a", "#5a4630"][i], ' stroke="#8d7858"');
+    // camera hành lang
+    s += P("M470 362 L396 414 L352 366 Z", 'fill="#d9bf9b" opacity=".09"') + R(462, 356, 20, 11, "#d9bf9b", ' rx="2" transform="rotate(-24 472 361)"') + '<circle cx="463" cy="366" r="2.6" fill="#ff5a36"/>' + T(486, 384, "camera", "tkN cam", ' style="text-anchor:end"');
+    // bể lọc: bậc, hồ đất, vòng mảnh gốm (lời mở màn đã kể)
+    s += R(588, 366, 118, 98, "url(#tkClay)", ' rx="4" stroke="#a89a80" stroke-width="2.5"') + P("M604 392 q14 -7 28 0 t28 0 M628 424 q13 -6 26 0 t26 0 M606 446 q10 -5 20 0", 'stroke="#c4b594" stroke-width="1.3" fill="none" opacity=".55"');
+    [0, 1, 2].forEach((i) => (s += R(543 + i * 15, 366, 15, 98, ["#3d342a", "#332b22", "#29221b"][i], ' stroke="#6d5d46"')));
+    for (let i = 0; i < 9; i++) { const a = i * 0.698; s += P("M-3 -3 L4 -1 L0 4 Z", 'fill="#d9ccb0" transform="translate(' + (565 + Math.cos(a) * 14).toFixed(1) + " " + (414 + Math.sin(a) * 14).toFixed(1) + ") rotate(" + i * 47 + ')"'); }
+    s += '<circle cx="565" cy="414" r="3.2" fill="#fff"/>';
+    // sân: mưa, chum vại
+    for (let i = 0; i < 46; i++) { const x = 20 + ((i * 83) % 722), y = (i % 3 === 2 ? 556 : 236) + ((i * 37) % (i % 3 === 2 ? 40 : 96)); s += '<path d="M' + x + " " + y + ' l-4 12" stroke="#b8ab98" stroke-width="1" opacity=".22"/>'; }
+    [[590, 318, 12], [614, 324, 10], [634, 316, 13], [660, 324, 10], [606, 302, 9], [646, 300, 9]].forEach((p) => (s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="#6f6350" stroke="#0f0c0a" stroke-width="1.5"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] * 0.5 + '" fill="#1c1714"/>'));
+    // tường, chừa khe làm cửa
+    const W = 'stroke="#cbb48c" stroke-width="6" stroke-linecap="square" fill="none"';
+    s += P("M40 200 V50 H720 V200 M40 200 H88 M132 200 H228 M272 200 H400 M500 200 H628 M672 200 H720 M180 50 V200 M320 50 V200 M580 50 V200", W);
+    s += P("M40 350 H110 M170 350 H268 M316 350 H720 V540 H40 V350 M250 350 V540 M250 424 H290 M334 424 H510 M510 350 V364 M510 410 V540", W);
+    s += P("M200 612 H8 V38 H752 V612 H300", 'stroke="#5d4f3b" stroke-width="4" fill="none"');
+    s += P("M268 350 L300 322 M290 424 L322 400 M88 200 L118 176 M228 200 L258 176 M628 200 L658 176", 'stroke="#a8906a" stroke-width="2.5"');
+    // vùng bấm và nhãn
+    TK.forEach((r) => {
+      const k = st[r.loc], cx = r.loc === "Hành lang" ? 350 : r.x + r.w / 2;
+      s += '<g class="room' + (k ? " " + k : live ? " plain" : "") + '"' + (k === "open" ? ' data-act="search" data-loc="' + esc(r.loc) + '" tabindex="0" role="button" aria-label="Lục soát ' + esc(r.loc) + '"' : "") + ">";
+      s += '<rect class="hit" x="' + (r.x + 4) + '" y="' + (r.y + 4) + '" width="' + (r.w - 8) + '" height="' + (r.h - 8) + '"/>' + (k === "blocked" ? R(r.x + 4, r.y + 4, r.w - 8, r.h - 8, "url(#tkHatch)", ' pointer-events="none"') : "");
+      const bed = /^Phòng /.test(r.loc); // phòng ngủ hẹp: tên chia hai dòng
+      s += bed ? T(cx, 141, "Phòng", "tkN") + T(cx, 166, esc(r.loc.slice(6)), "tkL") : T(cx, r.ly, esc(r.loc), "tkL");
+      const c = k === "blocked" ? (bed ? "của bạn" : "phòng của bạn") : k && left[r.loc] != null ? (left[r.loc] ? "còn " + left[r.loc] + " thứ" : "đã lục sạch") : live ? "" : r.sub || "";
+      if (c) s += T(cx, bed ? 189 : r.ly + 23, c, k ? "tkC" : "tkN");
+      s += "</g>";
+    });
+    s += T(40, 28, "NHÀ CỔ", "tkF") + T(40, 338, "XƯỞNG", "tkF") + T(360, 284, "sân xưởng", "tkN big") + T(560, 588, "sân trước", "tkN big") + T(250, 604, "cổng", "tkN");
+    return '<div class="maps tk"><div class="map-wrap">' + s + "</svg></div></div>" + (live ? '<div class="map-legend"><span><i class="sw tk-open"></i>Bấm để lục soát</span><span><i class="sw tk-empty"></i>Đã lục sạch</span></div>' : "");
+  }
   function html(opts) {
     opts = opts || {};
     const C = window.KBS_ACTIVE_CASE;
     if (C && C.map && C.map.plan === "hoa-su-p2") return p2Html(opts);
     if (C && C.id === "dem-khong-ai-nho") return dkHtml();
+    if (C && C.id === "trang-khuyet") return tkHtml(opts);
     if (C && C.map !== "hoa-su") {
       return '<div class="maps">' + genericFloors(C).map((f) => '<div class="map-wrap">' + genericFloor(f, opts) + "</div>").join("") + "</div>" +
         '<div class="map-legend"><span><i class="sw room-sw"></i>Phòng</span>' + (opts.state ? '<span><i class="sw open-sw"></i>Bấm để lục soát</span><span><i class="sw empty-sw"></i>Đã lục sạch</span>' : "") + "</div>";

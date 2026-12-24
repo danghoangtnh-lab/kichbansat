@@ -62,16 +62,21 @@
 
   // ảnh minh họa: images/<vụ án>/<mã>.webp, danh sách ảnh đang có nằm trong manifest.json (thiếu ảnh thì giao diện vẫn chạy)
   const IMG = { have: {} };
+  const ICO = { crown: "M4 18h16M4 15l-1-8 5 4 4-6 4 6 5-4-1 8z", eye: "M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z", mic: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3", micoff: "M9 6a3 3 0 0 1 6 0v5M9 9v2a3 3 0 0 0 4.5 2.6M5 11a7 7 0 0 0 11 5.7M12 18v3M3 3l18 18", vol: "M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12", mute: "M4 9h4l5-4v14l-5-4H4zM17 9.5l5 5M22 9.5l-5 5", door: "M14 4H5v16h9M10 12h11M17 8l4 4-4 4", more: "M5 12h.01M12 12h.01M19 12h.01", chat: "M4 5h16v11H9l-5 4z", pause: "M8 5v14M16 5v14", play: "M7 5l11 7-11 7z", next: "M5 5l9 7-9 7zM18 5v14", tune: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4", script: "M6 3h9l4 4v14H6zM9 11h7M9 15h7", clues: "M4 6h11v14H4zM8 6V3h12v13h-5", search: "M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5L21 21", story: "M4 20V9l8-6 8 6v11zM10 20v-6h4v6", notes: "M5 20l1-5L17 4l4 4L10 19zM14 7l4 4", vote: "M4 12h16v8H4zM8 12V4h8v8M9 16h6", result: "M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z", lobby: "M9 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM2 21a7 7 0 0 1 14 0M17 5a4 4 0 0 1 0 7M19 15a7 7 0 0 1 3 6" };
+  const ico = (k) => '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICO[k] + '"/></svg>';
+  const NARROW = () => innerWidth <= 920;
   // phòng có bản riêng: ảnh <mã phòng>-<mã>.webp nếu có; mã nằm trong imgOwn của bản riêng thì không dùng ảnh bản gốc (vật chứng đã khác)
   const img = (key) => {
     const vr = CASE.__variant, vk = vr && vr + "-" + key;
-    if (vk && IMG.have[vk]) return "images/" + CASE.id + "/" + vk + ".webp?v=" + IMG.have[vk];
+    if (vk && IMG.have[vk]) return "images/" + CASE.id + "/" + vk + (/^jpg/.test(IMG.have[vk]) ? ".jpg" : ".webp") + "?v=" + IMG.have[vk];
     if (vr && (CASE.imgOwn || []).includes(key)) return null;
-    return IMG.have[key] ? "images/" + CASE.id + "/" + key + ".webp?v=" + IMG.have[key] : null;
+    return IMG.have[key] ? "images/" + CASE.id + "/" + key + (/^jpg/.test(IMG.have[key]) ? ".jpg" : ".webp") + "?v=" + IMG.have[key] : null;
   };
   fetch("images/" + CASE.id + "/manifest.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).then((m) => {
-    IMG.have = m || {}; renderHome(); if (ui.view) { lastContentKey = ""; render(); }
+    IMG.have = m || {}; renderHome(); renderSanh(); if (ui.view) { lastContentKey = ""; render(); }
   }).catch(() => {});
+
+  const poster = (c) => { const p = img("char-" + c.id); return '<div class="poster" style="' + (p ? "background-image:url(" + p + ")" : "background-color:" + c.color) + '">' + (p ? "" : esc(c.short.split(" ").pop()[0])) + "</div>"; };
 
   // ================= TRANG CHỦ =================
   // ghi chú phòng VIP chơi phần 2 (bản riêng): tên phần lấy từ tiêu đề bản riêng
@@ -82,6 +87,8 @@
     return (all ? "Tất cả phòng VIP" : codes.map((c) => "VIP " + c.replace(/\D/g, "")).join(", ")) + " chơi phần 2 « " + name + " »: vụ án mới, hung thủ khác. Đã chơi phần 1 ở phòng thường rồi? Hãy vào phòng VIP.";
   }
   function renderHome() {
+    document.body.dataset.case = CASE.id;
+    if (img("cover")) document.body.style.setProperty("--cover", 'url("' + new URL(img("cover"), location.href).href + '")');
     if (CASE.hero) $("#heroTitle").innerHTML = esc(CASE.hero).replace(/\n/g, "<br>");
     const pk = $("#casePicker");
     if (pk) {
@@ -93,9 +100,7 @@
       '<span class="tag">Vụ án mẫu</span><h2 style="margin-top:10px;font-size:28px">' + esc(CASE.title) + "</h2>" +
       '<p class="muted">' + esc(CASE.tagline) + "</p>" +
       '<div class="case-meta"><span class="tag">' + CASE.players + " người chơi</span><span class=tag>~" + CASE.minutes + ' phút</span><span class="tag">Độ khó: ' + esc(CASE.difficulty) + '</span><span class="tag">Bản cách</span></div>' +
-      '<div class="char-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">' +
-      CASE.characters.map((c) => '<div class="row" style="gap:8px;flex-wrap:nowrap;align-items:flex-start">' + avatar(c.id) + '<div style="line-height:1.25"><b style="font-size:13px">' + esc(c.name) + '</b><br><span class="dim" style="font-size:12px">' + esc(c.role) + "</span></div></div>").join("") +
-      "</div>";
+      '<div class="cast" style="--c:' + (CASE.characters.length === 5 ? 5 : 3) + '">' + CASE.characters.map((c) => "<div>" + poster(c) + "<b>" + esc(c.name) + "</b><span>" + esc(c.role) + "</span></div>").join("") + "</div>";
     $("#nameIn").value = store.get("kbs-name", "");
     if (Q.get("room")) $("#codeIn").value = Q.get("room").toUpperCase();
     if (WATCH) { $("#joinBtn").textContent = "👁 Vào xem"; if (!$("#nameIn").value) $("#nameIn").value = "Người xem"; }
@@ -107,9 +112,7 @@
     setTimeout(updateVoiceNote, 800);
   }
   function updateVoiceNote() {
-    const ok = KbsAudio.hasVietnameseVoice();
-    $("#voiceNote").textContent = ok ? (KbsAudio.voiceInfo() || "") :
-      "Trình duyệt này chưa có giọng đọc tiếng Việt, lời dẫn sẽ hiện thành phụ đề. Giọng hay nhất: mở bằng Microsoft Edge (giọng HoaiMy/NamMinh) hoặc Chrome trên Android.";
+    $("#voiceNote").textContent = "Lời dẫn có giọng thu sẵn thì đọc, chưa có thì hiện chữ.";
   }
   function unlock() { KbsAudio.init(); }
   function needName() {
@@ -181,7 +184,7 @@
   function askRoomPass(name) {
     const L = ROOM_LOCK[CASE.id];
     const o = document.createElement("div"); o.className = "overlay"; o.style.zIndex = 9999;
-    o.innerHTML = '<div class="panel" style="padding:22px;max-width:420px;text-align:center"><p style="font-size:16px;margin-top:0">🔑 Tạo phòng <b></b> cần mật khẩu phòng.</p>' +
+    o.innerHTML = '<div class="panel" style="padding:22px;max-width:420px;text-align:center"><p style="font-size:16px;margin-top:0">Tạo phòng <b></b> cần mật khẩu phòng.</p>' +
       '<p class="muted" style="font-size:13px;margin-top:0">Chỉ người tạo phòng cần mật khẩu. Bạn bè vào bằng mã phòng hoặc link mời như thường.</p>' +
       '<input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Mật khẩu phòng" style="width:100%;font-size:18px;padding:10px;text-align:center;text-transform:uppercase">' +
       '<p class="muted" data-err style="min-height:20px;margin:8px 0;color:#ff7b7b"></p><div class="actions" style="justify-content:center"><button class="btn" data-no>Thôi</button><button class="btn primary" data-yes>Tạo phòng</button></div></div>';
@@ -507,7 +510,7 @@
   function handleFx(f) {
     if (f.kind === "narrate") { ui.lastNarrKey = f.key; playNarration(f.key); }
     else if (f.kind === "ambience") { KbsAudio.setAmbience(f.name); setRain(f.name); }
-    else if (f.kind === "say") { if (f.sfx) KbsAudio.play(f.sfx); subtitle(f.text); KbsAudio.speak(f.text, f).then(() => subtitle(null)); }
+    else if (f.kind === "say") { if (f.sfx) KbsAudio.play(f.sfx); subtitle(f.text); const t0 = Date.now(), n = (ui.sayN = (ui.sayN || 0) + 1); KbsAudio.speak(f.text, f).then(() => setTimeout(() => { if (ui.sayN === n) subtitle(null); }, Math.max(0, Math.min(12000, 1500 + f.text.length * 60) - (Date.now() - t0)))); }
     else if (f.kind === "sfx") KbsAudio.play(f.name);
     else if (f.kind === "toast") toast(f.text);
     else if (f.kind === "forceMute") { if (!KbsVoice.muted) KbsVoice.setMic(false); toast("Quản lý đã tắt mic của bạn. Bấm 🎙 để bật lại khi cần."); }
@@ -516,7 +519,7 @@
 
   function playNarration(key) {
     const lines = CASE.narration[key] || [];
-    const after = key === "reveal" ? () => playEpilogue() : null;
+    const after = key === "reveal" ? () => { ui.unsealed = true; if (ui.view) render(); playEpilogue(); } : null;
     KbsAudio.narrate(lines, (line) => {
       if (!line) { subtitle(null); document.body.classList.remove("candle"); if (after) after(); return; }
       if (line.say) { subtitle(line.say, line.voice === "old"); markNarr(key, line.say); }
@@ -527,15 +530,15 @@
     if (!ph || !ph.narrate) return "";
     const lines = (CASE.narration[ph.narrate] || []).filter((l) => l.say);
     if (!lines.length) return "";
-    const open = ui.narrOpen[ph.key] !== false;
-    return '<details class="narr" data-narr="' + esc(ph.key) + '"' + (open ? " open" : "") + '><summary>📜 Lời dẫn chuyện <span class="dim">(' + esc(ph.name) + ')</span></summary><div class="narr-body">' +
+    const nk = ph.key + ":" + ui.tab, open = nk in ui.narrOpen ? ui.narrOpen[nk] : ui.tab !== "script" && ui.tab !== "search";
+    return '<details class="narr" data-narr="' + esc(nk) + '"' + (open ? " open" : "") + '><summary>Lời dẫn chuyện <span class="dim">(' + esc(ph.name) + ')</span></summary><div class="narr-body">' +
       lines.map((l) => '<p class="narr-line' + (l.voice === "old" ? " old" : "") + (ui.narrSay === l.say ? " speaking" : "") + '">' + esc(l.say) + "</p>").join("") + "</div></details>";
   }
   function markNarr(key, say) {
     ui.narrSay = say;
     document.querySelectorAll(".narr-line").forEach((el) => el.classList.toggle("speaking", el.textContent === say));
   }
-  $("#content").addEventListener("toggle", (e) => { const d = e.target; if (d.dataset && d.dataset.narr) ui.narrOpen[d.dataset.narr] = d.open; if (d.dataset && d.dataset.cg) { ui.clueOpen = ui.clueOpen || {}; ui.clueOpen[d.dataset.cg] = d.open; } }, true);
+  $("#content").addEventListener("toggle", (e) => { const d = e.target; if (d.dataset && d.dataset.narr) ui.narrOpen[d.dataset.narr] = d.open; if (d.dataset && d.dataset.fold) (ui.fold = ui.fold || {})[d.dataset.fold] = d.open; if (d.dataset && d.dataset.cg) { ui.clueOpen = ui.clueOpen || {}; ui.clueOpen[d.dataset.cg] = d.open; } }, true);
   function playEpilogue() {
     const lines = CASE.solution.epilogue.map((e, i) => ({ say: e.say, idx: i, audio: e.audio, mood: e.mood }));
     KbsAudio.narrate(lines, (line) => {
@@ -588,7 +591,7 @@
     $("#phaseScene").textContent = ph ? ph.scene : "Chọn nhân vật, chờ đủ người";
     $("#steps").innerHTML = CASE.phases.map((p, i) => '<i class="' + (i < v.phase ? "done" : i === v.phase ? "cur" : "") + '" title="' + esc(p.name) + '"></i>').join("");
     $("#hostCtl").hidden = !(isBoss() && v.phase >= 0 && !(ph && ph.final));
-    $("#pauseBtn").textContent = v.paused ? "▶" : "⏸";
+    $("#pauseBtn").textContent = v.paused ? "Chạy tiếp" : "Tạm dừng";
 
     // đổi vòng: chuyển tab phù hợp
     if (ui.lastPhase !== v.phase) {
@@ -604,7 +607,7 @@
         store.set("kbs-zalo-" + v.code, true);
         setTimeout(() => showZalo(true), 8000); // để mọi người kịp thấy hung thủ trước
       }
-      if (!ph || !ph.final) { ui.rate = { stars: 0, tags: [], text: "" }; if (v.code) store.set("kbs-zalo-" + v.code, false); }
+      if (!ph || !ph.final) { ui.unsealed = false; ui.rate = { stars: 0, tags: [], text: "" }; if (v.code) store.set("kbs-zalo-" + v.code, false); }
     }
     renderTabs(v, ph);
     renderContent(v, ph);
@@ -626,9 +629,18 @@
     tabs.push(["story", "Bối cảnh"]);
     if (ph) tabs.push(["notes", "Sổ tay"]);
     if (!tabs.some((t) => t[0] === ui.tab)) ui.tab = tabs[0][0];
-    $("#tabs").innerHTML = tabs.map((t) => '<button data-tab="' + t[0] + '" class="' + (t[0] === ui.tab ? "on" : "") + '">' + esc(t[1]) + (t[2] ? '<span class="badge">' + t[2] + "</span>" : "") + "</button>").join("");
+    const SHORT = { lobby: "Chọn vai", script: "Kịch bản", clues: "Manh mối", search: "Lục soát", vote: "Bỏ phiếu", result: "Kết quả", story: "Bối cảnh", notes: "Sổ tay" };
+    const talk = v.chat.filter((m) => m.from !== "gm" || m.kind === "private"), last = talk.length ? talk[talk.length - 1].id : 0;
+    if (ui.talkSeen == null || document.body.classList.contains("chat-open") || !NARROW()) ui.talkSeen = last;
+    const unread = talk.filter((m) => m.id > ui.talkSeen && m.from !== PID).length;
+    const html = tabs.map((t) => '<button data-tab="' + t[0] + '" class="' + (t[0] === ui.tab ? "on" : "") + '">' + ico(t[0]) + '<span class="long">' + esc(t[1]) + '</span><span class="short">' + SHORT[t[0]] + "</span>" + (t[2] ? '<span class="badge">' + t[2] + "</span>" : "") + "</button>").join("") +
+      '<button data-tab="__chat" class="only-m">' + ico("chat") + "<span>Cả bàn</span>" + (unread ? '<span class="badge">' + unread + "</span>" : "") + "</button>";
+    const T = $("#tabs"); if (T._html !== html) { T._html = html; T.innerHTML = html; }
   }
-  $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; ui.tab = b.dataset.tab; render(); });
+  $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.tab === "__chat") { document.body.classList.add("chat-open"); render(); const l = $("#chatlog"); l.scrollTop = l.scrollHeight; return; } const ch = ui.tab !== b.dataset.tab; ui.tab = b.dataset.tab; render(); if (ch && NARROW()) window.scrollTo(0, 0); });
+  $("#closeChat").onclick = () => { document.body.classList.remove("chat-open"); render(); };
+  $("#moreBtn").onclick = () => $("#topbar").classList.toggle("open");
+  document.addEventListener("click", (e) => { if (!e.target.closest("#topbar")) $("#topbar").classList.remove("open"); });
 
   let lastContentKey = "";
   function renderContent(v, ph) {
@@ -660,7 +672,7 @@
     if (ui.tab === "lobby") html = lobbyHtml(v);
     else if (ui.tab === "script") html = help + scriptHtml(v, ph);
     else if (ui.tab === "clues" && v.watch) html = help + watchCluesHtml(v);
-    else if (ui.tab === "clues") html = help + '<div class="board-tools"><button class="btn small" data-act="boardView">📌 Xem dạng bảng ghim</button></div>' + cluesHtml(v);
+    else if (ui.tab === "clues") html = help + '<div class="board-tools"><button class="btn small" data-act="boardView">Xem dạng bảng ghim</button></div>' + cluesHtml(v);
     else if (ui.tab === "search") html = help + searchHtml(v);
     else if (ui.tab === "vote") html = help + voteHtml(v);
     else if (ui.tab === "result") html = narrBox(ph) + resultHtml(v);
@@ -695,7 +707,7 @@
     s += '<div class="char-grid">' + CASE.characters.map((c) => {
       const holder = v.players.find((p) => p.charId === c.id);
       const isMine = mine === c.id;
-      return '<div class="char ' + (isMine ? "mine " : "") + (holder && !isMine ? "taken" : "") + '"><div class="row">' + avatar(c.id) + "<h3>" + esc(c.name) + '</h3></div><div class="role">' + esc(c.age) + " tuổi · " + esc(c.role) + '</div><div class="look">' + esc(c.look) + "</div>" +
+      return '<div class="char ' + (isMine ? "mine " : "") + (holder && !isMine ? "taken" : "") + '">' + poster(c) + "<h3>" + esc(c.name) + '</h3><div class="role">' + esc(c.age) + " tuổi · " + esc(c.role) + '</div><div class="look">' + esc(c.look) + "</div>" +
         (holder ? '<div class="dim" style="font-size:13px">' + (isMine ? "Bạn đã chọn" : "Đã có " + esc(holder.name)) + "</div>" : "") +
         '<div class="actions">' + (isMine ? '<button class="btn small" data-act="pick" data-id="">Bỏ chọn</button>' : !holder ? '<button class="btn small gold" data-act="pick" data-id="' + c.id + '">Chọn vai này</button>' : "") + "</div></div>";
     }).join("") + "</div>";
@@ -756,18 +768,23 @@
 
   // nút "Dẫn chứng": đưa một thẻ đã công khai ra trước cả bàn (vụ có citeCards), để chấm nhiệm vụ kiểu "chính tay mình đưa ra"
   const citeBtn = (id) => { const ph = CASE.phases[(ui.view || {}).phase]; return CASE.citeCards && me() && me().charId && ph && !ph.vote && !ph.final ? '<button data-act="cite" data-id="' + id + '">Dẫn chứng trước cả bàn</button>' : ""; };
+  function fold(id, opts) {
+    const h = cardHtml(id, opts); if (!NARROW()) return h;
+    const c = cardOf(id), f = (ui.fold = ui.fold || {}), open = id in f ? f[id] : ui.newCards.has(id);
+    return '<details class="fold" data-fold="' + id + '"' + (open ? " open" : "") + "><summary><span>" + esc(cardName(id)) + "</span><b>" + esc(c.title) + "</b><span>" + esc(c.loc) + "</span></summary>" + h + "</details>";
+  }
   function cluesHtml(v) {
     const pubIds = new Set(v.publicCards.map((p) => p.id));
     const mineSecret = v.myCards.filter((id) => !pubIds.has(id));
     const others = v.players.filter((p) => p.pid !== PID && p.charId);
     let s = '<div class="section-title">Thẻ bạn đang giữ kín <span class="tag">' + mineSecret.length + "</span></div>";
-    s += mineSecret.length ? '<div class="cards">' + mineSecret.map((id) => cardHtml(id, {
+    s += mineSecret.length ? '<div class="cards">' + mineSecret.map((id) => fold(id, {
       secret: true, by: "Chỉ bạn thấy thẻ này",
       actions: '<button data-act="reveal" data-id="' + id + '">Công khai cho cả bàn</button><select data-act="give" data-id="' + id + '"><option value="">Đưa cho…</option>' + others.map((p) => '<option value="' + p.pid + '">' + esc(charOf(p.charId).short) + "</option>").join("") + "</select>",
     })).join("") + "</div>" : '<p class="muted">Chưa có. Đi lục soát ở vòng điều tra để tìm thẻ.</p>';
     s += '<div class="section-title">Thẻ đã công khai <span class="tag">' + v.publicCards.length + "</span></div>";
     const sorted = v.publicCards.slice().sort((a, b) => allCards().findIndex((c) => c.id === a.id) - allCards().findIndex((c) => c.id === b.id));
-    const pubCard = (p) => cardHtml(p.id, {
+    const pubCard = (p) => fold(p.id, {
       by: p.by === "gm" ? "Quản trò công khai" : "Công khai bởi " + labelPid(p.by) + (p.holder && p.holder !== p.by ? " · đang ở chỗ " + labelPid(p.holder) : ""),
       actions: citeBtn(p.id) + (p.holder === PID ? '<select data-act="give" data-id="' + p.id + '"><option value="">Đưa cho…</option>' + others.map((o) => '<option value="' + o.pid + '">' + esc(charOf(o.charId).short) + "</option>").join("") + "</select>" : ""),
     });
@@ -797,11 +814,11 @@
   const mapDetail = (v) => { const id = CASE.mapDetailCard; return !!(id && v && (v.publicCards.some((p) => p.id === id) || v.myCards.includes(id))); };
   function searchHtml(v) {
     const S = v.search; if (!S) return "<p class='muted'>Vòng này không lục soát.</p>";
-    let s = "<h2>Lục soát</h2><p class='muted'>Bạn còn <b style='color:var(--gold)'>" + S.left + "/" + S.per + "</b> lượt. Mỗi lượt rút thẻ trên cùng ở địa điểm bạn chọn. Thẻ rút được chỉ mình bạn thấy cho tới khi bạn công khai.</p>";
+    let s = "<h2>Lục soát</h2><p class='muted'>Bạn còn <b style='color:var(--gold)'>" + S.left + "/" + S.per + "</b> lượt. Mỗi lượt rút thẻ trên cùng ở địa điểm bạn chọn. Thẻ rút được chỉ mình bạn thấy cho tới khi bạn công khai.</p>" + (S.wait ? '<p class="wait2">Lượt 2 mở khi cả bàn dùng xong lượt 1, hoặc sau ' + S.gate + " giây.</p>" : "");
     const state = {}, left = {};
-    S.locs.forEach((L) => { state[L.loc] = L.blocked ? "blocked" : L.left > 0 && S.left > 0 ? "open" : "empty"; left[L.loc] = L.left; });
-    s += KbsMap.html({ state, left, detail2: mapDetail(v) });
-    s += '<div class="locs">' + S.locs.map((L) => '<button class="loc" data-act="search" data-loc="' + esc(L.loc) + '" ' + (S.left <= 0 || L.left <= 0 || L.blocked ? "disabled" : "") + "><b>" + esc(L.loc) + "</b><span>" + (L.blocked ? "Phòng của bạn, không được lục" : L.left ? "Còn " + L.left + " thứ chưa ai động tới" : "Đã bị lục sạch") + "</span></button>").join("") + "</div>";
+    S.locs.forEach((L) => { state[L.loc] = L.blocked ? "blocked" : L.left > 0 && S.left > 0 && !S.wait ? "open" : "empty"; left[L.loc] = L.left; });
+    s += '<div class="smap">' + KbsMap.html({ state, left, detail2: mapDetail(v) }) + "</div>";
+    s += '<div class="locs">' + S.locs.map((L) => '<button class="loc" data-act="search" data-loc="' + esc(L.loc) + '" ' + (S.left <= 0 || S.wait || L.left <= 0 || L.blocked ? "disabled" : "") + "><b>" + esc(L.loc) + "</b><span>" + (L.blocked ? "Phòng của bạn, không được lục" : L.left ? "Còn " + L.left + " thứ chưa ai động tới" : "Đã bị lục sạch") + "</span></button>").join("") + "</div>";
     return s;
   }
 
@@ -858,6 +875,7 @@
 
   function resultHtml(v) {
     const R = v.results; if (!R) return "<p class='muted'>Đang tổng hợp…</p>";
+    if (!ui.unsealed && !v.watch) return '<div class="sealed"><h2>Trời sáng.</h2><p>Nghe hết lời kể, đáp án sẽ tự mở.</p><button class="btn gold" data-act="unseal">Mở đáp án ngay</button></div>';
     const culprit = charOf(CASE.ballot.culprit.answer);
     const total = Object.values(R.tally).reduce((a, b) => a + b, 0) || 1;
     let s = '<div class="verdict"><span class="tag">Hung thủ</span><h2 style="margin-top:8px">' + esc(culprit.name) + "</h2><p>" + esc(CASE.solution.summary) + '</p><p style="font-size:18px;font-family:var(--serif);color:' + (R.caught ? "#9fd49a" : "#ff7b7b") + '">' + (R.caught ? "Cả bàn đã vạch mặt hung thủ." : "Hung thủ đã thoát.") + "</p></div>";
@@ -871,8 +889,9 @@
       }).join("") + "</table>";
     s += rateHtml(v);
     s += '<div class="section-title">Phục bàn <button class="btn small" data-act="epilogue">🔈 Nghe kể lại</button></div>' + CASE.solution.epilogue.map((e, i) => '<div class="epi ' + (i === ui.epilogueIdx ? "speaking" : "") + '"><div class="row" style="margin-bottom:6px">' + avatar(e.who, true) + "<b style='font-family:var(--sans);font-size:14px'>" + esc(charOf(e.who).name) + "</b></div>" + esc(e.say) + "</div>").join("");
+    if (CASE.cards.after) s += '<div class="section-title">Hồ sơ mở sau khi bỏ phiếu</div><div class="cards">' + CASE.cards.after.map((c) => cardHtml(c.id, { gm: true })).join("") + "</div>";
     s += '<div class="section-title">Chuỗi suy luận</div><ol class="chain">' + CASE.solution.chain.map((c) => "<li><b>" + esc(c[0]) + ".</b> " + esc(c[1]) + "</li>").join("") + "</ol>";
-    s += '<div class="section-title">Toàn bộ thẻ manh mối</div><div class="cards">' + allCards().map((c) => cardHtml(c.id, { gm: true, by: R.holders[c.id] ? "Cuối game ở chỗ " + labelPid(R.holders[c.id]) : "" })).join("") + "</div>";
+    s += '<div class="section-title">Toàn bộ thẻ manh mối</div><div class="cards">' + allCards().filter((c) => (CASE.cards.after || []).indexOf(c) < 0).map((c) => cardHtml(c.id, { gm: true, by: R.holders[c.id] ? "Cuối game ở chỗ " + labelPid(R.holders[c.id]) : "" })).join("") + "</div>";
     s += '<div class="section-title">Cùng bàn lại</div><ul>' + [].concat(CASE.solution.debrief || []).map((q) => "<li>" + esc(q) + "</li>").join("") + "</ul>";
     s += '<div class="actions" style="margin-top:18px">' + (isHostMe() ? '<button class="btn" data-act="newGame">Chơi ván mới</button>' : "") + (window.KBS_ZALO ? '<button class="btn" data-act="zalo">💬 Nhóm Zalo</button>' : "") + '<button class="btn gold" data-act="donate">☕ Ủng hộ tác giả</button></div>';
     return s;
@@ -907,7 +926,7 @@
     s += '<h3 style="margin-top:20px">' + esc(CASE.mapTitle || "Sơ đồ hiện trường") + "</h3>" + KbsMap.html({ detail2: mapDetail(v) });
     s += '<h3 style="margin-top:20px">Các nhân vật</h3><div class="char-grid">' + CASE.characters.map((c) => {
       const p = v.players.find((x) => x.charId === c.id);
-      return '<div class="char"><div class="row">' + avatar(c.id) + "<h3>" + esc(c.name) + '</h3></div><div class="role">' + esc(c.age) + " tuổi · " + esc(c.role) + '</div><div class="look">Tối nay mặc: ' + esc(c.look) + "</div>" + (p ? '<div class="dim" style="font-size:13px">Người chơi: ' + esc(p.name) + "</div>" : "") + "</div>";
+      return '<div class="char">' + poster(c) + "<h3>" + esc(c.name) + '</h3><div class="role">' + esc(c.age) + " tuổi · " + esc(c.role) + '</div><div class="look">Tối nay mặc: ' + esc(c.look) + "</div>" + (p ? '<div class="dim" style="font-size:13px">Người chơi: ' + esc(p.name) + "</div>" : "") + "</div>";
     }).join("") + "</div>";
     if (ph) s += '<h3 style="margin-top:20px">Luật chơi</h3><ul class="muted">' + CASE.rules.map((r) => "<li>" + esc(r) + "</li>").join("") + "</ul>";
     return s;
@@ -920,14 +939,14 @@
         const c = charOf(p.charId);
         const ph = v.phase >= 0 ? CASE.phases[v.phase] : null;
         const st = [];
-        if (p.host) st.push("👑");
+        if (p.host) st.push('<span title="Chủ phòng">' + ico("crown") + "</span>");
         if (ph && ph.vote) st.push(p.voted ? "đã bầu" : "…");
         else if (ph && p.ready) st.push("✓");
         if (!p.online) st.push("mất kết nối");
         if (p.voice && p.online && !p.muted) st.push('<span class="vic" title="Đang bật mic">🎙</span>');
         return '<div class="pl ' + (p.online ? "" : "off ") + (spk === p.pid ? "speaking" : "") + '" data-pid="' + esc(p.pid) + '">' + (c ? avatar(c.id) : '<span class="avatar" style="background:#444">?</span>') +
           '<div class="nm">' + (c ? esc(c.name) : "<i class=dim>chưa chọn vai</i>") + "<small>" + esc(p.name) + (p.pid === PID ? " (bạn)" : "") + "</small></div><div class='st'>" + st.join(" ") +
-          (isBoss() && v.phase < 0 && p.pid !== PID ? ' <button class="btn small ghost" data-act="toWatch" data-pid="' + p.pid + '" title="Chuyển thành người xem">👁</button>' : "") +
+          (isBoss() && v.phase < 0 && p.pid !== PID ? ' <button class="btn small ghost" data-act="toWatch" data-pid="' + p.pid + '" title="Chuyển thành người xem">' + ico("eye") + '</button>' : "") +
           (isBoss() && v.admin && p.voice && p.online && !p.muted ? ' <button class="btn small ghost" data-act="muteP" data-pid="' + p.pid + '" title="Tắt mic người này">🔇</button>' : "") +
           (isBoss() && p.pid !== PID && !p.host && (v.phase < 0 || v.admin) ? ' <button class="btn small ghost" data-act="kick" data-pid="' + p.pid + '" title="Mời ra khỏi phòng">✕</button>' : "") + "</div></div>";
       }).join("") +
@@ -986,7 +1005,7 @@
 
   // ================= BẢNG MANH MỐI =================
   // Thẻ được ghim lên bảng gỗ bần cùng ảnh các nghi phạm. Mỗi người tự xếp và căng dây đỏ trên bảng của mình.
-  const boardPref = store.get("kbs-board-pref", { list: !!(CASE && CASE.groupClues) });
+  const boardPref = store.get("kbs-board-pref", { list: !!(CASE && CASE.groupClues) || innerWidth <= 920 });
   const board = { data: { pos: {}, links: [] }, code: null, stringMode: false, pick: null, items: [] };
   function loadBoard(code) { if (board.code === code) return; board.code = code; board.data = Object.assign({ pos: {}, links: [] }, store.get("kbs-board-" + code, {})); }
   function saveBoard() { if (board.code) store.set("kbs-board-" + board.code, board.data); }
@@ -1007,10 +1026,10 @@
     const items = (board.items = boardItems(v));
     const nCards = items.filter((i) => i.kind === "card").length;
     let s = '<div class="board-tools">' +
-      '<button class="btn small ' + (board.stringMode ? "on" : "") + '" data-act="boardString" title="Bấm lần lượt hai thứ trên bảng để căng hoặc gỡ dây">🧶 Căng dây đỏ</button>' +
+      '<button class="btn small ' + (board.stringMode ? "on" : "") + '" data-act="boardString" title="Bấm lần lượt hai thứ trên bảng để căng hoặc gỡ dây">Nối dây</button>' +
       '<button class="btn small ghost" data-act="boardReset">Xếp lại</button>' +
       '<button class="btn small ghost" data-act="boardClear">Gỡ dây</button>' +
-      '<button class="btn small ghost" data-act="boardView">☰ Dạng danh sách</button>' +
+      '<button class="btn small ghost" data-act="boardView">Dạng danh sách</button>' +
       '<span class="board-hint" id="boardHint"></span></div>';
     s += '<div class="board ' + (board.stringMode ? "stringing" : "") + '" id="boardEl"><svg class="strings" id="boardStrings"></svg>';
     items.forEach((it, i) => {
@@ -1166,14 +1185,14 @@
     if (top && listenOnly) top.hidden = true;
     else if (top) {
       top.hidden = false;
-      top.textContent = KbsVoice.muted ? "🎙✕" : "🎙";
+      const mi = KbsVoice.muted ? "micoff" : "mic"; if (top.dataset.i !== mi) { top.dataset.i = mi; top.innerHTML = ico(mi); }
       top.classList.toggle("live", !KbsVoice.muted);
       top.title = KbsVoice.muted ? "Micro đang tắt. Bấm để bật (phím M)" : "Micro đang bật. Bấm để tắt (phím M)";
     }
     if (!box) return;
     box.hidden = false;
-    const html = (listenOnly ? '<span class="dim" style="font-size:13px">👁 Bạn đang xem: nghe được cả bàn, không có mic.</span>' : '<button class="btn small ' + (KbsVoice.muted ? "" : "live") + '" data-act="voiceMute" title="Phím tắt: M">' + (KbsVoice.muted ? "🔇 Mic đang tắt" : "🎙 Mic đang bật") + "</button>") +
-      '<button class="btn small ghost" data-act="voiceDeaf" title="Tắt/bật tiếng người khác">' + (KbsVoice.deaf ? "🔈 Đang tắt loa" : "🔊 Loa") + "</button>" +
+    const html = (listenOnly ? '<span class="dim" style="font-size:13px">👁 Bạn đang xem: nghe được cả bàn, không có mic.</span>' : '<button class="btn small ' + (KbsVoice.muted ? "" : "live") + '" data-act="voiceMute" title="Phím tắt: M">' + (KbsVoice.muted ? "Mic đang tắt" : "Mic đang bật") + "</button>") +
+      '<button class="btn small ghost" data-act="voiceDeaf" title="Tắt/bật tiếng người khác">' + (KbsVoice.deaf ? "Đang tắt loa" : "Loa đang bật") + "</button>" +
       '<span class="vt">' + (others ? "Đang nghe " + n + "/" + others + " người" + (n < others ? ", đang nối…" : "") + (talking ? " · " + talking + " người bật mic" : "") : "Chờ người khác vào phòng…") + "</span>";
     if (box.dataset.sig !== html) { box.innerHTML = html; box.dataset.sig = html; }
   }
@@ -1224,6 +1243,7 @@
     else if (a === "zalo") showZalo(false);
     else if (a === "readScript") { const c = charOf(me().charId); if (c) readLong(c.story, c.id); }
     else if (a === "stopRead") { KbsAudio.stopSpeech(); subtitle(null); }
+    else if (a === "unseal") { ui.unsealed = true; render(); }
     else if (a === "epilogue") playEpilogue();
     else if (a === "watchChar") { ui.watchChar = b.dataset.id; render(); }
     else if (a === "boardView") { boardPref.list = !boardPref.list; store.set("kbs-board-pref", boardPref); lastContentKey = ""; render(); }
@@ -1247,7 +1267,7 @@
   $("#nextBtn").onclick = async () => { if (await ask("Chuyển ngay sang vòng sau?")) send({ t: "next" }); };
 
   // âm thanh
-  function muteLabel() { const b = $("#muteAllBtn"); if (b) { const m = KbsAudio.settings.muted; b.innerHTML = m ? '🔇<span class="mute-txt"> Bật tiếng</span>' : '🔈<span class="mute-txt"> Tắt tiếng</span>'; b.classList.toggle("on", m); } }
+  function muteLabel() { const b = $("#muteAllBtn"); if (b) { const m = KbsAudio.settings.muted; b.innerHTML = ico(m ? "mute" : "vol") + '<span class="mute-txt">' + (m ? "Bật tiếng" : "Tắt tiếng") + "</span>"; b.classList.toggle("on", m); } }
   $("#muteAllBtn").onclick = () => { KbsAudio.setMuted(!KbsAudio.settings.muted); muteLabel(); };
   muteLabel();
   $("#soundBtn").onclick = () => {
@@ -1266,10 +1286,16 @@
   let subTimer = null;
   function subtitle(text, old) {
     const el = $("#subtitle"); clearTimeout(subTimer);
-    if (!text) { subTimer = setTimeout(() => el.classList.remove("on"), 600); return; }
-    el.innerHTML = esc(text) + '<button class="btn small skip" id="skipSub">Bỏ qua ⏭</button>'; el.classList.toggle("old", !!old); el.classList.add("on");
-    $("#skipSub").onclick = (e) => { e.stopPropagation(); KbsAudio.stopSpeech(); el.classList.remove("on"); document.body.classList.remove("candle"); };
+    if (!text) { subTimer = setTimeout(() => { el.classList.remove("on"); document.body.classList.remove("has-sub"); }, 600); return; }
+    document.body.classList.add("has-sub"); setTimeout(subQuiet, 30);
+    el.innerHTML = esc(text) + '<button class="btn small skip" id="skipSub">Bỏ qua</button>'; el.classList.toggle("old", !!old); el.classList.add("on");
+    $("#skipSub").onclick = (e) => { e.stopPropagation(); KbsAudio.stopSpeech(); el.classList.remove("on"); document.body.classList.remove("candle", "has-sub"); };
   }
+  function subQuiet() {
+    const l = document.querySelector(".narr[open] .narr-line.speaking"), r = l && l.getBoundingClientRect(), el = $("#subtitle");
+    el.classList.toggle("quiet", !!r && r.top > 60 && r.bottom < innerHeight - (NARROW() ? 70 : 10) && el.textContent.indexOf(l.textContent) === 0);
+  }
+  addEventListener("scroll", subQuiet, { passive: true });
   let toastTimer = null;
   function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("on"), 3800); }
   function flash(red) { const f = $("#flash"); f.classList.remove("on", "red"); void f.offsetWidth; if (red) f.classList.add("red"); f.classList.add("on"); }
@@ -1310,12 +1336,12 @@
     const want = Math.floor(260 * rainLevel);
     while (drops.length < want) drops.push({ x: Math.random() * cv.width, y: Math.random() * cv.height, l: 8 + Math.random() * 18, v: 9 + Math.random() * 10 });
     if (drops.length > want) drops.length = want;
-    cx.clearRect(0, 0, cv.width, cv.height); cx.strokeStyle = "rgba(170,185,210,0.35)"; cx.lineWidth = 1; cx.beginPath();
+    cx.clearRect(0, 0, cv.width, cv.height); cx.strokeStyle = "rgba(205,195,185,0.28)"; cx.lineWidth = 1; cx.beginPath();
     for (const d of drops) { cx.moveTo(d.x, d.y); cx.lineTo(d.x - 2, d.y + d.l); d.y += d.v; d.x -= 1; if (d.y > cv.height) { d.y = -20; d.x = Math.random() * (cv.width + 100); } }
     cx.stroke(); requestAnimationFrame(loop);
   })();
 
-  KbsAudio.setCase(CASE.id, CASE.voiceFilesOnly || CASE.id === "hoa-su-p2"); // Hoa Sứ P2: chỉ giọng thu sẵn, không giọng máy
+  KbsAudio.setCase(CASE.id, true); // Hoa Sứ P2: chỉ giọng thu sẵn, không giọng máy
   renderHome();
   // lý do lần trước bị từ chối vào phòng: hiện rõ ở trang chủ (thông báo nhanh dễ bị lỡ khi trang tải lại)
   (function () { const r = store.sget("kbs-rejected"); if (r) { $("#homeErr").textContent = "Không vào được phòng: " + r; try { sessionStorage.removeItem("kbs-rejected"); } catch (e) {} } })();
@@ -1371,7 +1397,7 @@
   function askVip(code, msg, ok, cancel) {
     const n = code.replace(/^\D+/, "");
     const o = document.createElement("div"); o.className = "overlay"; o.style.zIndex = 9999;
-    o.innerHTML = '<div class="panel" style="padding:22px;max-width:380px;text-align:center"><p style="font-size:17px;margin-top:0">🔑 Vào <b style="color:var(--gold)">VIP ' + esc(n) + '</b></p>' +
+    o.innerHTML = '<div class="panel" style="padding:22px;max-width:380px;text-align:center"><p style="font-size:17px;margin-top:0">Vào <b style="color:var(--gold)">VIP ' + esc(n) + '</b></p>' +
       '<p class="muted" style="font-size:13px;margin-top:0">Nhập mật khẩu phòng</p>' +
       '<input type="text" class="input" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Mật khẩu" style="width:100%;font-size:18px;padding:10px;text-align:center;text-transform:uppercase">' +
       '<p data-err style="min-height:20px;margin:8px 0;color:#ff7b7b;font-size:13px"></p><div class="actions" style="justify-content:center"><button class="btn" data-no>Thôi</button><button class="btn primary" data-yes>Vào phòng</button></div></div>';
@@ -1392,7 +1418,7 @@
   function sanhCard(r, label, vip) {
     const lbl = { empty: "Trống", wait: "Đang chờ", full: "Đủ người", lock: "Đã khóa", play: "Đang chơi", end: "Vừa chơi xong" }[r.st];
     const seats = '<div class="seats">' + Array.from({ length: r.need }, (_, i) => '<span class="seat' + (i < r.n ? " f" : "") + '"></span>').join("") + "</div>";
-    const key = vip ? "🔑 " : "";
+    const key = vip ? "" : "";
     const btn = r.st === "empty" ? '<button class="btn small ' + (vip ? "gold" : "") + '" data-slot="' + r.code + '" data-new="1">' + key + "Mở phòng</button>"
       : r.st === "wait" ? '<button class="btn small gold" data-slot="' + r.code + '">' + key + "Vào (" + (r.need - r.n) + " ghế trống)</button>"
       : r.st === "play" && vip && r.watchers < 2 ? '<button class="btn small" data-slot="' + r.code + '">' + key + "👁 Xem (" + r.watchers + "/2)</button>"
@@ -1411,10 +1437,10 @@
       '<div class="stats"><div class="stat"><b>' + (sanhSum ? sanhSum.online : "…") + '</b>người đang online</div><div class="stat"><b>' + cnt((r) => r.st === "play") + '</b>phòng đang chơi</div><div class="stat"><b>' + cnt((r) => r.st === "wait") + '</b>phòng đang chờ người</div><div class="stat"><b>' + cnt((r) => r.st === "empty") + "</b>phòng trống</div></div></div>" +
       '<div class="lineup-w"><div class="lineup-t">' + CASE.characters.length + ' nghi phạm</div><div class="lineup">' + sus + "</div></div></div>" +
       '<div class="sanh-name"><label for="sanhName">Tên của bạn</label><input id="sanhName" class="input" maxlength="24" placeholder="Ví dụ: Hoàng" autocomplete="nickname"></div>' +
-      (SLOTS.vip.length === 1 && !free.length ? '<h2 class="sec">🔑 Phòng chờ <span class="crown">CÓ MẬT KHẨU</span></h2><p class="sub">Phòng riêng cho nhóm ' + CASE.players + ' người. Nhập mật khẩu phòng để vào.</p><div class="sgrid">' + sanhCard(vip[0], "Phòng chờ", true) + "</div>" :
-      SLOTS.vip.length ? '<h2 class="sec">👑 Phòng VIP <span class="crown">CÓ MẬT KHẨU</span></h2><p class="sub">Dành cho nhóm đủ ' + CASE.players + ' người tự chơi riêng' + (SLOTS.price ? ' · <b style="color:var(--gold)">' + esc(SLOTS.price) + "</b>" : "") + '. Liên hệ để nhận mật khẩu phòng.' + (CASE.variantOf ? ' <b>' + vipPartNote() + '</b>' : '') + '</p><div class="sgrid">' + vip.map((r, i) => sanhCard(r, "VIP " + (i + 1), true)).join("") + "</div>" : "") +
-      (!free.length ? "" : free.length === 1 ? '<h2 class="sec">🚪 Phòng chờ</h2><div class="sgrid">' + sanhCard(free[0], "Phòng chờ") + "</div>" :
-      '<h2 class="sec">🚪 Phòng thường</h2><div class="filters">' + [["all", "Tất cả"], ["seat", "Còn ghế"], ["play", "Đang chơi"], ["empty", "Trống"]].map(([k, t]) => '<button class="chip' + (sanhFilter === k ? " on" : "") + '" data-sfilter="' + k + '">' + t + "</button>").join("") + "</div>" +
+      (SLOTS.vip.length === 1 && !free.length ? '<h2 class="sec">Phòng chờ <span class="crown">CÓ MẬT KHẨU</span></h2><p class="sub">Phòng riêng cho nhóm ' + CASE.players + ' người. Nhập mật khẩu phòng để vào.</p><div class="sgrid">' + sanhCard(vip[0], "Phòng chờ", true) + "</div>" :
+      SLOTS.vip.length ? '<h2 class="sec">Phòng VIP <span class="crown">CÓ MẬT KHẨU</span></h2><p class="sub">Dành cho nhóm đủ ' + CASE.players + ' người tự chơi riêng' + (SLOTS.price ? ' · <b style="color:var(--gold)">' + esc(SLOTS.price) + "</b>" : "") + '. Liên hệ để nhận mật khẩu phòng.' + (CASE.variantOf ? ' <b>' + vipPartNote() + '</b>' : '') + '</p><div class="sgrid">' + vip.map((r, i) => sanhCard(r, "VIP " + (i + 1), true)).join("") + "</div>" : "") +
+      (!free.length ? "" : free.length === 1 ? '<h2 class="sec">Phòng chờ</h2><div class="sgrid">' + sanhCard(free[0], "Phòng chờ") + "</div>" :
+      '<h2 class="sec">Phòng thường</h2><div class="filters">' + [["all", "Tất cả"], ["seat", "Còn ghế"], ["play", "Đang chơi"], ["empty", "Trống"]].map(([k, t]) => '<button class="chip' + (sanhFilter === k ? " on" : "") + '" data-sfilter="' + k + '">' + t + "</button>").join("") + "</div>" +
       '<div class="sgrid">' + free.map((r, i) => (pass(r) ? sanhCard(r, "Phòng " + (i + 1)) : "")).join("") + "</div>") +
       '<div class="note">Mỗi phòng tối đa ' + CASE.players + ' người. Phòng đang chơi không nhận thêm người.' + (SLOTS.vip.length ? (free.length ? " Riêng phòng VIP" : " Phòng") + " cho tối đa 2 người xem (cần mật khẩu)." : "") + "</div>";
     if (el._html === html) return;

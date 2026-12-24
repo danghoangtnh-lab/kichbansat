@@ -348,13 +348,15 @@
     preload(lines.map((l) => l.audio));
     for (const line of lines) {
       if (tok !== speakingToken) return;
-      if (filesOnly && line.say && !hasFile(line.audio)) { if (line.sfx) play(line.sfx); continue; } // câu chưa thu giọng: bỏ qua
+      const mute = line.say && !hasFile(line.audio); // câu chưa thu giọng: chỉ hiện chữ
       onLine && onLine(line);
       if (line.sfx) play(line.sfx);
       if (line.vfx) window.dispatchEvent(new CustomEvent("kbs-vfx", { detail: line.vfx }));
       if (line.pause) await new Promise((r) => setTimeout(r, line.pause * 1000));
-      if (line.say) { await speak(line.say, line); await new Promise((r) => setTimeout(r, 350)); }
+      if (mute) await new Promise((r) => setTimeout(r, Math.min(12000, 1500 + line.say.length * 60)));
+      else if (line.say) { await speak(line.say, line); await new Promise((r) => setTimeout(r, 350)); }
     }
+    if (tok !== speakingToken) return;
     onLine && onLine(null);
   }
 
