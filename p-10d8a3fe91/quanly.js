@@ -126,7 +126,7 @@
     Object.keys(all).forEach((id) => {
       const S = all[id];
       (S.vip || []).forEach((v, i) => out.push({ code: v.code, label: S.vip.length === 1 && !(S.free || []).length ? "Phòng chờ" : "VIP " + (i + 1), vip: v, caseId: id, price: S.price }));
-      (S.free || []).forEach((c, i) => out.push({ code: c, label: (S.free.length === 1 ? "Phòng chờ" : "Phòng " + (i + 1)), caseId: id }));
+      (S.free || []).forEach((c, i) => out.push({ code: c, label: (S.free.length === 1 ? "Phòng " + c : "Phòng " + (i + 1)), caseId: id }));
     });
     return out;
   }

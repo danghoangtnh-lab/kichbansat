@@ -209,3 +209,4 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .map.tk .room.plain .hit { fill: rgba(8,6,5,.5); } .map.tk .room.plain .tkL { fill: #a89a84; }
 .map-legend .tk-open { background: #4a2a17; border-color: #e0863f; } .map-legend .tk-empty { background: #0f0c0a; border-color: #5d4f3b; }
 @media (max-width: 700px) { .map.tk .tkL { font-size: 26px; } .map.tk .tkC { font-size: 21px; } .map.tk .tkN { font-size: 19px; } .map.tk .tkN.big { font-size: 22px; } .map.tk .tkN.cam { display: none; } .map.tk .tkF { font-size: 25px; } }
+@media (max-width: 760px) { .lineup-w { width: 100%; min-width: 0; } .lineup { justify-content: center; } .sus { flex: 1 1 0; width: auto; min-width: 0; max-width: 72px; } }
