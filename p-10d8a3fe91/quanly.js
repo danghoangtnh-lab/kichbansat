@@ -242,7 +242,7 @@
       if (!sock.send({ t: "vipPass", code, pass: mine || undefined })) alert("Đang mất kết nối với máy chủ, thử lại sau."); return;
     }
     if (a === "vipOpen") {
-      const sl = (inSlot || {})[code], on = !(sl && sl.vip && sl.vip.open);
+      const sl = slotList().find((x) => x.code === code), on = !(sl && sl.vip && sl.vip.open);
       if (!sock || !confirm(on ? "Mở phòng này: ai có mã phòng cũng vào được, không cần mật khẩu?" : "Bật lại mật khẩu cho phòng này?")) return;
       if (!sock.send({ t: "vipOpen", code, on })) alert("Đang mất kết nối với máy chủ, thử lại sau."); return;
     }
