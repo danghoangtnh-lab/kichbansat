@@ -114,7 +114,7 @@
   const when = (iso) => { if (!iso) return ""; const d = new Date(iso); return d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) + " " + d.toLocaleDateString("vi-VN"); };
   function roomLink(code) {
     const u = new URL("index.html", location.href);
-    u.searchParams.set("room", code); u.searchParams.set("xem", KEY);
+    u.searchParams.set("room", code); u.hash = "xem=" + encodeURIComponent(KEY); // sau dấu #: trình duyệt không gửi mã lên máy chủ web
     if (sig) u.searchParams.set("signal", sig);
     if (Q.get("server")) u.searchParams.set("server", Q.get("server")); // chạy thử với máy chủ khác
     return u.toString();

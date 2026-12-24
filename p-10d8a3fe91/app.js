@@ -12,8 +12,16 @@
   const Q = new URLSearchParams(location.search);
   const DEV = Q.has("dev");
   if (DEV && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.KBS_TEST_ALLOW_MISSING = true; // chỉ để chạy bài thử
-  // chế độ người xem: link có ?xem=<mã bí mật>. Máy chủ phòng băm mã rồi so với dòng dưới, đúng mới cho vào.
-  const WATCH = Q.get("xem") || "";
+  // chế độ người xem: link có #xem=<mã bí mật> (link cũ: ?xem=). Đọc xong xóa ngay khỏi thanh địa chỉ để chép link không lộ mã;
+  // mã giữ trong tab này theo mã phòng nên tải lại trang vẫn xem tiếp. Máy chủ phòng kiểm mã, đúng mới cho vào.
+  const WATCH = (() => {
+    const H = new URLSearchParams(location.hash.slice(1)), room = (Q.get("room") || "").toUpperCase(), old = String(store.sget("kbs-xem") || "");
+    const k = H.get("xem") || Q.get("xem") || "";
+    if (H.has("xem") || Q.has("xem")) { const u = new URL(location.href); u.hash = ""; u.searchParams.delete("xem"); history.replaceState(null, "", u.toString()); }
+    if (k) { store.sset("kbs-xem", room + "|" + k); return k; }
+    return room && old.startsWith(room + "|") ? old.slice(room.length + 1) : "";
+  })();
+  window.addEventListener("hashchange", () => { if (/[#&]xem=/.test(location.hash)) location.reload(); }); // dán link xem bí mật vào tab đang mở sẵn
   const WATCH_HASH = "2dc8f04c134cf788ebcaa72f4ed36a5c5e3556e35ccc48ec0f95559276339c07";
   const sha256 = async (t) => { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(t))); return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, "0")).join(""); };
   // nhiều vụ án: danh sách ở cases/list.js. Vụ đang chọn lấy từ ?vu=<mã>, rồi lựa chọn lần trước, rồi vụ đầu danh sách.
