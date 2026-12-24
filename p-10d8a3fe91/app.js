@@ -739,22 +739,22 @@
       const c = charOf(ui.watchChar), pl = v.players.find((p) => p.charId === c.id);
       return '<div class="actions" style="margin-bottom:14px">' + list.map((x) => '<button class="btn small ' + (x.id === c.id ? "gold" : "") + '" data-act="watchChar" data-id="' + x.id + '">' + esc(x.short) + "</button>").join("") + "</div>" +
         '<div class="script"><div class="head">' + avatar(c.id) + '<div><h2 style="margin:0">' + esc(c.name) + (c.culprit ? ' <span class="tag">Hung thủ</span>' : "") + '</h2><div class="muted">' + (pl ? "Người chơi: " + esc(pl.name) + " · " : "") + esc(c.age) + " tuổi · " + esc(c.role) + "</div></div></div>" +
-        c.story.map((p) => "<p>" + esc(p) + "</p>").join("") + act2Html(c, v) +
+        act2Html(c, v) + c.story.map((p) => "<p>" + esc(p) + "</p>").join("") +
         '<div class="missions"><b>Nhiệm vụ</b><ul>' + c.missionsText.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ul></div></div>";
     }
     const c = charOf(me().charId);
     if (!c) return "<p class='muted'>Bạn đang xem với tư cách khán giả.</p>";
     if (ph.key === "intro") return "<h2>Kịch bản của bạn</h2><p class='muted'>Kịch bản riêng sẽ mở ở vòng sau. Bạn sẽ vào vai <b>" + esc(c.name) + "</b>.</p>";
     return '<div class="script"><div class="head">' + avatar(c.id) + '<div><h2 style="margin:0">' + esc(c.name) + '</h2><div class="muted">' + esc(c.age) + " tuổi · " + esc(c.role) + " · " + esc(c.look) + "</div></div></div>" +
-      c.story.map((p) => "<p>" + esc(p) + "</p>").join("") + act2Html(c, v) +
+      act2Html(c, v) + c.story.map((p) => "<p>" + esc(p) + "</p>").join("") +
       '<div class="missions"><b>Nhiệm vụ của tôi</b><ul>' + c.missionsText.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ul></div></div>";
   }
 
-  // Màn 2 của kịch bản riêng: chỉ hiện từ giai đoạn có act2: true trở đi
+  // Màn 2 của kịch bản riêng: chỉ hiện từ giai đoạn có act2: true trở đi, nằm trên Màn 1 để người chơi thấy ngay
   function act2Html(c, v) {
     const at = CASE.phases.findIndex((p) => p.act2);
     if (!c.act2 || at < 0 || v.phase < at) return "";
-    return '<div class="section-title">Màn 2 <span class="tag">mới</span></div>' + c.act2.map((p) => "<p>" + esc(p) + "</p>").join("") + '<div style="clear:both"></div>';
+    return '<div class="section-title">Màn 2 <span class="tag">mới</span></div>' + c.act2.map((p) => "<p>" + esc(p) + "</p>").join("") + '<div style="clear:both"></div><div class="section-title">Màn 1</div>';
   }
 
   function cardHtml(id, opts) {
