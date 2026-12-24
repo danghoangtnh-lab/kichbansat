@@ -1,7 +1,7 @@
 // Danh sách vụ án có trên web. Thêm vụ mới: thêm mã vào mảng dưới (tools/make_case.py tự làm việc này).
 // Vụ đầu tiên là vụ mặc định trên trang chủ.
 window.KBS_CASE_LIST = ["dem-khong-ai-nho", "hoa-su-p2", "trang-khuyet"];
-window.KBS_CASE_VER = "1798097257";
+window.KBS_CASE_VER = "1798099290";
 window.KBS_CASE_LIST.forEach(function (id) {
   document.write('<script src="cases/' + id + '.js?v=' + (window.KBS_CASE_VER || "1") + '"><\/script>');
 });
