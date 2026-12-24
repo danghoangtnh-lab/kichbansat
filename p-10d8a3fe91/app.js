@@ -23,7 +23,7 @@
   store.set("kbs-case", pickCase);
   const CASE = window.KBS_CASES[pickCase];
   window.KBS_ACTIVE_CASE = CASE;
-  if (CASE && CASE.id === "dem-khong-ai-nho") CASE.groupClues = true; // bảng manh mối gom theo hồi
+  if (CASE && (CASE.id === "dem-khong-ai-nho" || CASE.clueGroups)) CASE.groupClues = true; // bảng manh mối gom theo hồi
   if (!CASE) return; // vụ còn khóa: chờ nhập mật khẩu (cases/unlock.js)
   const charOf = (id) => CASE.characters.find((c) => c.id === id) || (CASE.npcs || []).find((c) => c.id === id); // npcs: nhân vật không ai đóng (vd. hung thủ là ông Thịnh)
   // tính lại theo CASE.cards hiện tại: phòng có bản riêng (applyVariant) thay cả bộ thẻ
@@ -538,7 +538,8 @@
     ui.narrSay = say;
     document.querySelectorAll(".narr-line").forEach((el) => el.classList.toggle("speaking", el.textContent === say));
   }
-  $("#content").addEventListener("toggle", (e) => { const d = e.target; if (d.dataset && d.dataset.narr) ui.narrOpen[d.dataset.narr] = d.open; if (d.dataset && d.dataset.fold) (ui.fold = ui.fold || {})[d.dataset.fold] = d.open; if (d.dataset && d.dataset.cg) { ui.clueOpen = ui.clueOpen || {}; ui.clueOpen[d.dataset.cg] = d.open; } }, true);
+  $("#content").addEventListener("toggle", (e) => { const d = e.target; if (d.dataset && d.dataset.narr) ui.narrOpen[d.dataset.narr] = d.open; if (d.dataset && d.dataset.fold) (ui.fold = ui.fold || {})[d.dataset.fold] = d.open; }, true);
+  $("#content").addEventListener("click", (e) => { const m = e.target.closest(".clue-group > summary"); if (m) { const d = m.parentNode; ui.clueOpen = ui.clueOpen || {}; ui.clueOpen[d.dataset.cg] = !d.open; } });
   function playEpilogue() {
     const lines = CASE.solution.epilogue.map((e, i) => ({ say: e.say, idx: i, audio: e.audio, mood: e.mood }));
     KbsAudio.narrate(lines, (line) => {
@@ -794,6 +795,8 @@
     const pileOf = (id) => Object.keys(CASE.cards).find((k) => (CASE.cards[k] || []).some((c) => c.id === id));
     const groups = [];
     sorted.forEach((p) => {
+      const gi = (CASE.clueGroups || []).findIndex((x) => x.piles.includes(pileOf(p.id)));
+      if (gi >= 0) { let g = groups.find((x) => x.key === "cg" + gi); if (!g) groups.push((g = { key: "cg" + gi, name: CASE.clueGroups[gi].name, ord: gi, list: [] })); g.list.push(p); return; }
       const pile = pileOf(p.id), pi = CASE.phases.findIndex((ph) => ph.reveal === pile);
       const key = pi >= 0 ? "ph" + pi : "rieng", name = pi >= 0 ? CASE.phases[pi].name : "Thẻ riêng được công khai", ord = pi >= 0 ? pi : 99;
       let g = groups.find((x) => x.key === key); if (!g) groups.push((g = { key, name, ord, list: [] }));
@@ -873,6 +876,17 @@
     return s;
   }
 
+  // toàn bộ thẻ ở phần kết: vụ có clueGroups thì gom theo vòng, bấm để mở từng nhóm
+  function allCardsHtml(R) {
+    const one = (c) => cardHtml(c.id, { gm: true, by: R.holders[c.id] ? "Cuối game ở chỗ " + labelPid(R.holders[c.id]) : "" });
+    if (!CASE.clueGroups) return '<div class="cards">' + allCards().filter((c) => (CASE.cards.after || []).indexOf(c) < 0).map(one).join("") + "</div>";
+    ui.clueOpen = ui.clueOpen || {};
+    return '<div class="clue-groups">' + CASE.clueGroups.map((g, i) => {
+      const list = [].concat.apply([], g.piles.map((k) => CASE.cards[k] || [])), key = "end" + i;
+      return '<details class="clue-group"' + (ui.clueOpen[key] ? " open" : "") + ' data-cg="' + key + '"><summary><span class="cg-name">' + esc(g.name) + '</span><span class="tag">' + list.length + ' thẻ</span></summary><div class="cards">' + list.map(one).join("") + "</div></details>";
+    }).join("") + "</div>";
+  }
+
   function resultHtml(v) {
     const R = v.results; if (!R) return "<p class='muted'>Đang tổng hợp…</p>";
     if (!ui.unsealed && !v.watch) return '<div class="sealed"><h2>Trời sáng.</h2><p>Nghe hết lời kể, đáp án sẽ tự mở.</p><button class="btn gold" data-act="unseal">Mở đáp án ngay</button></div>';
@@ -891,7 +905,9 @@
     s += '<div class="section-title">Phục bàn <button class="btn small" data-act="epilogue">🔈 Nghe kể lại</button></div>' + CASE.solution.epilogue.map((e, i) => '<div class="epi ' + (i === ui.epilogueIdx ? "speaking" : "") + '"><div class="row" style="margin-bottom:6px">' + avatar(e.who, true) + "<b style='font-family:var(--sans);font-size:14px'>" + esc(charOf(e.who).name) + "</b></div>" + esc(e.say) + "</div>").join("");
     if (CASE.cards.after) s += '<div class="section-title">Hồ sơ mở sau khi bỏ phiếu</div><div class="cards">' + CASE.cards.after.map((c) => cardHtml(c.id, { gm: true })).join("") + "</div>";
     s += '<div class="section-title">Chuỗi suy luận</div><ol class="chain">' + CASE.solution.chain.map((c) => "<li><b>" + esc(c[0]) + ".</b> " + esc(c[1]) + "</li>").join("") + "</ol>";
-    s += '<div class="section-title">Toàn bộ thẻ manh mối</div><div class="cards">' + allCards().filter((c) => (CASE.cards.after || []).indexOf(c) < 0).map((c) => cardHtml(c.id, { gm: true, by: R.holders[c.id] ? "Cuối game ở chỗ " + labelPid(R.holders[c.id]) : "" })).join("") + "</div>";
+    if (CASE.solution.story) s += '<div class="section-title">Toàn bộ câu chuyện</div><div class="story-end">' + CASE.solution.story.map((x) => "<h3>" + esc(x[0]) + "</h3><p>" + esc(x[1]) + "</p>").join("") + "</div>";
+    if (CASE.solution.timeline) s += '<div class="section-title">Dòng thời gian đêm ấy <span class="tag">giờ điện thoại</span></div><dl class="tl-end">' + CASE.solution.timeline.map((x) => '<div class="' + (x[2] ? "key" : "") + '"><dt>' + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>").join("") + "</dl>";
+    s += '<div class="section-title">Toàn bộ thẻ manh mối</div>' + allCardsHtml(R);
     s += '<div class="section-title">Cùng bàn lại</div><ul>' + [].concat(CASE.solution.debrief || []).map((q) => "<li>" + esc(q) + "</li>").join("") + "</ul>";
     s += '<div class="actions" style="margin-top:18px">' + (isHostMe() ? '<button class="btn" data-act="newGame">Chơi ván mới</button>' : "") + (window.KBS_ZALO ? '<button class="btn" data-act="zalo">💬 Nhóm Zalo</button>' : "") + '<button class="btn gold" data-act="donate">☕ Ủng hộ tác giả</button></div>';
     return s;

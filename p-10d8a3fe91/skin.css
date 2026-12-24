@@ -210,3 +210,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .map-legend .tk-open { background: #4a2a17; border-color: #e0863f; } .map-legend .tk-empty { background: #0f0c0a; border-color: #5d4f3b; }
 @media (max-width: 700px) { .map.tk .tkL { font-size: 26px; } .map.tk .tkC { font-size: 21px; } .map.tk .tkN { font-size: 19px; } .map.tk .tkN.big { font-size: 22px; } .map.tk .tkN.cam { display: none; } .map.tk .tkF { font-size: 25px; } }
 @media (max-width: 760px) { .lineup-w { width: 100%; min-width: 0; } .lineup { justify-content: center; } .sus { flex: 1 1 0; width: auto; min-width: 0; max-width: 72px; } }
+.story-end { max-width: 68ch; } .story-end h3 { font: 600 18px/1.35 var(--title); margin: 22px 0 6px; color: var(--gold); } .story-end h3:first-child { margin-top: 4px; } .story-end p { margin: 0; line-height: 1.7; }
+.tl-end { margin: 0; max-width: 68ch; } .tl-end > div { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 9px 10px; border-radius: 6px; } .tl-end > div:nth-child(odd) { background: var(--bg2); }
+.tl-end dt { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; } .tl-end dd { margin: 0; line-height: 1.5; } .tl-end .key { background: #3a1719 !important; } .tl-end .key dt, .tl-end .key dd { color: #fff; font-weight: 600; }
+@media (min-width: 921px) { .clue-group > .cards { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); align-items: start; } .clue-group .cimg { aspect-ratio: 16 / 10; object-fit: cover; } }
+@media (max-width: 560px) { .tl-end > div { grid-template-columns: 100px 1fr; gap: 12px; padding: 9px 8px; } .tl-end dt { font-size: 14px; line-height: 1.6; } }
